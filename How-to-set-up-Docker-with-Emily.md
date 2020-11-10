@@ -1,5 +1,6 @@
 1. Run Emily doctor with sudo permissions by typing `sudo emily doctor` into a terminal and pressing enter. The reason for running Emily with sudo permissions is that in order for Docker to be integrated with VS Code, Docker must be given sudo permissions.
-**Warning:** This has some security implications for the system you install it on. See the [Docker documentation](https://docs.docker.com/engine/security/#docker-daemon-attack-surface) for more information. Note that you should **never** grant sudo permissions to Docker in a production environment.
+
+   **Warning:** This has some security implications for the system you install it on. See the [Docker documentation](https://docs.docker.com/engine/security/#docker-daemon-attack-surface) for more information. Note that you should **never** grant sudo permissions to Docker in a production environment.
 2. If Docker has a green tick next to it, Docker is already installed on your computer, and no further action is required.
 
    [[images/setup-docker/setup-docker1.png]]
