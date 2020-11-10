@@ -6,3 +6,5 @@
 * [How to set up an Emily project](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-an-Emily-project)
 * [The Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API)
   * [api.py](https://github.com/amboltio/emily-cli/wiki/api.py)
+  * [emily.py](https://github.com/amboltio/emily-cli/wiki/emily.py)
+  * [model.py](https://github.com/amboltio/emily-cli/wiki/model.py)
