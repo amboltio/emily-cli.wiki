@@ -1,10 +1,16 @@
-[Home](https://github.com/amboltio/emily-cli/wiki/Home)
-* [How to install Emily](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily)
-* [How to set up Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Emily)
-  * [How to set up VS Code with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-VS-Code-with-Emily)
-  * [How to set up Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Docker-with-Emily)
-* [How to set up an Emily project](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-an-Emily-project)
-* [The Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API)
-  * [api.py](https://github.com/amboltio/emily-cli/wiki/api.py)
-  * [emily.py](https://github.com/amboltio/emily-cli/wiki/emily.py)
-  * [model.py](https://github.com/amboltio/emily-cli/wiki/model.py)
+[[Home]]
+* [[How to install Emily]]
+* [[How to set up Emily]]
+  * [[How to set up VS Code with Emily]]
+  * [[How to set up Docker with Emily]]
+* [[How to set up an Emily project]]
+* [[The Emily API]]
+  * [[api.py]]
+  * [[emily.py]]
+  * [[model.py]]
+  * [[predictor.py]]
+  * [[trainer.py]]
+  * [[evaluator.py]]
+* [[Demos]]
+  * [[Linear regression]]
+  * [[Face mask detection]]
