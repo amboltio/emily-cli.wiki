@@ -1,3 +1,3 @@
-[Emily](https://github.com/amboltio/emily-cli/wiki/Emily)
+[Home](https://github.com/amboltio/emily-cli/wiki/Home)
 * test
   * more test
