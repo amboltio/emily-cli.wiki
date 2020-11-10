@@ -6,5 +6,5 @@ Open a terminal and type `emily doctor`. This will display a list of required de
 
 If one or more of the dependencies have a red X next to them, Emily can help you install them. See the below guides for help with installing the individual dependencies.
 
-* [How to set up VS Code with Emily]()
-* [How to set up Docker with Emily]()
+* [How to set up VS Code with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-VS-Code-with-Emily)
+* [How to set up Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Docker-with-Emily)
