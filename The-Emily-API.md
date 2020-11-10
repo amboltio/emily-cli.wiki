@@ -1,6 +1,6 @@
 This guide gives an overview of the parts that make up the Emily API.
 
-In order to start using the Emily API, you must first [create an Emily project](https://dev.azure.com/amboltio/emily/_wiki/wikis/emily.wiki/108/How-to-set-up-an-Emily-project). Open a terminal and navigate to the project folder created by Emily. For example, if you have created a project called test-project using `emily build api test-project` in the Documents folder, then type `cd ~/Documents/test-project`. Once you have navigated to the project folder, type `code .` to open the project in VS Code.
+In order to start using the Emily API, you must first [create an Emily project](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-an-Emily-project). Open a terminal and navigate to the project folder created by Emily. For example, if you have created a project called test-project using `emily build api test-project` in the Documents folder, then type `cd ~/Documents/test-project`. Once you have navigated to the project folder, type `code .` to open the project in VS Code.
 
 [[images/emily-api/emily-api1.png]]
 
