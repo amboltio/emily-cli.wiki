@@ -1,0 +1,60 @@
+The Predictor class is responsible for making predictions from a model given new input data.
+
+```
+from model.model import Model
+
+class Predictor:
+    """
+    The Predictor class is used for making predictions using a trained model instance based on the Model class
+    defined in model.model.py and the training steps defined in model.trainer.py
+    """
+
+    def __init__(self):
+        self.model_path = ""
+        self.model = None
+```
+The main part of the Predictor class is the `predict` method, which takes as input a sample and the path to a saved model made by the [[Trainer class|trainer.py]]. This method first loads the model from the model path.
+```
+    def predict(self, sample, model_path):
+        # Loads a trained instance of the Model class
+        # If no model has been trained yet proceed to follow the steps in model.trainer.py
+        if model_path != self.model_path:
+            self.model = Model().load_model(model_path)
+            self.model_path = model_path
+        else:
+            self.model = self.model
+```
+Afterwards, the sample data is preprocessed as specified in the `_preprocess` method. Since the kind of preprocessing needed for a project depends on the nature of the data and model involved in the project, the `_preprocess` method is left for you to implement. In order to have meaningful predictions, it is important that you make the same preprocessing for the sample data as you did for the training data in the [[Trainer class|trainer.py]].
+```
+        # Preprocess the inputted sample to prepare it for the model
+        preprocessed_sample = self._preprocess(sample)
+```
+After the preprocessing, the sample is forwarded into the model in order to make a prediction, as defined in the [[Model class|model.py]]. This prediction is then optionally postprocessed by the `_postprocess` method in order to make it compatible with the client requesting the prediction.
+```
+        # Forward the preprocessed sample into the model as defined in the __call__ function in the Model class
+        prediction = self.model(preprocessed_sample)
+
+        # Postprocess the prediction to prepare it for the client
+        prediction = self._postprocess(prediction)
+
+        return prediction
+
+    def _preprocess(self, sample):
+        """
+        TODO 1: Implement preprocessing steps which prepares the inputted sample for the model
+        e.g. normalizing the sample, remove noisy data from the sample, transforming/formatting the sample etc.
+        Remove or ignore this function if no preprocessing steps are necessary
+        """
+        return sample
+
+    def _postprocess(self, prediction):
+        """
+        TODO 2: Implement postprocessing steps which prepares the prediction for the client
+        e.g. removing unnecessary decimal numbers from the prediction, transforming/formatting the prediction etc.
+        Remove or ignore this function if no postprocessing steps are necessary
+        """
+        return prediction
+
+    def __call__(self, sample, model_path):
+        return self.predict(sample, model_path)
+```
