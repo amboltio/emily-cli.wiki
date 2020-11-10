@@ -4,3 +4,5 @@
   * [How to set up VS Code with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-VS-Code-with-Emily)
   * [How to set up Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Docker-with-Emily)
 * [How to set up an Emily project](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-an-Emily-project)
+* [The Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API)
+  * [api.py](https://github.com/amboltio/emily-cli/wiki/api.py)
