@@ -1,3 +1,6 @@
 [Home](https://github.com/amboltio/emily-cli/wiki/Home)
-* test
-  * more test
+* [How to install Emily](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily)
+* [How to set up Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Emily)
+  * [How to set up VS Code with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-VS-Code-with-Emily)
+  * [How to set up Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Docker-with-Emily)
+* [How to set up an Emily project](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-an-Emily-project)
