@@ -3,11 +3,9 @@
 
    [[images/setup-vscode/setup-vscode1.png]]
 
-3. If Visual Studio Code has a red X next to it, VS Code is not installed on your computer, and Emily doctor can install it for you.
-
-   [[images/setup-vscode/setup-vscode2.png]]
-
-   Press `y` to allow Emily to install VS Code for you.
+3. If Visual Studio Code has a red X next to it, VS Code is not installed on your computer, and Emily doctor can install it for you.  
+   [[images/setup-vscode/setup-vscode2.png]]    
+Press `y` to allow Emily to install VS Code for you.
 4. Select `Visual Studio Code` in the menu that appears and press `space` to mark it with a green tick.
 
    [[images/setup-vscode/setup-vscode3.png]]
