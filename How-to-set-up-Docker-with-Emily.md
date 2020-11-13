@@ -40,5 +40,3 @@
    [[images/setup-docker/setup-docker10.png]]
 
    You can press `y` to automatically restart your computer now, or press `n` if you do not wish to restart your computer now, but will do so later.
-
-   [[images/setup-docker/setup-docker11.png]]
