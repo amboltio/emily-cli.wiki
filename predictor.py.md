@@ -6,7 +6,7 @@ from ml.model import Model
 class Predictor:
     """
     The Predictor class is used for making predictions using a trained model instance based on the Model class
-    defined in model.model.py and the training steps defined in model.trainer.py
+    defined in ml.model.py and the training steps defined in ml.trainer.py
     """
 
     def __init__(self):
@@ -17,7 +17,7 @@ The main part of the Predictor class is the `predict` method, which takes as inp
 ```
     def predict(self, sample, model_path):
         # Loads a trained instance of the Model class
-        # If no model has been trained yet proceed to follow the steps in model.trainer.py
+        # If no model has been trained yet proceed to follow the steps in ml.trainer.py
         if model_path != self.model_path:
             self.model = Model().load_model(model_path)
             self.model_path = model_path
