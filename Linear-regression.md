@@ -36,6 +36,11 @@ After having done these imports, we will specify that we are interested in worki
 ```
 class Model(LinearRegression):
 ```
+To implement the `forward` method, we simply use the `predict` method inherited from the LinearRegression class.
+```
+def forward(self, sample):
+    return self.predict(sample)
+```
 Next we will implement the `save_model` method. For this, we will use `pickle.dump` from the pickle library to save a model as a binary file. 
 ```
 def save_model(self, save_path):
@@ -57,11 +62,6 @@ def load_model(self, model_path):
         return loaded_model
     except IOError:
         print("Could not open file ", model_path)
-```
-Finally, we modify the `__call__` method to use the `predict` method from the inherited LinearRegression class.
-```
-def __call__(self, sample):
-    return self.predict(sample)
 ```
 
 ## [[trainer.py]]
