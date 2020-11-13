@@ -1,4 +1,4 @@
-This guide will show you how to implement a simple linear regression model in the Emily framework.
+This guide will show you how to implement a simple linear regression model in the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/linear-regression).
 
 # Data
 We will be working with the Boston housing dataset which can be downloaded from [here](https://www.kaggle.com/altavish/boston-housing-dataset). For more info about the dataset, see [this page](https://www.cs.toronto.edu/~delve/data/boston/bostonDetail.html). The dataset contains 506 entries and 14 attributes for each entry. The attributes we will look at in this guide are `RM`, which denotes the number of rooms in a house, and `MEDV`, which denotes the median value of a house in $1000's. Download and extract this dataset into a folder called `data` somewhere.
