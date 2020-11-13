@@ -4,7 +4,7 @@
 
    [[images/setup-project/setup-project1.png]]
 
-3. You will be asked whether you want the project to have GPU and Nvidia CUDA support. This means that you can use your graphics card as additional processing power, which is often useful for computer vision tasks. Select the option that you want and press `enter`.
+   2a. If you choose the full Emily image, you will be asked whether you want the project to have GPU and Nvidia CUDA support. This means that you can use your graphics card as additional processing power, which is often useful for computer vision tasks. Select the option that you want and press `enter`.
 
    [[images/setup-project/setup-project2.png]]
 
