@@ -1,12 +1,12 @@
 The Evaluator class lets you evaluate how well a trained model performs against some evaluation metric.
 ```
-from model.model import Model
+from ml.model import Model
 
 class Evaluator:
     """
     The Evaluator class is used for evaluating a trained model instance.
     In order to get started with evaluating a model the following steps needs to be taken:
-    1. Train a model following the steps in model.trainer.py
+    1. Train a model following the steps in ml.trainer.py
     2. Prepare test data on which the model should be evaluated on by implementing the _read_test_data() function and
     the _preprocess_test_data function
     """
@@ -22,7 +22,7 @@ The main part of the Evaluator class is the `evaluate` method, which takes as in
         Evaluates a trained model located at 'model_path' based on test data from the self._load_test_data function
         """
         # Loads a trained instance of the Model class
-        # If no model has been trained yet proceed to follow the steps in model.trainer.py
+        # If no model has been trained yet proceed to follow the steps in ml.trainer.py
         if model_path != self.model_path:
             self.model = Model().load_model(model_path)
             self.model_path = model_path
