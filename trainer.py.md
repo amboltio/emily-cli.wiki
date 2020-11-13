@@ -1,18 +1,18 @@
 The Trainer class allows you to train an instance of the [[Model class|model.py]] on a given training dataset.
 ```
-from model.model import Model
+from ml.model import Model
 
 class Trainer:
     """
-    The Trainer class is used for training a model instance based on the Model class found in model.model.py.
+    The Trainer class is used for training a model instance based on the Model class found in ml.model.py.
     In order to get started with training a model the following steps needs to be taken:
-    1. Define the Model class in model.model.py
+    1. Define the Model class in ml.model.py
     2. Prepare train data on which the model should be trained with by implementing the _read_train_data() function and
     the _preprocess_train_data() function
     """
 
     def __init__(self):
-        self.model = Model()  # creates an instance of the Model class (see guidelines in model.model.py)
+        self.model = Model()  # creates an instance of the Model class (see guidelines in ml.model.py)
 ```
 The main part of the Trainer class is the `train` method, which takes as input a path to the training dataset and another path to where the trained model will be saved. First the training dataset is read through the `_load_train_data` method, which you must implement the details of. Then the training data is preprocessed in the `_preprocess_train_data` method, which you must also implement to get the kind of preprocessing that is relevant for your data and project. Finally, the part which trains the model must be implemented, after which the trained model is saved and returned by the method.
 ```
