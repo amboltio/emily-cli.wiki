@@ -1,4 +1,4 @@
-The Emily class is a wrapper class which is created and called by [[api.py]]. It encapsulates the three classes [[Predictor][, [[Trainer]], and [[Evaluator]].
+The Emily class is a wrapper class which is created and called by [[api.py]]. It encapsulates the three classes [[Predictor]], [[Trainer]], and [[Evaluator]].
 
 ```
 from ml.predictor import Predictor
