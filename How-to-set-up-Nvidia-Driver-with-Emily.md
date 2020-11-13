@@ -22,9 +22,13 @@ Press `y` to allow Emily to install a compatible Nvidia Driver for you.
       - Emily will then ask you if it can install a compatible Nvidia driver for you.  
        [[images/setup-nvidia-driver/non compatible driver/install-nvidia-prompt.png]]  
     Press `y` to allow Emily to install the Nvidia Driver for you.
+      - Next you will be prompted to input your password. This is because Emily needs to run commands with sudo permission in order to install the Nvidia driver. Simply input your password and press enter.  
+       [[images/setup-nvidia-driver/general/sudo-prompt.png]]
       - Emily will then ask permission to uninstall your currently installed nvidia driver.  
        [[images/setup-nvidia-driver/non compatible driver/uninstall-current-nvidia-prompt.png]]  
     Press `y` to allow Emily to uninstall the current Nvidia Driver.
+      - Next you will be prompted to input your password. This is because Emily needs to run commands with sudo permission in order to uninstall the current Nvidia driver. Again input your password and press enter.  
+       [[images/setup-nvidia-driver/general/sudo-prompt.png]]
       - Emily will now start to uninstall the current Nvidia driver. As stated this might take some time.  
        [[images/setup-nvidia-driver/non compatible driver/removing-current-nvidia.png]]
       - Emily will now start to install the Nvidia driver. As stated this might also take some time.  
