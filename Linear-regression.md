@@ -129,7 +129,8 @@ def evaluate(self, dataset_path, model_path):
     """
     # Loads a trained instance of the Model class
     # If no model has been trained yet proceed to follow the steps in ml.trainer.py
-    self.model = Model().load_model(model_path)
+    self.model = Model()
+    self.model = self.model.load_model(model_path)
     self.model_path = model_path
 
     # Read the dataset from the dataset_path
@@ -162,7 +163,8 @@ The output of the prediction is a number, which does not need any postprocessing
 def predict(self, sample, model_path):
     # Loads a trained instance of the Model class
     # If no model has been trained yet proceed to follow the steps in ml.trainer.py
-    self.model = Model().load_model(model_path)
+    self.model = Model()
+    self.model = self.model.load_model(model_path)
     self.model_path = model_path
 
     # Preprocess the inputted sample to prepare it for the model
