@@ -1,7 +1,7 @@
 The Predictor class is responsible for making predictions from a model given new input data.
 
 ```
-from model.model import Model
+from ml.model import Model
 
 class Predictor:
     """
