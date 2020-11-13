@@ -21,9 +21,11 @@
 
    [[images/setup-docker/setup-docker6.png]]
 
-7. A series of steps will now be executed to install Docker on your machine. Wait for them all to finish.
+7. You will be prompted for sudo password. Enter it and press enter.
 
    [[images/setup-docker/setup-docker7.png]]
+
+   A series of installation steps will appear. Wait for them to finish.
 
 8. Next you will be asked whether you want to install Docker Compose. This is necessary for Emily to work, so press `y` to agree to install it.
 
