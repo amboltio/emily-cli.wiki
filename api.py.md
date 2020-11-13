@@ -6,7 +6,7 @@ The first part of the file is setup.
 from flask import Flask, request, jsonify
 import json
 from utilities import get_uptime, configure_app
-from model.emily import Emily
+from ml.emily import Emily
 
 emily = Emily()
 
