@@ -16,7 +16,7 @@ Press `y` to allow Emily to install the Nvidia Driver for you.
     * Next you will be prompted to input your password. This is because Emily needs to run commands with sudo permission in order to install the Nvidia driver. Simply input your password and press enter.  
    [[images/setup-nvidia-driver/general/sudo-prompt.png]]
     * Emily will now start to install the Nvidia driver. As stated this might take some time.  
-   [[images/setup-nvidia-driver/no driver/nvidia-installation.png]]
+   [[images/setup-nvidia-driver/no driver/nvidia-installation.png]]  
 5b. If you have an incompatible Nvidia driver installed.  
     * Emily will detect the GPU(s) and check if they are compatible. If they are not compatible see (5c.).  
     * Emily will then ask you if it can install a compatible Nvidia driver for you.  
