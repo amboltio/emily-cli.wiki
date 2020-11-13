@@ -2,10 +2,10 @@
 **Note:** Currently the Nvidia Driver installation process only works for Linux based operating systems and is only tested on Ubuntu 20.04.1 LTS
 2. If Nvidia Driver has a green tick next to it, a compatible Nvidia driver is already installed on your computer, and no further action is required.  
    [[images/setup-nvidia-driver/general/nvidia installed.png]]
-3. If Nvidia Driver has a yellow X next to it, a compatible Nvidia driver is not installed on your computer, and Emily doctor can install it for you.
+3. If Nvidia Driver has a yellow X next to it, a compatible Nvidia driver is not installed on your computer, and Emily doctor can install it for you.  
    [[images/setup-nvidia-driver/general/nvidia-driver-not-installed-fix.png]]  
 Press `y` to allow Emily to install a compatible Nvidia Driver for you.  
-4. Select `Nvidia Driver` in the menu that appears and press `space` to mark it with a green tick and then pressing `enter`.
+4. Select `Nvidia Driver` in the menu that appears and press `space` to mark it with a green tick and then pressing `enter`.  
    [[images/setup-nvidia-driver/general/select-nvidia-driver-fix.png]]
 5. The installation process will now start.  
 5a. If you have no Nvidia driver installed.  
@@ -13,9 +13,9 @@ Press `y` to allow Emily to install a compatible Nvidia Driver for you.
     * Emily will then ask you if it can install a compatible Nvidia driver for you.  
    [[images/setup-nvidia-driver/no driver/install-nvidia-prompt.png]]  
 Press `y` to allow Emily to install the Nvidia Driver for you.
-    * Next you will be prompted to input your password. This is because Emily needs to run commands with sudo permission in order to install the Nvidia driver. Simply input your password and press enter.
+    * Next you will be prompted to input your password. This is because Emily needs to run commands with sudo permission in order to install the Nvidia driver. Simply input your password and press enter.  
    [[images/setup-nvidia-driver/general/sudo-prompt.png]]
-    * Emily will now start to install the Nvidia driver. As stated this might take some time.
+    * Emily will now start to install the Nvidia driver. As stated this might take some time.  
    [[images/setup-nvidia-driver/no driver/nvidia-installation.png]]
 5b. If you have an incompatible Nvidia driver installed.  
     * Emily will detect the GPU(s) and check if they are compatible. If there are not compatible see (5c.).  
@@ -25,9 +25,9 @@ Press `y` to allow Emily to install the Nvidia Driver for you.
     * Emily will then ask permission to uninstall your currently installed nvidia driver.  
    [[images/setup-nvidia-driver/non compatible driver/uninstall-current-nvidia-prompt.png]]  
 Press `y` to allow Emily to uninstall the current Nvidia Driver.
-    * Emily will now start to uninstall the current Nvidia driver. As stated this might take some time.
+    * Emily will now start to uninstall the current Nvidia driver. As stated this might take some time.  
    [[images/setup-nvidia-driver/non compatible driver/removing-current-nvidia.png]]
-    * Emily will now start to install the Nvidia driver. As stated this might also take some time.
+    * Emily will now start to install the Nvidia driver. As stated this might also take some time.  
    [[images/setup-nvidia-driver/non compatible driver/installing-nvidia.png]]
 5c. If you dont have a GPU compatible with the supported CUDA version(s)
     * When starting the Nvidia driver fix Emily will automatically detect the Nvidia GPU(s) on the system.  
