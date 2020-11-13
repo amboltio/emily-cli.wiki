@@ -3,6 +3,7 @@ This guide will show you how to install Emily on a Ubuntu machine.
 1. Download the Emily executable from (link) (Note: check executable permissions when download link is created, i.e. whether chmod +x is necessary)
 
 2. Open a terminal and go to the folder where the Emily executable was downloaded to. For example, if it was downloaded into the Downloads folder, enter `cd ~/Downloads` into the terminal.
+   1. **For macOS users:** Move the `emily` executable into a non-restricted directory, e.g. `mkdir ~/dev && mv ~/Downloads/macos/emily ~/dev`
 
 3. Now run the Emily executable by typing `./emily`. You will be greeted by the following message.
 
