@@ -9,7 +9,7 @@ Press `y` to allow Emily to install a compatible Nvidia Driver for you.
    [[images/setup-nvidia-driver/general/select-nvidia-driver-fix.png]]
 5. The installation process will now start.  
 5a. If you have no Nvidia driver installed.  
-    * Emily will detect the GPU(s) and check if they are compatible. If there are not compatible see (5c.).  
+    * Emily will detect the GPU(s) and check if they are compatible. If they are not compatible see (5c.).  
     * Emily will then ask you if it can install a compatible Nvidia driver for you.  
    [[images/setup-nvidia-driver/no driver/install-nvidia-prompt.png]]  
 Press `y` to allow Emily to install the Nvidia Driver for you.
@@ -18,7 +18,7 @@ Press `y` to allow Emily to install the Nvidia Driver for you.
     * Emily will now start to install the Nvidia driver. As stated this might take some time.  
    [[images/setup-nvidia-driver/no driver/nvidia-installation.png]]
 5b. If you have an incompatible Nvidia driver installed.  
-    * Emily will detect the GPU(s) and check if they are compatible. If there are not compatible see (5c.).  
+    * Emily will detect the GPU(s) and check if they are compatible. If they are not compatible see (5c.).  
     * Emily will then ask you if it can install a compatible Nvidia driver for you.  
    [[images/setup-nvidia-driver/non compatible driver/install-nvidia-prompt.png]]  
 Press `y` to allow Emily to install the Nvidia Driver for you.
