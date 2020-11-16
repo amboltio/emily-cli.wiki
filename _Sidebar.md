@@ -1,5 +1,6 @@
 [[Home]]
-* [[How to install Emily]]
+* [[How to install Emily on Linux]]
+* [[How to install Emily on Windows]]
 * [[How to set up Emily]]
   * [[How to set up VS Code with Emily]]
   * [[How to set up Docker with Emily]]
