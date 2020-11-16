@@ -1,2 +1,27 @@
-Welcome to the emily-cli wiki!
-Emily is a well-defined and production-ready AI environment.
+# The Emily CLI wiki
+
+The Emily command line interface (CLI) is build for helping developers and teams implement production ready machine learning powered micro service's fast and easy.
+
+In this Wiki you can find guides on how to install and how to use the Emily CLI as well as demos. Use the sidebar on the right or the links below to navigate the wiki.
+
+* [How to install Emily](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily)
+* [How to set up Emily - Emily doctor fix](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Emily)
+    * [How to set up VS Code with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-VS-Code-with-Emily)
+    * [How to set up Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Docker-with-Emily)
+    * [How to set up Nvidia Driver with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Nvidia-Driver-with-Emily)
+    * [How to set up Nvidia Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Nvidia-Docker-with-Emily)
+* [How to set up an Emily project](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-an-Emily-project)
+* [The Emily Machine Learning API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API)
+    * [api.py](https://github.com/amboltio/emily-cli/wiki/api.py)
+    * [emily.py](https://github.com/amboltio/emily-cli/wiki/emily.py)
+    * [model.py](https://github.com/amboltio/emily-cli/wiki/model.py)
+    * [predictor.py](https://github.com/amboltio/emily-cli/wiki/predictor.py)
+    * [trainer.py](https://github.com/amboltio/emily-cli/wiki/trainer.py)
+    * [evaluator.py](https://github.com/amboltio/emily-cli/wiki/evaluator.py)
+* Demonstrations
+    * [Linear regression](https://github.com/amboltio/emily-cli/wiki/Linear-regression)
+    * Face mask detector (TBA)
+    * Text recognition (TBA)
+    * Object detection w/ CUDA (TBA)
+
+Code for the demonstration can be found and downloaded from the [Emily CLI github repository](https://github.com/amboltio/emily-cli).

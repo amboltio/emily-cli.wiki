@@ -1,19 +1,18 @@
-The Emily class is a wrapper class which is created and called by [api.py](). It encapsulates the three classes [Predictor](), [Trainer](), and [Evaluator]().
+The Emily class is a wrapper class which is created and called by [[api.py]]. It encapsulates the three classes [[Predictor|predictor.py]], [[Trainer|trainer.py]], and [[Evaluator|evaluator.py]].
 
 ```
-from model.predictor import Predictor
-from model.trainer import Trainer
-from model.evaluator import Evaluator
-
+from ml.predictor import Predictor
+from ml.trainer import Trainer
+from ml.evaluator import Evaluator
 
 class Emily:
     """
     The Emily class is simply a wrapper class which creates instances of:
-    - The Predictor class (see model.predictor.py)  # Used for making predictions with a trained model
-    - The Trainer class (see model.trainer.py)      # Used for training a model
-    - The Evaluator class (see model.evaluator.py)  # Used for evaluating a trained model
+    - The Predictor class (see ml.predictor.py)  # Used for making predictions with a trained model
+    - The Trainer class (see ml.trainer.py)      # Used for training a model
+    - The Evaluator class (see ml.evaluator.py)  # Used for evaluating a trained model
 
-    Get started by following the steps in model.trainer.py and model.model.py
+    Get started by following the steps in ml.trainer.py and ml.model.py
     """
 
     def __init__(self):
@@ -23,21 +22,21 @@ class Emily:
 
     def predict(self, sample, model_path):
         """
-        This function calls the __call__ function from the Predictor class in model.predictor.py.
+        This function calls the __call__ function from the Predictor class in ml.predictor.py.
         Make sure the __call__ method is implemented correctly
         """
         return self.predictor(sample, model_path)
 
     def train(self, dataset_path, save_path):
         """
-        This function calls the __call__ function from the Trainer class in model.trainer.py.
+        This function calls the __call__ function from the Trainer class in ml.trainer.py.
         Make sure the __call__ method is implemented correctly
         """
         return self.trainer(dataset_path, save_path)
 
     def evaluate(self, dataset_path, model_path):
         """
-        This function calls the __call__ function from the Evaluator class in model.evaluator.py.
+        This function calls the __call__ function from the Evaluator class in ml.evaluator.py.
         Make sure the __call__ method is implemented correctly
         """
         return self.evaluator(dataset_path, model_path)

@@ -1,5 +1,5 @@
+**Note:** Currently the Nvidia Driver installation process only works for Linux based operating systems and is only tested on Ubuntu 20.04.1 LTS.
 1. Run Emily doctor by typing `emily doctor` into a terminal and pressing enter.  
-**Note:** Currently the Nvidia Driver installation process only works for Linux based operating systems and is only tested on Ubuntu 20.04.1 LTS
 2. If Nvidia Driver has a green tick next to it, a compatible Nvidia driver is already installed on your computer, and no further action is required.  
    [[images/setup-nvidia-driver/general/nvidia installed.png]]
 3. If Nvidia Driver has a yellow X next to it, a compatible Nvidia driver is not installed on your computer, and Emily doctor can install it for you.  
