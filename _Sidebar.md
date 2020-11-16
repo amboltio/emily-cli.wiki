@@ -23,5 +23,5 @@
   * [[Face mask detection]]
   * [[Text recognition]]
   * [[Object detection w/ CUDA]]
-  * [[Recommender system]]
+  * [[Recommendation]]
   * [[Sentiment analysis]]
