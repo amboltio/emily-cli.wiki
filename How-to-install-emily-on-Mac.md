@@ -25,3 +25,4 @@ Emily has now been installed on your computer, congratulations! In order to run 
 **Note:** When first running `emily`, you will be prompted for whether or not you want to upload anonymous usage data to the Emily team. 
 The data sent is completely anonymous, and is used by the Emily team to immediately detect bugs and evaluate the value of new features based on our users' usage patterns. 
 Press `n` to deny, or press any other button to confirm. You can always turn Emily's telemetry on or off with `emily telemetry on` or `emily telemetry off`. 
+[[images/install/emily-telemetry-after-install.png]]
