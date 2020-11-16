@@ -4,4 +4,6 @@ The demo code is available at [link](https://github.com/amboltio/emily-cli/tree/
 
 ![Face Mask Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png =100x20 "Face Mask Detector")
 
-<img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500" align=center/>
+<center>
+<img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500"/>
+</center>
