@@ -16,3 +16,5 @@
 * [[Demos]]
   * [[Linear regression]]
   * [[Face mask detection]]
+  * [[Text recognition]]
+  * [[Object detection w/ CUDA]]
