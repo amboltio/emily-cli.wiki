@@ -1,4 +1,6 @@
 [[Home]]
+* [[How to install Emily on Mac]]
+* [[How to uninstall Emily on Mac]]
 * [[How to install Emily on Linux]]
 * [[How to uninstall Emily on Linux]]
 * [[How to install Emily on Windows]]
