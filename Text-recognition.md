@@ -1,0 +1,4 @@
+This guide will show you how to implement a text recognition model in the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition).
+
+# Data
+We will be working with dataset made for this project. The dataset is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series intents related to a pizza ordering chatbot. These intents contains the sentences(patterns) a pizza vendor is expected to say and their associated class(context). The patters are in danish and an example is the pattern _hæng lige på_ which is given the context _wait_.
