@@ -84,7 +84,67 @@ class Model(torch.nn.Module):
 
 The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
 
-### Implement the forward method
+### Implement the Model's forward method
 
+Now we will define the forward method of the Model class. The forward method is the method which takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later.
+
+First, we have to import the convolution functions module from PyTorch to utilize pre-made activation methods and pooling methods.
+
+```
+import torch  
+from torch.nn import functional as F    # This will import PyTorch's convolution function module 
+
+class Model(torch.nn.Module):
+    # class code below
+    ...
+```
+
+Next, we will define the forward method (```def forward(self, sample):```):
+
+```
+class Model(torch.nn.Module):
+    
+    # class code above
+    ...
+
+    def forward(self, sample):
+        # First layer
+        x = self.conv1(sample)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Second layer
+        x = self.conv2(x)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Third layer
+        x = self.conv3(x)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Fourth layer
+        x = self.dropout1(x)
+        x = self.conv4(x)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Fifth layer
+        x = torch.flatten(x, 1)
+        x = self.fc1(x)
+        x = F.relu(x)
+        x = self.dropout2(x)
+
+        # Final layer
+        x = self.dropout2(x)
+        x = self.fc2(x)
+        output = F.log_softmax(x, dim=1)
+        return output
+    
+    # class code below
+    ...
+```
+
+What the forward method will do, is take a sample (an image) as input and output two probabilities, one for whether the face in the input image is wearing a facemask and one for whether the face is not wearing a facemask. The fully connected layer (```self.fc2(x)```) outputs two numbers, which are then converted to probabilities by the softmax layer (```F.log_softmax(x, dim=1)```).
 
 
