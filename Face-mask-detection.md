@@ -46,7 +46,7 @@ ml/
 
 ## Implementing a Face Mask Classifier (PyTorch)
 
-Now that we have imported the Face Detector into our project, we will implement a face mask classifier, which given an image of a face will predict whether the face is wearing a face mask or not. 
+Now that we have imported the Face Detector into our project, we will implement a face mask classifier, which given an image from the face detector, will predict whether the face is wearing a face mask or not. 
 
 The face mask classifier will be implemented inside the **model.py** file inside the ml-folder. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
 
@@ -56,7 +56,7 @@ First we will import PyTorch at the top of our **model.py** file and make our **
 import torch  # This will import PyTorch
 
 class Model(torch.nn.Module):
-    # Class code below
+    # class code below
 ```
  
 
