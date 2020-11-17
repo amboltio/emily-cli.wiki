@@ -14,6 +14,7 @@ The demo code is available at [link](https://github.com/amboltio/emily-cli/tree/
 
 Firstly, we create an empty Emily API project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` to make an Emily API project called **face-mask-detector**. 
 
-When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount data, select **yes**, and enter a path to an empty folder called **pretrained_models**, in which we will download a pre-trained Face mask classifier to later on. E.g. /user/name/pretrained_models. **Note:** you have to create this folder. 
+When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount data, select **yes**, and enter ./data/ **pretrained_models**, in which we will download a pre-trained Face mask classifier to later on. E.g. /user/name/pretrained_models. **Note:** you have to create this folder. 
 Finally, agree to have VS Code and Docker automatically start.
+
 
