@@ -6,7 +6,7 @@ If you want to learn more about how the Face Mask detector is implemented in det
 
 ## Content of this demo
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
-2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-face-detector-opencv)
+2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
 3. [Implementing a Face Mask Classifier (PyTorch)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#implementing-a-face-mask-classifier-pytorch)
 
 ### What you will end up with
@@ -23,7 +23,7 @@ Firstly, we create an empty [Emily API](https://github.com/amboltio/emily-cli/wi
 
 When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
 
-## Importing the Face Detector (OpenCV)
+## Importing the Pre-made Face Detector (OpenCV)
 
 The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
 For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
