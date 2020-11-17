@@ -245,7 +245,7 @@ The last function before `train` is `__call__` which remains unchanged.
 
 The `train` function is provided two additional arguments `batch_size` and `epoch` which by default are set to `4` and `200`, respectively. The function then creates the path to which the model will be saved(if it does not already exist). It then calls the `_load_train_data` followed by the `_preprocess_train_data`. When these have been called the data is prepared for training. The model is setup by defining the network layers based on the needed input and output size. Lastly the optimizer and criterion is defined and the training is ready to commence. For each epoch, batches are retrieved from the `dataloader`. The batches are forwarded through the network and based on the models prediction the loss can be calculated. This loss is then backpropagated. 
 For each epoch the accuracy of the model is calculated and stored. Finally after the training, the meta data is defined, and the training graph and model are saved. See below:
-```
+```python
 def train(self, dataset_path: str, save_path: str, batch_size=4, epochs=200):
     self.batch_size = batch_size
     self.epochs = epochs
@@ -272,60 +272,60 @@ def train(self, dataset_path: str, save_path: str, batch_size=4, epochs=200):
     acc_history = []
 
     # Fitting and saving the model
-        for epoch in range(epochs):
-            epoch_loss = 0
-            epoch_acc = 0
-            for batch in data_loader:
-                inputs, labels = batch
-                # zero the paramter gradients
-                # to prevent graidnet accumulation
-                optimizer.zero_grad()
+    for epoch in range(epochs):
+    epoch_loss = 0
+    epoch_acc = 0
+        for batch in data_loader:
+            inputs, labels = batch
+            # zero the paramter gradients
+            # to prevent graidnet accumulation
+            optimizer.zero_grad()
 
-                # perform forward pass
-                outputs = self.model(inputs)
+            # perform forward pass
+            outputs = self.model(inputs)
 
-                # cross entropy loss expectes the target as a single
-                # number between 0 and #classses which is determined as:
-                target = torch.max(labels, 1)[1]
+            # cross entropy loss expects the target as a single
+            # number between 0 and number of classses which is determined as:
+            target = torch.max(labels, 1)[1]
 
-                # calculate loss
-                loss = criterion(outputs, target)
+            # calculate loss
+            loss = criterion(outputs, target)
 
-                # determine paramter gradients
-                loss.backward()
+            # determine paramter gradients
+            loss.backward()
 
-                # update paramters based on gradients
-                optimizer.step()
+            # update paramters based on gradients
+            optimizer.step()
 
-                # calculte accuracy
-                # this accuracy is simply the percentage of predictions
-                # with the correct class having the highest activation
-                pred_idxs = torch.argmax(outputs, dim=1)
-                label_idxs = torch.argmax(labels, dim=1)
-                acc = (pred_idxs == label_idxs).float().sum() / len(inputs)
+            # calculte accuracy
+            # this accuracy is simply the percentage of predictions
+            # with the correct class having the highest activation
+            pred_idxs = torch.argmax(outputs, dim=1)
+            label_idxs = torch.argmax(labels, dim=1)
+            acc = (pred_idxs == label_idxs).float().sum() / len(inputs)
 
-                # accumulate loss and acc for the epoch
-                epoch_loss += loss
-                epoch_acc += acc
+            # accumulate loss and acc for the epoch
+            epoch_loss += loss
+            epoch_acc += acc
 
-            # calculate epoch loss and acc and append it to the training history
-            epoch_loss = epoch_loss / len(data_loader)
-            epoch_acc = epoch_acc / len(data_loader)
-            loss_history.append(epoch_loss)
-            acc_history.append(epoch_acc)
+        # calculate epoch loss and acc and append it to the training history
+        epoch_loss = epoch_loss / len(data_loader)
+        epoch_acc = epoch_acc / len(data_loader)
+        loss_history.append(epoch_loss)
+        acc_history.append(epoch_acc)
 
-        # Define meta data used to save as 'checkpoint'
-        meta_data = {'epoch': epoch + 1,
-                     'loss': float(epoch_loss),
-                     'acc': float(epoch_acc),
-                     'input_size': input_size,
-                     'output_size': output_size,
-                     'optimizer': str(optimizer).splitlines(),
-                     'model': str(self.model).splitlines()}
+    # Define meta data used to save as 'checkpoint'
+    meta_data = {'epoch': epoch + 1,
+                 'loss': float(epoch_loss),
+                 'acc': float(epoch_acc),
+                 'input_size': input_size,
+                 'output_size': output_size,
+                 'optimizer': str(optimizer).splitlines(),
+                 'model': str(self.model).splitlines()}
 
-        # Save training diagram
-        self.model.save_training_diagram(save_path, acc_history, loss_history)
+    # Save training diagram
+    self.model.save_training_diagram(save_path, acc_history, loss_history)
 
-        # Save and return the trained model
-        return self.model.save_model(save_path, meta_data, optimizer)
+    # Save and return the trained model
+    return self.model.save_model(save_path, meta_data, optimizer)
 ```
