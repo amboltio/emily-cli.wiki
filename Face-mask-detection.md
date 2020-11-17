@@ -1,10 +1,10 @@
-This guide will show you how to implement and use a Face Mask Detector. The Face Mask Detector will be implemented using the Emily API, build with the [Emily CLI](https://github.com/amboltio/emily-cli) (```emily build api <projectName>```) command. 
+This guide will show you how to implement and use a Face Mask Detector. The Face Mask Detector will be implemented using the Emily API, build with the [Emily CLI](https://github.com/amboltio/emily-cli) and it's (```emily build api <projectName>```) command. 
 
 If you want to jump ahead and run the demo, the code and guide for getting started is available here: [Face Mask Detector](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api).
 
 If you want to learn more about how the Face Mask detector is implemented in detail and how an Emily API is structured, please continue reading.
 
-## Content in this demo
+## Content of this demo
 1. Creating an Emily API Project
 2. Importing the Face Detector (OpenCV)
 3. Implement a Face Mask Classifier (PyTorch)
