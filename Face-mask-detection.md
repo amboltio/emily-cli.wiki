@@ -7,7 +7,7 @@ If you want to learn more about how the Face Mask detector is implemented in det
 ## Content of this demo
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
 2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-face-detector-opencv)
-3. [Implementing a Face Mask Classifier (PyTorch)]((https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project))
+3. [Implementing a Face Mask Classifier (PyTorch)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#implementing-a-face-mask-classifier-pytorch)
 
 ### What you will end up with
 1. A Face Mask Detector implemented in the Emily API.
