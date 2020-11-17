@@ -10,7 +10,7 @@ If you want to learn more about how the Face Mask detector is implemented in det
 3. Implement a Face Mask Classifier (PyTorch)
 
 ### What you will end up with
-1. A Face Mask Detector implemented as an Emily API framework.
+1. A Face Mask Detector implemented in the Emily API.
 2. A simple client for testing the API (requires a device with webcam).  
 
 <div align="center">
