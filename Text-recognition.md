@@ -28,7 +28,7 @@ Now that the data has been made ready, an Emily project can be created. See [[Ho
 ## Emily API
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
 
-### [emily.py](emily.py)
+### emily.py
 No changes are needed in this file, so leave it as it is.
 
 ### [[model.py]]
