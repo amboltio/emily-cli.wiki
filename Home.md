@@ -23,7 +23,7 @@ In this Wiki you can find guides on how to install and how to use the Emily CLI 
 * Demonstrations
     * [Linear regression](https://github.com/amboltio/emily-cli/wiki/Linear-regression)
     * Face mask detector (TBA)
-    * Text recognition (https://github.com/amboltio/emily-cli/wiki/Text-recognition)
+    * [Text recognition](https://github.com/amboltio/emily-cli/wiki/Text-recognition)
     * Object detection w/ CUDA (TBA)
 
 Code for the demonstration can be found and downloaded from the [Emily CLI github repository](https://github.com/amboltio/emily-cli).
