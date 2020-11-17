@@ -2,7 +2,7 @@ This guide will show you how to implement a text recognition model in the Emily 
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
 - [Emily API](#emily-api)
-  * [[[emily.py]]](#--emilypy--)
+  * [emily.py](#--emilypy--)
   * [[[model.py]]](#--modelpy--)
   * [[[trainer.py]]](#--trainerpy--)
   * [[[evaluator.py]]](#--evaluatorpy--)
@@ -28,7 +28,7 @@ Now that the data has been made ready, an Emily project can be created. See [[Ho
 ## Emily API
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
 
-### [[emily.py]]
+### [emily.py](emily.py)
 No changes are needed in this file, so leave it as it is.
 
 ### [[model.py]]
@@ -489,7 +489,7 @@ def evaluate(self, dataset_path: str, model_path: str, batch_size=4, load_method
 
     return {"loss": float(loss), "acc": float(acc)}
 ```
-### [[evaluator.py]]
+### [[predictor.py]]
 In this file additional libraries must be imported. These are the same as for evaluation but also includes [`numpy`](https://numpy.org/) for data manipulation. These are added in the beginning of the file, following the import of the `Model` class, as such:
 ```python
 import numpy as np
