@@ -1,4 +1,4 @@
-This guide will show you how to implement a text recognition model in the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition).
+This guide will show you how to implement a text recognition model in the Emily framework. Please note this demonstration is not supports to provide an in-depth on text recognition but rather show how to implement such solutions within the emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) along with instructions on how the use/call the API.
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
 - [Emily API](#emily-api)
@@ -23,6 +23,8 @@ The dataset for this demo is a single file named `intents_pizza_chatbot-danish.j
     ]
 }
 ```
+This dataset must be downloaded from the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) and places in a folder you create in the project called `emily/data/`. As it is done in the repository.
+
 ## Create Emily project
 Now that the data has been made ready, an Emily project can be created. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api test-recognition` to make an Emily project called `text-recognition`. Select the full image as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to preform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
 
@@ -550,3 +552,6 @@ def _postprocess(self, prediction):
 The last function before `predict` is `__call__` which remains unchanged.
 
 The `predict` function is provided one additional arguments `load_method` which by default is set to `state dict`. `predict` then performs the same model path check as in `evaluate`. It then calls `_preprocess` to prepare the sample for the model. The sample is then passed through the model and its class and probability is determined using `_postprocess`. Finally the result is returned.
+
+## Conclusion
+You have now seen how the implement text recognition to predict the class/context of sentences in the Emily framework. You can now try to improve the model by expanding the network architecture defined in [model.py](#modelpy) or improving the preprocessing steps by for example counting the number of times a words is present in a sentence instead of just if it is present of now. You could also try to create your own dataset and see if you can make the computer understand the context of sentences related to a different topic.
