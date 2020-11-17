@@ -31,6 +31,7 @@
    You may see a notice in the bottom-right corner saying
    "Configuration file(s) have changed: ./docker-compose.yml. The container might need to be rebuilt to apply the changes."
    If this is the case, press the "Rebuild" button to rebuild the container and reload VS Code.
+
    5c. You can now test to see if the project works. Open a terminal by going to the top menu in VS Code and select Terminal -> New Terminal. In this terminal, enter `python api.py` and press `enter`. Now open another terminal in the same way as before and type `curl http://127.0.0.1:4242/api/health`. If you see the following output, then congratulations, your Emily project is ready to get started!
 
    [[images/setup-api/setup-api8.png]]
