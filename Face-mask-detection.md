@@ -10,7 +10,7 @@ The demo code is available at [link](https://github.com/amboltio/emily-cli/tree/
 <img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500"/>
 </div>
 
-## Create Emily Project
+## Create Emily API Project
 
 Firstly, we create an empty Emily API project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` to make an Emily API project called **face-mask-detector**. 
 
