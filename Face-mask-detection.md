@@ -34,7 +34,7 @@ Download the **face_detector.py** file and place it in the ml-folder inside the 
 
 The ml-folder inside the **face-mask-detector** project should now look the following:
 ```
-/ml
+ml/
   - __init__.py
   - emily.py
   - evaluator.py
