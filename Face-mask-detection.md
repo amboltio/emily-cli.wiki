@@ -7,7 +7,7 @@ If you want to learn more about how the Face Mask detector is implemented in det
 ## Content of this demo
 1. Creating an Emily API Project
 2. Importing the Face Detector (OpenCV)
-3. Implement a Face Mask Classifier (PyTorch)
+3. Implementing a Face Mask Classifier (PyTorch)
 
 ### What you will end up with
 1. A Face Mask Detector implemented in the Emily API.
@@ -23,10 +23,18 @@ Firstly, we create an empty Emily API project using the Emily CLI. Open a termin
 
 When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
 
-## Import the Face Detector (OpenCV)
+## Importing the Face Detector (OpenCV)
 
-The first step of being able to detect whether a person is wearing a face mask or not is to find faces in the input image. For that purpose, a very simple face detector class has been created which can be seen and downloaded here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py)
+The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py)
 
-The FaceDetector class makes use of the very popular computer vision library [OpenCV](https://opencv.org/) and 
+The FaceDetector class makes use of the very popular computer vision library [OpenCV](https://opencv.org/).
+Download the **face_detector.py** file and place it in the ml-folder inside the **face-mask-detector project**. 
 
+## Implementing a Face Mask Classifier (PyTorch)
+
+Now that we have imported the Face Detector, we will implement a face mask classifier, which given an image of a face will predict whether the face a wearing a face mask. 
+
+**Input**: An image of a face
+**Output**: **True**, if the person is wearing a face mask, **False**, if the person is not wearing a face mask.
+ 
 
