@@ -50,6 +50,7 @@ Now that we have imported the Face Detector into our project, we will implement 
 
 The face mask classifier will be implemented inside the **model.py** file inside the ml-folder. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
 
+### Import PyTorch
 First we will import PyTorch at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
 
 ```
@@ -58,5 +59,24 @@ import torch  # This will import PyTorch
 class Model(torch.nn.Module):
     # class code below
 ```
- 
+
+### Define the layers of the Face Mask Classifier Neural Network
+In the Model class' constructor (```def __init__(self)```) we will define the layers of the face mask classifier.
+
+```
+class Model(torch.nn.Module):
+
+    def __init__(self):
+        super().__init__()  # Inherit methods from the super class which this class extends from
+        self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)
+        self.conv2 = torch.nn.Conv2d(32, 64, 3, 1)
+        self.conv3 = torch.nn.Conv2d(64, 128, 3, 1)
+        self.conv4 = torch.nn.Conv2d(128, 128, 3, 1)
+        self.dropout1 = torch.nn.Dropout(0.25)
+        self.dropout2 = torch.nn.Dropout(0.5)
+        self.fc1 = torch.nn.Linear(4608, 128)
+        self.fc2 = torch.nn.Linear(128, 2)
+    
+    # class code below
+```
 
