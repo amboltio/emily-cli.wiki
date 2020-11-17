@@ -19,7 +19,7 @@
   * [[trainer.py]]
   * [[evaluator.py]]
 * [[Demos]]
-  * [[Linear regression]]
+  * [[House price prediction]]
   * [[Face mask detection]]
   * [[Text recognition]]
   * [[Object detection w/ CUDA]]
