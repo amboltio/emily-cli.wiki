@@ -2,8 +2,8 @@ This guide will show you how to implement a text recognition model in the Emily 
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
 - [Emily API](#emily-api)
-  * [[[emily.py]]](#modelpy)
-  * [[[model.py]]](#modelpy)
+  * [emily.py](#modelpy)
+  * [model.py](#modelpy)
   * [[[trainer.py]]](#trainerpy)
   * [[[evaluator.py]]](#evaluatorpy)
 ## Data
@@ -28,7 +28,7 @@ Now that the data has been made ready, an Emily project can be created. See [[Ho
 ## Emily API
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
 
-### [[emily.py]]
+### emily.py
 No changes are needed in this file, so leave it as it is.
 
 ### [[model.py]]
