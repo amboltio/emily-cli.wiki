@@ -1,8 +1,15 @@
-This guide will show you how to implement and use a Face Mask Detector. The Face Mask Detector will be implemented using the Emily API framework build with the [Emily CLI](https://github.com/amboltio/emily-cli) (```emily build api <projectName>```). 
+This guide will show you how to implement and use a Face Mask Detector. The Face Mask Detector will be implemented using the Emily API, build with the [Emily CLI](https://github.com/amboltio/emily-cli) (```emily build api <projectName>```) command. 
 
-The demo code is available at [link](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api).
+If you want to jump ahead and run the demo, the code and guide for getting started is available here: [Face Mask Detector](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api).
 
-### What you will get
+If you want to learn more about how the Face Mask detector is implemented in detail and how an Emily API is structured, please continue reading.
+
+## Content in this demo
+1. Creating an Emily API Project
+2. Importing the Face Detector (OpenCV)
+3. Implement a Face Mask Classifier (PyTorch)
+
+### What you will end up with
 1. A Face Mask Detector implemented as an Emily API framework.
 2. A simple client for testing the API (requires a device with webcam).  
 
@@ -10,11 +17,16 @@ The demo code is available at [link](https://github.com/amboltio/emily-cli/tree/
 <img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500"/>
 </div>
 
-## Create Emily API Project
+## Creating an Emily API Project
 
 Firstly, we create an empty Emily API project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` to make an Emily API project called **face-mask-detector**. 
 
-When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount data, select **yes**, and enter ./data/ **pretrained_models**, in which we will download a pre-trained Face mask classifier to later on. E.g. /user/name/pretrained_models. **Note:** you have to create this folder. 
-Finally, agree to have VS Code and Docker automatically start.
+When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
+
+## Import the Face Detector (OpenCV)
+
+The first step of being able to detect whether a person is wearing a face mask or not is to find faces in the input image. For that purpose, a very simple face detector class has been created which can be seen and downloaded here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py)
+
+The FaceDetector class makes use of the very popular computer vision library [OpenCV](https://opencv.org/) and 
 
 
