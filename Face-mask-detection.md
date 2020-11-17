@@ -35,19 +35,28 @@ Download the **face_detector.py** file and place it in the ml-folder inside the 
 The ml-folder inside the **face-mask-detector** project should now look the following:
 ```
 /ml
-    - __init__.py
-    - emily.py
-    - evaluator.py
-    - face_detector.py
-    - model.py
-    - predictor.py
-    - trainer.py
+  - __init__.py
+  - emily.py
+  - evaluator.py
+  - face_detector.py
+  - model.py
+  - predictor.py
+  - trainer.py
 ```
 
 ## Implementing a Face Mask Classifier (PyTorch)
 
-Now that we have imported the Face Detector into our project, we will implement a face mask classifier, which given an image of a face will predict whether the face a wearing a face mask or not. 
+Now that we have imported the Face Detector into our project, we will implement a face mask classifier, which given an image of a face will predict whether the face is wearing a face mask or not. 
 
-The face mask classifier will be implemented inside the /ml/model.py
+The face mask classifier will be implemented inside the **model.py** file inside the ml-folder. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
+
+First we will import PyTorch at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
+
+```
+import torch  # This will import PyTorch
+
+class Model(torch.nn.Module):
+    # Class code below
+```
  
 
