@@ -18,7 +18,7 @@ test.to_csv(r'test_data.csv', index=False)
 Run the script in a terminal by typing `python split.py` or `python3 split.py`, depending on your python installation, and you should see two new files in your `data` folder called `train_data.csv` and `test_data.csv`.
 
 # Create Emily project
-Now that the data has been made ready, we can create the Emily project. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api linear-regression` to make an Emily project called `linear-regression`. Select the slim image, and say no to GPU and CUDA support. When asked whether you want to mount data, select yes, and enter the path to the `data` folder that you created in the previous step. For example, if the `data` folder was created in the `Documents` folder, type `/home/user/Documents/data` when prompted. Finally, agree to have VS Code and Docker automatically start.
+Now that the data has been made ready, we can create the Emily project. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api house-price-prediction` to make an Emily project called `house-price-prediction`. Select the slim image, and say no to GPU and CUDA support. When asked whether you want to mount data, select yes, and enter the path to the `data` folder that you created in the previous step. For example, if the `data` folder was created in the `Documents` folder, type `/home/user/Documents/data` when prompted. Finally, agree to have VS Code and Docker automatically start.
 
 # Emily API
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
