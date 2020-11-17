@@ -2,10 +2,10 @@ This guide will show you how to implement a text recognition model in the Emily 
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
 - [Emily API](#emily-api)
-  * [emily.py](#--emilypy--)
-  * [[[model.py]]](#--modelpy--)
-  * [[[trainer.py]]](#--trainerpy--)
-  * [[[evaluator.py]]](#--evaluatorpy--)
+  * [[[emily.py]]](#modelpy)
+  * [[[model.py]]](#modelpy)
+  * [[[trainer.py]]](#trainerpy)
+  * [[[evaluator.py]]](#evaluatorpy)
 ## Data
 The dataset for this demo is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series intents related to a pizza ordering chatbot. These intents contains the sentences(patterns) a pizza vendor is expected to say and their associated class(context). The patters are in danish and an example is the pattern `hæng lige på` which is given the context `wait`. The data format is illustrated below:
 ```
@@ -28,7 +28,7 @@ Now that the data has been made ready, an Emily project can be created. See [[Ho
 ## Emily API
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
 
-### emily.py
+### [[emily.py]]
 No changes are needed in this file, so leave it as it is.
 
 ### [[model.py]]
