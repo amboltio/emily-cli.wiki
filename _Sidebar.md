@@ -11,8 +11,6 @@
   * [[How to set up Nvidia Driver with Emily]]
   * [[How to set up Nvidia Docker with Emily]]
 * [[How to set up an Emily project]]
-  * [[How to set up an Emily API project]]
-  * [[How to set up an empty Emily project]]
 * [[The Emily API]]
   * [[api.py]]
   * [[emily.py]]
