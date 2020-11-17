@@ -1,11 +1,11 @@
-This guide will show you how to implement a face mask detector. The face mask detector will be implemented using the Emily API, build with the [Emily CLI](https://github.com/amboltio/emily-cli) and it's (```emily build api <projectName>```) command. 
+This guide will show you how to implement a face mask detector. The face mask detector will be implemented using the [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API), build with the [Emily CLI](https://github.com/amboltio/emily-cli) and it's (```emily build api <projectName>```) command. 
 
 If you want to jump ahead and run the demo, the code and guide for getting started is available here: [Face Mask Detector](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api).
 
-If you want to learn more about how the Face Mask detector is implemented in detail and how an Emily API is structured, please continue reading.
+If you want to learn more about how the Face Mask detector is implemented in detail, please continue reading.
 
 ## Content of this demo
-1. Creating an Emily API Project
+1. Creating an [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) Project
 2. Importing the Face Detector (OpenCV)
 3. Implementing a Face Mask Classifier (PyTorch)
 
@@ -19,7 +19,7 @@ If you want to learn more about how the Face Mask detector is implemented in det
 
 ## Creating an Emily API Project
 
-Firstly, we create an empty Emily API project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` to make an Emily API project called **face-mask-detector**. 
+Firstly, we create an empty [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` to make an [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project called **face-mask-detector**. 
 
 When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
 
@@ -34,7 +34,6 @@ Download the **face_detector.py** file and place it in the ml-folder inside the 
 
 Now that we have imported the Face Detector, we will implement a face mask classifier, which given an image of a face will predict whether the face a wearing a face mask. 
 
-**Input**: An image of a face
-**Output**: **True**, if the person is wearing a face mask, **False**, if the person is not wearing a face mask.
+The implementation 
  
 
