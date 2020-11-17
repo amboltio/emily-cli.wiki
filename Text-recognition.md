@@ -1,4 +1,4 @@
-This guide will show you how to implement a text recognition model in the Emily framework. Please note this demonstration is not supports to provide an in-depth on text recognition but rather show how to implement such solutions within the emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) along with instructions on how the use/call the API.
+This guide will show you how to implement a text recognition model in the Emily framework. Please note this demonstration is not supposed to provide an in-depth on text recognition, but rather show how to implement such solutions within the emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) along with instructions on how the use/call the API.
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
 - [Emily API](#emily-api)
@@ -7,8 +7,10 @@ This guide will show you how to implement a text recognition model in the Emily 
   * [trainer.py](#trainerpy)
   * [evaluator.py](#evaluatorpy)
   * [predictor.py](#predictorpy)
+- [Conclusion](#conclusion)
+
 ## Data
-The dataset for this demo is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series intents related to a pizza ordering chatbot. These intents contains the sentences(patterns) a pizza vendor is expected to say and their associated class(context). The patters are in danish and an example is the pattern `hæng lige på` which is given the context `wait`. The data format is illustrated below:
+The dataset for this demo is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series intents related to a pizza ordering chatbot. These intents contains the sentences(patterns) a pizza vendor is expected to say and their associated class(context). The patters are in Danish and an example is the pattern `hæng lige på` which is given the context `wait`. The data format is illustrated below:
 ```
 {"intents": [
         {"tag": "order",
@@ -23,10 +25,10 @@ The dataset for this demo is a single file named `intents_pizza_chatbot-danish.j
     ]
 }
 ```
-This dataset must be downloaded from the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) and places in a folder you create in the project called `emily/data/`. As it is done in the repository.
+This dataset must be downloaded from the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) and placed in a folder you create, within the project, called `emily/data/`. As it is done in the repository.
 
 ## Create Emily project
-Now that the data has been made ready, an Emily project can be created. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api test-recognition` to make an Emily project called `text-recognition`. Select the full image as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to preform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
+Now that the data has been made ready, an Emily project can be created. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api test-recognition` to make an Emily project called `text-recognition`. Select the full image, as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to preform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
 
 ## Emily API
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
@@ -49,7 +51,7 @@ The `Model` class is then set to inhered from the `torch.nn.Module` as such:
 class Model(nn.Module):
 ```
 
-The `__init__` function is left as is however another function called `define_network_layer` is added to the `Model` class. This function will define the layers from which the model architecture is created. In cases where the input and output size of the network is known these layers can be defined in the `__init__` function instead. The `define_network_layer` function is defined after `__init__` as such:
+The `__init__` function is left as is, however another function called `define_network_layer` is added to the `Model` class. This function will define the layers from which the model architecture is created. In cases where the input and output size of the network is known these layers can be defined in the `__init__` function instead. The `define_network_layer` function is defined after `__init__` as such:
 ```python
 def define_network_layers(self, input_size, output_size):
     self.fc1 = nn.Linear(input_size, 128)
@@ -68,7 +70,7 @@ def forward(self, x):
     return x
 ```
 
-The `save_model` function is changed to be able to save a trained model as both a `state dict` and a `check point`. Having saved the model as a `check points` enables easy continuation of model training at a later time. Lastly meta data about the training is also saved as this is needed to load the model again since the input and output size must be known. This is done as shown:
+The `save_model` function is changed to be able to save a trained model as both a `state dict` and a `checkpoint`. Having saved the model as a `checkpoint` enables easy continuation of model training at a later time. Lastly meta data about the training is also saved as this is needed to load the model again, because the input and output size must be known. This is done as shown:
 ```python
 def save_model(self, save_path: str, meta_data: dict, optimizer):
     model_state_dict_name = 'model_state_dict.pt'
@@ -90,7 +92,7 @@ def save_model(self, save_path: str, meta_data: dict, optimizer):
 	return True
 ```
 
-The `load_model` function is changed to enable the loading of models with different input and output sizes. Furthermore it is able to load a model as either a `state dict` or a `check point`. This is done by first loading the meta data(in which the input and output size of the network is defined). This information is then used to define the network layers and lastly depending on the loading method chosen the model is wither loaded from a `state dict` or a `checkpoint`. The implementation is shown below:
+The `load_model` function is changed to enable the loading of models with different input and output sizes. Furthermore it is able to load a model as either a `state dict` or a `checkpoint`. This is done by first loading the meta data(in which the input and output size of the network is defined). This information is then used to define the network layers and lastly depending on the loading method chosen the model is either loaded from a `state dict` or a `checkpoint`. The implementation is shown below:
 ```python
 def load_model(self, model_path, load_method=None):
     if load_method is None:
@@ -106,7 +108,7 @@ def load_model(self, model_path, load_method=None):
             return self.load_state_dict(checkpoint['model_state_dict'])
 ```
 
-An additional function is added to the file named `save_training_diagram`. This function will take the training history of the model accuracy and loss and plot it on an image which is saved after training along with the model. This function is defined as shown:
+An additional function is added to the file, named `save_training_diagram`. This function will take the training history of the model accuracy and loss, and plot it on an image which is saved after training, along with the model. This function is defined as below:
 ```python
 def save_training_diagram(self, save_path, acc_history, loss_history):
     fig, axes = plt.subplots(nrows=1, ncols=2, figsize=(10, 6))
@@ -208,7 +210,7 @@ def _define_vocab_classes_documents(self, train_data, save_path):
     return classes, documents, vocab
 ```
 
-The `_create_dataloader` function takes the documents and separates them into a list of patters and a list of the classes associated to each pattern. Furthermore each pattern is encoded into _"bag og words"_ form, which create a matrix representation of the vocabulary with 1 for the words from the vocabulary, which exist in the pattern, and 0 for words that do not. Lastly the list of patterns and list of classes are randomly shuffled converted to tensors and used to create a `dataloader`.
+The `_create_dataloader` function takes the `documents` and separates them into a list of patters and a list of the classes associated to each pattern. Furthermore each pattern is encoded into _"bag og words"_ form, which create a matrix representation of the vocabulary with 1 for the words from the vocabulary, which exist in the pattern, and 0 for words that do not. Lastly the list of patterns and list of classes are randomly shuffled converted to tensors and used to create a `dataloader`.
 ```python
 def _create_dataloader(self, classes, documents, vocab):
     inputs = []
@@ -252,7 +254,7 @@ def _create_dataloader(self, classes, documents, vocab):
 
 The last function before `train` is `__call__` which remains unchanged.
 
-The `train` function is provided two additional arguments `batch_size` and `epoch` which by default are set to `4` and `200`, respectively. The function then creates the path to which the model will be saved(if it does not already exist). It then calls the `_load_train_data` followed by the `_preprocess_train_data`. When these have been called the data is prepared for training. The model is setup by defining the network layers based on the needed input and output size. Lastly the optimizer and criterion is defined and the training is ready to commence. For each epoch, batches are retrieved from the `dataloader`. The batches are forwarded through the network and based on the models prediction the loss can be calculated. This loss is then backpropagated. 
+The `train` function is provided two additional arguments `batch_size` and `epoch` which by default are set to `4` and `200`, respectively. The function then creates the path to which the model will be saved(if it does not already exist). It then calls the `_load_train_data` followed by the `_preprocess_train_data`. When these have been called the data is prepared for training. The model is setup by defining the network layers based on the needed input and output size. Lastly the optimizer and criterion is defined and the training is ready to commence. For each epoch, batches are retrieved from the `dataloader`. The batches are forwarded through the network and based on the models prediction, the loss can be calculated. This loss is then backpropagated. 
 For each epoch the accuracy of the model is calculated and stored. Finally after the training, the meta data is defined, and the training graph and model are saved. See below:
 ```python
 def train(self, dataset_path: str, save_path: str, batch_size=4, epochs=200):
@@ -369,7 +371,7 @@ def __init__(self):
     self.ds = DanishStemmer()
 ```
 
-As with training, before defining the `evaluate` function all other functions in the class will be defined as these will be utillized by `evaluate`. The first function is `_load_train_data`. This function simply opens the `.json` file at the provided path and loads it as a `dict`:
+As with `trainer`, before defining the `evaluate` function all other functions in the class will be defined as these will be utilized by `evaluate`. The first function is `_load_train_data`. This function simply opens the `.json` file at the provided path and loads it as a `dict`:
 ```python
 def _load_test_data(self, dataset_path):
     # open data file
@@ -388,7 +390,7 @@ def _preprocess_test_data(self, test_data):
     dataloader = self._create_dataloader(documents)
     return dataloader
 ```
-The `_define_documents` function loops through all the intents in the provided data file and extracts the documents:
+The `_define_documents` function loops through all the intents in the provided data file and extracts the `documents`:
 ```python
 def _define_documents(self, test_data):
     intents = test_data
@@ -440,7 +442,7 @@ def _create_dataloader(self, documents):
 
 The last function before `evaluate` is `__call__` which remains unchanged.
 
-The `evaluate` function is provided two additional arguments `batch_size` and `load_method` which by default are set to `4` and `state dict`, respectively. Initially the function determines if the `model_path` has changed from the last class, if so it updates the model to the one at the provided path. The test data is then loaded using `_load_test_data` and a `dataloader` is constructed using `_preprocess_test_data`. The evaulation criterion is set and the function loops over the entire dataset batch by batch. It determines the loss and accuracy of the model for each batch and after the loop is complete determines the overall loss and accuracy of the model on the given test dataset - which it returns.
+The `evaluate` function is provided two additional arguments `batch_size` and `load_method` which by default are set to `4` and `state dict`, respectively. Initially the function determines if the `model_path` has changed from the last class, if so it updates the model to the one at the provided path. The test data is then loaded using `_load_test_data` and a `dataloader` is constructed using `_preprocess_test_data`. The evaluation criterion is set and the function loops over the entire dataset - batch by batch. It determines the loss and accuracy of the model, for each batch. After the loop is complete, it determines the overall loss and accuracy of the model, on the given test dataset, which it then returns. See below:
 ```python
 def evaluate(self, dataset_path: str, model_path: str, batch_size=4, load_method='state dict'):
     # (Re)load model if the given model path differes from the privous model path
@@ -511,7 +513,7 @@ import torch
 from torch.nn.functional import softmax
 ```
 
-The `__init__` function is the same as used for evaluation. Before defining `predict` - `_preprocess` and `_postprocess` will be defined. `_preprocess` takes the input sentence and encodes it into the _"bag og words"_ format and returns it. If no words form the sentence are present in the vocabulary `_preprocess` will return `None`. This if because if not words are present in the vocabulary the model will not be able to make a valid prediction.  
+The `__init__` function is the same as used for evaluation. Before defining `predict` - `_preprocess` and `_postprocess` will be defined. `_preprocess` takes the input sentence and encodes it into the _"bag og words"_ format and returns it. If no words from the sentence are present in the vocabulary `_preprocess` will return `None`. This if because, if not words are present in the vocabulary, the model will not be able to make a valid prediction.  
 ```python
 def _preprocess(self, sample):
     # tokenize and stem the pattern
@@ -552,6 +554,34 @@ def _postprocess(self, prediction):
 The last function before `predict` is `__call__` which remains unchanged.
 
 The `predict` function is provided one additional arguments `load_method` which by default is set to `state dict`. `predict` then performs the same model path check as in `evaluate`. It then calls `_preprocess` to prepare the sample for the model. The sample is then passed through the model and its class and probability is determined using `_postprocess`. Finally the result is returned.
+```python
+def predict(self, sample: str, model_path: str, load_method='state dict'):
+    # (Re)load model if the given model path differs from the pervious model path
+    if model_path != self.model_path:
+        self.model = Model()
+        self.model.load_model(model_path, load_method)
+        self.model.eval()
+
+        # load configuration data
+        self.vocab = pickle.load(open(os.path.join(model_path, 'vocab.pkl'), 'rb'))
+        self.classes = pickle.load(open(os.path.join(model_path, 'classes.pkl'), 'rb'))
+
+        self.model_path = model_path
+
+    # Preprocess the inputted sample to prepare it for the model
+    preprocessed_sample = self._preprocess(sample)
+    if preprocessed_sample is None:
+        return None
+
+    # Forward the preprocessed sample into the model as defined in the __call__ function in the Model class
+    prediction = self.model(preprocessed_sample)
+    if prediction is None:
+        return None
+
+    # Postprocess the prediction to prepare it for the client
+    postprocessed_prediction = self._postprocess(prediction)
+    return postprocessed_prediction
+```
 
 ## Conclusion
-You have now seen how the implement text recognition to predict the class/context of sentences in the Emily framework. You can now try to improve the model by expanding the network architecture defined in [model.py](#modelpy) or improving the preprocessing steps by for example counting the number of times a words is present in a sentence instead of just if it is present of now. You could also try to create your own dataset and see if you can make the computer understand the context of sentences related to a different topic.
+You have now seen how the implement text recognition to predict the class/context of sentences in the Emily framework. You can now try to improve the model by expanding the network architecture defined in [model.py](#modelpy) or improving the preprocessing steps by for example counting the number of times a words is present in a sentence, instead of just, if it is present or not. You could also try to create your own dataset and see if you can make the computer understand the context of sentences related to a different topic.
