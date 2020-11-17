@@ -22,7 +22,7 @@ In this Wiki you can find guides on how to install and how to use the Emily CLI 
     * [evaluator.py](https://github.com/amboltio/emily-cli/wiki/evaluator.py)
 * Demonstrations
     * [Linear regression](https://github.com/amboltio/emily-cli/wiki/Linear-regression)
-    * Face mask detector (TBA)
+    * [Face mask detector](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection)
     * [Text recognition](https://github.com/amboltio/emily-cli/wiki/Text-recognition)
     * Object detection w/ CUDA (TBA)
 
