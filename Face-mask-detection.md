@@ -25,15 +25,29 @@ When prompted, select the **full emily image** (we will be using PyTorch for thi
 
 ## Importing the Face Detector (OpenCV)
 
-The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py)
+The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
+For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
 
-The FaceDetector class makes use of the very popular computer vision library [OpenCV](https://opencv.org/).
+We will not be going through the face detector in detail here, but refer to the comments in the **face_detector.py** file.
+The FaceDetector class is implemented using the very popular Python computer vision library [OpenCV](https://opencv.org/).
 Download the **face_detector.py** file and place it in the ml-folder inside the **face-mask-detector project**. 
+
+The ml-folder inside the **face-mask-detector** project should now look the following:
+```
+/ml
+    - __init__.py
+    - emily.py
+    - evaluator.py
+    - face_detector.py
+    - model.py
+    - predictor.py
+    - trainer.py
+```
 
 ## Implementing a Face Mask Classifier (PyTorch)
 
-Now that we have imported the Face Detector, we will implement a face mask classifier, which given an image of a face will predict whether the face a wearing a face mask. 
+Now that we have imported the Face Detector into our project, we will implement a face mask classifier, which given an image of a face will predict whether the face a wearing a face mask or not. 
 
-The implementation 
+The face mask classifier will be implemented inside the /ml/model.py
  
 
