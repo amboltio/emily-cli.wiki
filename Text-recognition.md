@@ -2,7 +2,7 @@ This guide will show you how to implement a text recognition model in the Emily 
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
 - [Emily API](#emily-api)
-  * [emily.py](#--emilypy--)
+  * [[[emily.py]]](#--emilypy--)
   * [[[model.py]]](#--modelpy--)
   * [[[trainer.py]]](#--trainerpy--)
   * [[[evaluator.py]]](#--evaluatorpy--)
@@ -402,6 +402,7 @@ def _define_documents(self, test_data):
 ```
 
 The `_create_dataloader` works similarly to the on in the training:
+```python
 def _create_dataloader(self, documents):
     inputs = []
     labels = []
@@ -437,7 +438,7 @@ def _create_dataloader(self, documents):
 The last function before `evaluate` is `__call__` which remains unchanged.
 
 The `evaluate` function is provided two additional arguments `batch_size` and `load_method` which by default are set to `4` and `state dict`, respectively. Initially the function determines if the `model_path` has changed from the last class, if so it updates the model to the one a the provided path. The test data is then loaded using `_load_test_data` and a `dataloader` is constructed using `_preprocess_test_data`. The evaulation criterion is set and the function loops over the entire dataset batch by batch. It determines the loss and accuracy of the model for each batch and after the loop is complete determines the overall loss and accuracy of the model on the given test dataset - which it returns.
-```
+```python
 def evaluate(self, dataset_path: str, model_path: str, batch_size=4, load_method='state dict'):
     # (Re)load model if the given model path differes from the privous model path
     if model_path != self.model_path:
