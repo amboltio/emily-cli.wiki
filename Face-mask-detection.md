@@ -58,6 +58,7 @@ import torch  # This will import PyTorch
 
 class Model(torch.nn.Module):
     # class code below
+    ...
 ```
 
 ### Define the layers of the Face Mask Classifier Neural Network
@@ -78,5 +79,7 @@ class Model(torch.nn.Module):
         self.fc2 = torch.nn.Linear(128, 2)
     
     # class code below
+    ...
 ```
 
+The 
