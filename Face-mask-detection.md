@@ -42,11 +42,11 @@ ml/
 ```
 
 ### [[emily.py]]
-The Emily class inside the **emily.py** file is a wrapper class which creates instances of the Predictor, Trainer and Evaluator classes. 
-**No changes are needed in the **emily.py** file, so simply leave it as it is.** 
+The Emily class inside the [[emily.py]] file is a wrapper class which creates instances of the Predictor, Trainer and Evaluator classes. 
+**No changes are needed in the [[emily.py]] file, so simply leave it as it is.** 
 
 ### [[model.py]]
-Inside the **model.py** file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
+Inside the [[model.py]] file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
 
 #### Import libraries
 First we will import PyTorch at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
