@@ -9,7 +9,7 @@ This guide will show you how to implement a text recognition model in the Emily 
   * [trainer.py](#trainerpy)
   * [evaluator.py](#evaluatorpy)
   * [predictor.py](#predictorpy)
-- [Running API](#runningapi)
+- [Running API](#running-api)
 - [Performing training, evaluation and predication](#performing-training--evaluation-and-predication)
   * [Training](#training)
   * [Evaluation](#evaluation)
