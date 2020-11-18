@@ -1,4 +1,4 @@
-[[Home]]
+[[Home]] - The Emily CLI wiki
 * [[How to install Emily]]
   * [[Linux|How to install Emily on Linux]]
   * [[Windows|How to install Emily on Windows]]
