@@ -43,10 +43,10 @@ Now that the data has been made ready, an Emily project can be created. See [[Ho
 [Return to Table-of-Contents](#content-of-this-demo)  
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
 
-### [[emily.py]]
+### [[emily.py]]  
 No changes are needed in this file, so leave it as it is.
 
-### [[model.py]]
+### [[model.py]]  
 In this file additional libraries must be imported. These are: [`os`](https://docs.python.org/3/library/os.html) to join paths and files names, [`json`](https://docs.python.org/3/library/json.html) to save and load meta data about a trained model, [`matplotlib`](https://matplotlib.org/) to create and save a graph of the training process, and [`torch`](https://pytorch.org/) to perform deep learning. These are added in the beginning of the file as such:
 ```python
 import os
@@ -138,7 +138,7 @@ def save_training_diagram(self, save_path, acc_history, loss_history):
 
 Lastly, the `__call__` function is left as is.
 
-### [[trainer.py]]
+### [[trainer.py]]   
 In this file additional libraries must be imported. These are: [`random`](https://docs.python.org/3/library/random.html) to randomly shuffle the data, [`json`](https://docs.python.org/3/library/json.html) to save and load meta data about a trained model, [`pickle`](https://docs.python.org/3/library/pickle.html) to save the dataset vocabulary and classes, [`os`](https://docs.python.org/3/library/os.html) to join paths and files names, [`nltk`](https://www.nltk.org/) for stemming and tokenization, and [`torch`](https://pytorch.org/) to perform deep learning. These are added in the beginning of the file, following the import of the `Model` class, as such:
 ```python
 import random
@@ -350,7 +350,7 @@ def train(self, dataset_path: str, save_path: str, batch_size=4, epochs=200):
     # Save and return the trained model
     return self.model.save_model(save_path, meta_data, optimizer)
 ```
-### [[evaluator.py]]
+### [[evaluator.py]]  
 In this file additional libraries must be imported. These are: [`pickle`](https://docs.python.org/3/library/pickle.html) to save the dataset vocabulary and classes, [`json`](https://docs.python.org/3/library/json.html) to save and load meta data about a trained model, [`os`](https://docs.python.org/3/library/os.html) to join paths and files names, [`nltk`](https://www.nltk.org/) for stemming and tokenization, and [`torch`](https://pytorch.org/) to perform deep learning. These are added in the beginning of the file, following the import of the `Model` class, as such:
 ```python
 import pickle
@@ -504,7 +504,7 @@ def evaluate(self, dataset_path: str, model_path: str, batch_size=4, load_method
 
     return {"loss": float(loss), "acc": float(acc)}
 ```
-### [[predictor.py]]
+### [[predictor.py]]  
 In this file additional libraries must be imported. These are the same as for evaluation but also includes [`numpy`](https://numpy.org/) for data manipulation. These are added in the beginning of the file, following the import of the `Model` class, as such:
 ```python
 import numpy as np
@@ -622,6 +622,7 @@ The repository includes a pre-trained model, hence you can run evaluation or pre
 **Attention**: The very first time you start the server it may take a while to start. This is because it is downloading lools from the [NLTK toolkit](https://www.nltk.org/).  
 
 ### Training
+[Return to Table-of-Contents](#content-of-this-demo)  
 To make a training request to the api a POST request to `http://127.0.0.1:4242/api/train` must be made with the key/value pairs: `dataset_path=emily/data/intents_pizza_chatbot-danish.json` and `save_path=emily/model`. Such a request can be made by running the following command **from a bash terminal**: 
 ```
 curl --location --request POST '127.0.0.1:4242/api/train?dataset_path=emily/data/intents_pizza_chatbot-danish.json&save_path=emily/model'
@@ -639,6 +640,7 @@ You can change the data the model is trained on simply by creating a new `.json`
 **Attention**: It might take some time if the model and dataset you are using a large as the server will only reply when it is done training.
 
 ### Evaluation
+[Return to Table-of-Contents](#content-of-this-demo)  
 To make an evaluation request to the api a POST request to `http://127.0.0.1:4242/api/evaluate` must be made with the key/value pairs: `dataset_path=emily/data/intents_pizza_chatbot-danish.json` and `model_path=emily/model`. Such a request can be made by running the following command **from a bash terminal**: 
 ```
 curl --location --request POST '127.0.0.1:4242/api/evaluate?dataset_path=emily/data/intents_pizza_chatbot-danish.json&model_path=emily/model'
@@ -656,6 +658,7 @@ This should return:
 ```
 
 ### Prediction
+[Return to Table-of-Contents](#content-of-this-demo)  
 To make an prediction request to the api a POST request to `http://127.0.0.1:4242/api/predict` must be made with the key/value pairs: `sample=<"some sample">` and `model_path=emily/model`.  
 **Attention**: Replace `<"some sample">` with a sample of your choosing. It must be a string without `<>`. For example `sample="Er du der"`.
 Such a request can be made by running the following command **from a bash terminal**: 
