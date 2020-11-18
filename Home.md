@@ -4,7 +4,7 @@ The Emily command line interface (CLI) is build for helping developers and teams
 
 In this Wiki you can find guides on how to install and how to use the Emily CLI as well as demos. Use the sidebar on the right or the links below to navigate the wiki.
 
-* How to install Emily
+* [How to install Emily](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily)
     * [Linux](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Linux)
     * [Windows](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Windows)
     * [Mac](https://github.com/amboltio/emily-cli/wiki/How-to-install-emily-on-Mac)
