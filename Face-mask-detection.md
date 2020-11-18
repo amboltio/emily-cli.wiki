@@ -6,8 +6,13 @@ If you want to learn more about how the Face Mask detector is implemented in det
 
 ## Content of this demo
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
-2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
-3. [Implementing a Face Mask Classifier (PyTorch)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#implementing-a-face-mask-classifier-pytorch)
+2. [Implementing the Face Mask Classifier into the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#implementing-a-face-mask-classifier-pytorch)
+    * emily.py
+    * model.py
+    * predictor.py
+    * trainer.py
+    * evaluator.py
+3. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
 
 ### What you will end up with
 1. A Face Mask Detector implemented in the Emily API.
@@ -22,27 +27,6 @@ If you want to learn more about how the Face Mask detector is implemented in det
 Firstly, we create an empty [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` in the terminal, to make an [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project called **face-mask-detector**. 
 
 When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
-
-## Importing the Pre-made Face Detector (OpenCV)
-
-The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
-For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
-
-We will not be going through the face detector in detail here, but refer to the comments in the **face_detector.py** file.
-The FaceDetector class is implemented using the very popular Python computer vision library [OpenCV](https://opencv.org/).
-Download the **face_detector.py** file and place it in the ml-folder inside the **face-mask-detector project**. 
-
-The ml-folder inside the **face-mask-detector** project should now look the following:
-```
-ml/
-  - __init__.py
-  - emily.py
-  - evaluator.py
-  - face_detector.py
-  - model.py
-  - predictor.py
-  - trainer.py
-```
 
 ## Implementing a Face Mask Classifier (PyTorch)
 
@@ -147,4 +131,24 @@ class Model(torch.nn.Module):
 
 What the forward method will do, is take a sample (an image) as input and output two probabilities, one for whether the face in the input image is wearing a facemask and one for whether the face is not wearing a facemask. The fully connected layer (```self.fc2(x)```) outputs two numbers, which are then converted to probabilities by the softmax layer (```F.log_softmax(x, dim=1)```).
 
+## Importing the Pre-made Face Detector (OpenCV)
+
+The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
+For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
+
+We will not be going through the face detector in detail here, but refer to the comments in the **face_detector.py** file.
+The FaceDetector class is implemented using the very popular Python computer vision library [OpenCV](https://opencv.org/).
+Download the **face_detector.py** file and place it in the ml-folder inside the **face-mask-detector project**. 
+
+The ml-folder inside the **face-mask-detector** project should now look the following:
+```
+ml/
+  - __init__.py
+  - emily.py
+  - evaluator.py
+  - face_detector.py
+  - model.py
+  - predictor.py
+  - trainer.py
+```
 
