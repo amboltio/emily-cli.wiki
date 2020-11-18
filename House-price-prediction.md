@@ -158,7 +158,12 @@ Now we implement the `_preprocess` method, in which we transform the input data,
 def _preprocess(self, sample):
     return np.array(float(sample)).reshape(-1,1)
 ```
-The output of the prediction is a number, which does not need any postprocessing. Hence we make no modifications to the `_postprocessing` method. Finally we implement the `predict` method, which first loads the model, then preprocesses the input sample and forwards it to the model in order to make a prediction.
+For the `_postprocess` method, since the `MEDV` variable is given in $1000's, we multiply the result by 1000 and add a dollar symbol to the front.
+```
+def _postprocess(self, prediction):
+    return "$" + str((float(prediction) * 1000))
+```
+Finally we implement the `predict` method, which first loads the model, then preprocesses the input sample and forwards it to the model in order to make a prediction.
 ```python
 def predict(self, sample, model_path):
     # Loads a trained instance of the Model class
