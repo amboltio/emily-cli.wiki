@@ -7,6 +7,7 @@ In this Wiki you can find guides on how to install and how to use the Emily CLI 
 * How to install Emily
     * [Linux](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Linux)
     * [Windows](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Windows)
+    * [Mac](https://github.com/amboltio/emily-cli/wiki/How-to-install-emily-on-Mac)
 * [How to set up Emily - Emily doctor fix](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Emily)
     * [How to set up VS Code with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-VS-Code-with-Emily)
     * [How to set up Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Docker-with-Emily)
