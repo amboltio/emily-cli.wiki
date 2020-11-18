@@ -7,11 +7,8 @@ If you want to learn more about how the Face Mask detector is implemented in det
 ## Content of this demo
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
 2. [Implementing the Face Mask Classifier in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-the-face-mask-classifier-in-the-emily-api)
-    * [emily.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#emilypy)
     * [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy)
     * [predictor.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)
-    * [trainer.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#trainerpy)
-    * [evaluator.py]((https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#evaluatorpy)
 3. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
 
 ### What you will end up with
@@ -41,16 +38,12 @@ ml/
   - trainer.py
 ```
 
-The only files which we will make addition to, are the [[model.py]] and the [[predictor.py]].
-
-### [[emily.py]]
-The Emily class inside the [[emily.py]] file is a wrapper class which creates instances of the Predictor, Trainer and Evaluator classes. 
-**No changes are needed in the [[emily.py]] file, so simply leave it as it is.** 
+The only files which we will make addition to, are the [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy) and the [predictor.py]((https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)). The [[emily.py]], [[trainer.py]] and [[evaluator.py]] files should simply be left as they are for this demo. 
 
 ### [[model.py]]
 Inside the [[model.py]] file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
 
-#### Import libraries
+#### Import necessary libraries
 First we will import PyTorch at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
 
 ```
