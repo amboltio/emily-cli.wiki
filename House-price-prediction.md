@@ -94,6 +94,7 @@ def train(self, dataset_path, save_path):
     # Preprocess the dataset
     preprocessed_train_data = self._preprocess_train_data(train_data)
 
+    # Train the model
     X = pd.DataFrame(preprocessed_train_data['RM'])
     y = pd.DataFrame(preprocessed_train_data['MEDV'])
     self.model.fit(X,y)
@@ -139,6 +140,7 @@ def evaluate(self, dataset_path, model_path):
     # Preprocess dataset to prepare it for the evaluator
     test_dataset = self._preprocess_test_data(test_data)
 
+    # Evaluate model
     predictions = self.model(test_dataset['RM'].values.reshape(-1,1))
     actual = test_dataset['MEDV']
 
