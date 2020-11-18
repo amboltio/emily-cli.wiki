@@ -4,8 +4,8 @@ This guide will show you how to implement a text recognition model in the Emily 
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
 - [Emily API](#emily-api)
-- [Running API](#running-api)
-- [Performing training, evaluation and prediction](#performing-training-evaluation-and-prediction)
+- [Testing API](#testing-api)
+- [Using API](#using-api)
   * [Training](#training)
   * [Evaluation](#evaluation)
   * [Prediction](#prediction)
@@ -42,7 +42,7 @@ Now that the Emily project is created and ready, let's go through each of the fi
 - [evaluator.py](evaluator.py-for-Text-Recognition)
 - [predictor.py](predictor.py-for-Text-Recognition)
 
-## Running API
+## Testing API
 [Return to Table-of-Contents](#content-of-this-demo)  
 Start the Text Recogition API by executing the following command **from the terminal in VSCode**:
 ```
@@ -66,7 +66,7 @@ This should return:
 }
 ```
 
-## Performing training, evaluation and prediction
+## Using API
 [Return to Table-of-Contents](#content-of-this-demo)  
 The repository includes a pre-trained model, hence you can run evaluation or prediction without training a model first. However for continuity, how to send a training request will initially be explained followed by evaluation and lastly prediction.  
 **Attention**: The very first time you start the server it may take a while to start. This is because it is downloading lools from the [NLTK toolkit](https://www.nltk.org/).  
