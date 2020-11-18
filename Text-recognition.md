@@ -13,10 +13,12 @@ This guide will show you how to implement a text recognition model in the Emily 
 - [Performing training, evaluation and prediction](#performing-training-evaluation-and-prediction)
   * [Training](#training)
   * [Evaluation](#evaluation)
-  * [prediction](#prediction)
+  * [Prediction](#prediction)
 - [Conclusion](#conclusion)
 
 ## Data
+## Content of this demo
+[Return to Table-of-Contents](#content-of-this-demo)  
 The dataset for this demo is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series of intents related to a pizza ordering chatbot. These intents contain the sentences (patterns) a pizza vendor is expected to say and their associated class (context). The patters are in Danish and an example is the pattern `hæng lige på` which is given the context `wait`. The data format is illustrated below:
 ```
 {"intents": [
@@ -38,6 +40,7 @@ This dataset must be downloaded from the [github repository](https://github.com/
 Now that the data has been made ready, an Emily project can be created. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api text-recognition` to make an Emily project called `text-recognition`. Select the full image, as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to perform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
 
 ## Emily API
+[Return to Table-of-Contents](#content-of-this-demo)  
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
 
 ### [[emily.py]]
@@ -590,6 +593,7 @@ def predict(self, sample: str, model_path: str, load_method='state dict'):
     return postprocessed_prediction
 ```
 ## Running API
+[Return to Table-of-Contents](#content-of-this-demo)  
 Start the Text Recogition API by executing the following command **from the terminal in VSCode**:
 ```
 python api.py
@@ -613,6 +617,7 @@ This should return:
 ```
 
 ## Performing training, evaluation and prediction
+[Return to Table-of-Contents](#content-of-this-demo)  
 The repository includes a pre-trained model, hence you can run evaluation or prediction without training a model first. However for continuity, how to send a training request will initially be explained followed by evaluation and lastly prediction.  
 **Attention**: The very first time you start the server it may take a while to start. This is because it is downloading lools from the [NLTK toolkit](https://www.nltk.org/).  
 
@@ -671,4 +676,5 @@ This should return:
 ```
 
 ## Conclusion
+[Return to Table-of-Contents](#content-of-this-demo)  
 You have now seen how the implement text recognition to predict the class/context of sentences in the Emily framework. You can now try to improve the model by expanding the network architecture defined in [model.py](#modelpy) or improving the preprocessing steps by for example counting the number of times a words is present in a sentence, instead of just checking whether or not it is present. You could also try to create your own dataset and see if you can make the computer understand the context of sentences related to a different topic.
