@@ -1,7 +1,7 @@
 This guide will show you how to predict house prices via a simple linear regression model in the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/house-price-prediction).
 
 # Data
-We will be working with the Boston housing dataset which can be downloaded from [here](https://www.kaggle.com/altavish/boston-housing-dataset). For more info about the dataset, see [this page](https://www.cs.toronto.edu/~delve/data/boston/bostonDetail.html). The dataset contains 506 entries and 14 attributes for each entry. The attributes we will look at in this guide are `RM`, which denotes the number of rooms in a house, and `MEDV`, which denotes the median value of a house in $1000's. Download and extract this dataset into a folder called `data` somewhere.
+We will be working with the Boston housing dataset which can be downloaded [here](https://www.kaggle.com/altavish/boston-housing-dataset). For more info about the dataset, see [this page](https://www.cs.toronto.edu/~delve/data/boston/bostonDetail.html). The dataset contains 506 entries and 14 attributes for each entry. The attributes we will look at in this guide are `RM`, which denotes the number of rooms in a house, and `MEDV`, which denotes the median value of a house in $1000's. Download and extract this dataset into a folder called `data`.
 
 For the purpose of this guide, we will need to split the data into two parts: a training dataset and a test dataset. To do this we will make a small python script which uses the [pandas](https://pandas.pydata.org/) library to read and save the dataset, and the [sklearn](https://scikit-learn.org/stable/) method `train_test_split` to do the splitting of the data. Make a file called `split.py` in the `data` folder where you saved the dataset, and write the following in that file.
 ```python
@@ -32,11 +32,11 @@ In this file, we will specify that we want to use a linear regression model. Fur
 import pickle
 from sklearn.linear_model import LinearRegression
 ```
-After having done these imports, we will specify that we are interested in working with a linear regression model. To do this, we simply let the Model class inherit from the LinearRegression class by writing
+After having done these imports, we will specify that we are interested in working with a linear regression model. To do this, we let the Model class inherit from the LinearRegression class by writing
 ```python
 class Model(LinearRegression):
 ```
-To implement the `forward` method, we simply use the `predict` method inherited from the LinearRegression class.
+To implement the `forward` method, we use the `predict` method inherited from the LinearRegression class.
 ```python
 def forward(self, sample):
     return self.predict(sample)
@@ -76,13 +76,13 @@ def _load_train_data(self, dataset_path):
     train_dataset = pd.read_csv(dataset_path)
     return train_dataset
 ```
-Next we look at the `_preprocess_train_data` method. Here we can preprocess the data in various ways, such as normalising or removing outliers or faulty data. In this simple case, since we are only using one variable, we will simply remove entries that have missing values, since these may cause problems. Strictly speaking, this is not necessary, since if you have a look at the data, neither of the `RM` or `MEDV` attributes have missing values. However, if we want to add more variables later, we should be careful about missing values, so we remove them now. There are various ways to handle missing values, such as assigning the average or most common value. Here we will simply remove them using the `dropna` method from pandas.
+Next we look at the `_preprocess_train_data` method. Here we can preprocess the data in various ways, such as normalising or removing outliers or faulty data. In this simple case, since we are only using one variable, we will simply remove entries that have missing values, since these may cause problems. Strictly speaking, this is not necessary, since if you have a look at the data, neither of the `RM` or `MEDV` attributes have missing values. However, if we want to add more variables later, we should be careful about missing values, so we remove them now. There are various ways to handle missing values, such as assigning the average or most common value. Here we remove them using the `dropna` method from pandas.
 ```python
 def _preprocess_train_data(self, train_data):
     preprocessed_train_data = train_data.dropna()
     return preprocessed_train_data
 ```
-Now we can implement the main `train` method. First we simply read and preprocess the data using the methods we just implemented. Then we select the variable we wish to use to predict, which in this case is the number of rooms given by the `RM` column, and save it to the variable `X`, and also select the variable which we wish to predict, which in this case is the median value given by the `MEDV` column, and save it to the variable `y`. We then fit a model based on these variables and save it.
+Now we can implement the main `train` method. First we read and preprocess the data using the methods we just implemented. Then we select the variable we wish to use to predict, which in this case is the number of rooms given by the `RM` column, and save it to the variable `X`, and also select the variable which we wish to predict, which in this case is the median value given by the `MEDV` column, and save it to the variable `y`. We then fit a model based on these variables and save it.
 ```python
 def train(self, dataset_path, save_path):
     """
@@ -115,13 +115,13 @@ def _load_test_data(self, dataset_path):
     test_dataset = pd.read_csv(dataset_path)
     return test_dataset
 ```
-In order to implement the `_preprocess_test_data` method, we simply replicate the steps we took to preprocess the training data. In this case, this means that we simply remove missing values.
+In order to implement the `_preprocess_test_data` method, we simply replicate the steps we took to preprocess the training data. In this case, this means that we only remove missing values.
 ```python
 def _preprocess_test_data(self, test_data):
     preprocessed_test_data = test_data.dropna()
     return preprocessed_test_data
 ```
-With these methods implemented, we can now implement the `evaluate` method. We first load the model and save it and the path to the model in the Evaluate class, so that we can retrieve them later. Then we load and preprocess the test data using the methods we implemented previously. Then we make predictions on the test dataset by passing the `RM` data to the model, which returns the predicted values for this data, and we find the actual values in the `MEDV` column in the dataset. Then we compare the two using the `mean_absolute_error` method, and the result of this comparison is the score which we return.
+With these methods implemented, we can now implement the `evaluate` method. We first load the model and save it so that we can retrieve it later. Then we load and preprocess the test data using the methods we implemented previously. Then we make predictions on the test dataset by passing the `RM` data to the model, which returns the predicted values for this data, and we find the actual values in the `MEDV` column in the dataset. Then we compare the two using the `mean_absolute_error` method, and the result of this comparison is the score which we return.
 ```python
 def evaluate(self, dataset_path, model_path):
     """
