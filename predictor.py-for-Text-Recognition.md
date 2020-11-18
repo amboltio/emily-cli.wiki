@@ -89,4 +89,4 @@ def predict(self, sample: str, model_path: str, load_method='state dict'):
     postprocessed_prediction = self._postprocess(prediction)
     return postprocessed_prediction
 ```
-[Next](Text-recognition#running-api) how the API is used will be shown.
+[Next](Text-recognition#testing-api) how the API is used will be shown.
