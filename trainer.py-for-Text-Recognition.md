@@ -1,5 +1,6 @@
 Return to [text recognition](Text-recognition#emily-api) demo.  
 See original template for this file at [[trainer.py]].  
+Review changes to [previous](model.py-for-Text-Recognition) file.  
 
 In this file additional libraries must be imported. These are: [`random`](https://docs.python.org/3/library/random.html) to randomly shuffle the data, [`json`](https://docs.python.org/3/library/json.html) to save and load meta data about a trained model, [`pickle`](https://docs.python.org/3/library/pickle.html) to save the dataset vocabulary and classes, [`os`](https://docs.python.org/3/library/os.html) to join paths and files names, [`nltk`](https://www.nltk.org/) for stemming and tokenization, and [`torch`](https://pytorch.org/) to perform deep learning. These are added in the beginning of the file, following the import of the `Model` class, as such:
 ```python
