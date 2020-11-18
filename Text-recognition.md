@@ -41,7 +41,12 @@ Now that the data has been made ready, an Emily project can be created. See [[Ho
 
 ## Emily API
 [Return to Table-of-Contents](#content-of-this-demo)  
-Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
+Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed. Select each file its review the changes.
+- [emily.py](emily.py-for-Text-Recognition)
+- [model.py](model.py-for-Text-Recognition)
+- [trainer.py](trainer.py-for-Text-Recognition)
+- [evaluator.py](evaluator.py-for-Text-Recognition)
+- [predictor.py](predictor.py-for-Text-Recognition)
 
 ### [[emily.py]]  
 No changes are needed in this file, so leave it as it is.
