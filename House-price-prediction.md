@@ -215,11 +215,7 @@ This means that the mean absolute error of our model is about $4000.
 Finally, let's try to make a prediction. If we have a house with 6 rooms, how much does the model predict that our house will be worth? To see this, we make a POST request to `http://127.0.0.1:4242/api/train` where the key `sample` has value `6` and the key `model_path` has value `data/model.sav`. This should give you the following output
 ```
 {
-    "prediction": [
-        [
-            19.588876274013202
-        ]
-    ]
+    "prediction": "$19588.8762740132"
 }
 ```
 This means that the model predicts that a house with 6 rooms should have a value of around $19500.
