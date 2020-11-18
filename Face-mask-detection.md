@@ -6,7 +6,7 @@ If you want to learn more about how the Face Mask detector is implemented in det
 
 ## Content of this demo
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
-2. [Implementing the Face Mask Classifier in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-the-face-mask-classifier-in-the-emily-api)
+2. [Implementing the Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-the-face-mask-detector-in-the-emily-api)
     * [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy)
     * [predictor.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)
 3. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
@@ -25,7 +25,7 @@ Firstly, we create an empty [Emily API](https://github.com/amboltio/emily-cli/wi
 
 When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
 
-## Implementing the Face Mask Classifier in the Emily API
+## Implementing the Face Mask Detector in the Emily API
 
 Now that the Emily API is created and ready, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. As of right now the ml folder in the project should contain the following files:
 ```
