@@ -10,7 +10,7 @@ This guide will show you how to implement a text recognition model in the Emily 
 - [Conclusion](#conclusion)
 
 ## Data
-The dataset for this demo is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series intents related to a pizza ordering chatbot. These intents contains the sentences(patterns) a pizza vendor is expected to say and their associated class(context). The patters are in Danish and an example is the pattern `hæng lige på` which is given the context `wait`. The data format is illustrated below:
+The dataset for this demo is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series of intents related to a pizza ordering chatbot. These intents contains the sentences(patterns) a pizza vendor is expected to say and their associated class(context). The patters are in Danish and an example is the pattern `hæng lige på` which is given the context `wait`. The data format is illustrated below:
 ```
 {"intents": [
         {"tag": "order",
