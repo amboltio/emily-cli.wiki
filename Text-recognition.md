@@ -36,6 +36,7 @@ The dataset for this demo is a single file named `intents_pizza_chatbot-danish.j
 This dataset must be downloaded from the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) and placed in a folder you create, within the project, called `emily/data/`, as it is done in the repository.
 
 ## Create Emily project
+[Return to Table-of-Contents](#content-of-this-demo)  
 Now that the data has been made ready, an Emily project can be created. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api text-recognition` to make an Emily project called `text-recognition`. Select the full image, as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to perform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
 
 ## Emily API
