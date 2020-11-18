@@ -41,6 +41,8 @@ ml/
   - trainer.py
 ```
 
+The only files which we will make addition to, are the [[model.py]] and the [[predictor.py]].
+
 ### [[emily.py]]
 The Emily class inside the [[emily.py]] file is a wrapper class which creates instances of the Predictor, Trainer and Evaluator classes. 
 **No changes are needed in the [[emily.py]] file, so simply leave it as it is.** 
