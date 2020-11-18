@@ -30,11 +30,25 @@ When prompted, select the **full emily image** (we will be using PyTorch for thi
 
 ## Implementing the Face Mask Classifier in the Emily API
 
-Now that we have imported the Face Detector into our project, we will implement a face mask classifier, which given an image from the face detector, will predict whether the face is wearing a face mask or not. 
+Now that the Emily API is created and ready, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. As of right now the ml folder in the project should contain the following files:
+```
+ml/
+  - __init__.py
+  - emily.py
+  - evaluator.py
+  - model.py
+  - predictor.py
+  - trainer.py
+```
 
-The face mask classifier will be implemented inside the **model.py** file inside the ml-folder. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
+### [[emily.py]]
+The Emily class inside the **emily.py** file is a wrapper class which creates instances of the Predictor, Trainer and Evaluator classes. 
+**No changes are needed in the **emily.py** file, so simply leave it as it is.** 
 
-### Import PyTorch
+### [[model.py]]
+Inside the **model.py** file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
+
+#### Import libraries
 First we will import PyTorch at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
 
 ```
