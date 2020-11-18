@@ -92,4 +92,4 @@ def save_training_diagram(self, save_path, acc_history, loss_history):
 
 Lastly, the `__call__` function is left as is.
 
-Review changes to the [next]() file 
+Review changes to the [next](trainer.py-for-Text-Recognition) file 
