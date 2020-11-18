@@ -46,7 +46,7 @@ import torch
 from torch import nn
 ```
 
-The `Model` class is then set to inhered from the `torch.nn.Module` as such:
+The `Model` class is then set to inherit from the `torch.nn.Module` as such:
 ```python
 class Model(nn.Module):
 ```
@@ -92,7 +92,7 @@ def save_model(self, save_path: str, meta_data: dict, optimizer):
 	return True
 ```
 
-The `load_model` function is changed to enable the loading of models with different input and output sizes. Furthermore it is able to load a model as either a `state dict` or a `checkpoint`. This is done by first loading the meta data(in which the input and output size of the network is defined). This information is then used to define the network layers and lastly depending on the loading method chosen the model is either loaded from a `state dict` or a `checkpoint`. The implementation is shown below:
+The `load_model` function is changed to enable the loading of models with different input and output sizes. Furthermore it is able to load a model as either a `state dict` or a `checkpoint`. This is done by first loading the meta data (in which the input and output size of the network is defined). This information is then used to define the network layers and lastly depending on the loading method chosen the model is either loaded from a `state dict` or a `checkpoint`. The implementation is shown below:
 ```python
 def load_model(self, model_path, load_method=None):
     if load_method is None:
@@ -136,7 +136,7 @@ import json
 import pickle
 import os
 
-# Natural language toolkit (used for semming and tokenization)
+# Natural language toolkit (used for stemming and tokenization)
 import nltk
 nltk.download('punkt', quiet=True)
 nltk.download('wordnet', quiet=True)
@@ -175,7 +175,7 @@ def _preprocess_train_data(self, train_data, save_path):
     return dataloader, input_size, output_size
 ```
 
-The `_define_vocab_classes_documents` function loops through all the intents in the provided data file. It then determines the `classes`, words(stored in the `vocab`) and `documents` in the file. The 
+The `_define_vocab_classes_documents` function loops through all the intents in the provided data file. It then determines the `classes`, words (stored in the `vocab`) and `documents` in the file. The 
 `classes` and `vocab` are saved for later use and all three are returned. 
 ```python
 def _define_vocab_classes_documents(self, train_data, save_path):
@@ -210,7 +210,7 @@ def _define_vocab_classes_documents(self, train_data, save_path):
     return classes, documents, vocab
 ```
 
-The `_create_dataloader` function takes the `documents` and separates them into a list of patters and a list of the classes associated to each pattern. Furthermore each pattern is encoded into _"bag og words"_ form, which create a matrix representation of the vocabulary with 1 for the words from the vocabulary, which exist in the pattern, and 0 for words that do not. Lastly the list of patterns and list of classes are randomly shuffled converted to tensors and used to create a `dataloader`.
+The `_create_dataloader` function takes the `documents` and separates them into a list of patterns and a list of the classes associated to each pattern. Furthermore each pattern is encoded into _"bag of words"_ form, which create a matrix representation of the vocabulary with 1 for the words from the vocabulary, which exist in the pattern, and 0 for words that do not. Lastly the list of patterns and list of classes are randomly shuffled, converted to tensors, and used to create a `dataloader`.
 ```python
 def _create_dataloader(self, classes, documents, vocab):
     inputs = []
@@ -254,7 +254,7 @@ def _create_dataloader(self, classes, documents, vocab):
 
 The last function before `train` is `__call__` which remains unchanged.
 
-The `train` function is provided two additional arguments `batch_size` and `epoch` which by default are set to `4` and `200`, respectively. The function then creates the path to which the model will be saved(if it does not already exist). It then calls the `_load_train_data` followed by the `_preprocess_train_data`. When these have been called the data is prepared for training. The model is setup by defining the network layers based on the needed input and output size. Lastly the optimizer and criterion is defined and the training is ready to commence. For each epoch, batches are retrieved from the `dataloader`. The batches are forwarded through the network and based on the models prediction, the loss can be calculated. This loss is then backpropagated. 
+The `train` function is provided two additional arguments `batch_size` and `epoch` which by default are set to `4` and `200`, respectively. The function then creates the path to which the model will be saved (if it does not already exist). It then calls the `_load_train_data` followed by the `_preprocess_train_data`. When these have been called the data is prepared for training. The model is setup by defining the network layers based on the needed input and output size. Lastly the optimizer and criterion is defined and the training is ready to commence. For each epoch, batches are retrieved from the `dataloader`. The batches are forwarded through the network and based on the models prediction, the loss can be calculated. This loss is then backpropagated. 
 For each epoch the accuracy of the model is calculated and stored. Finally after the training, the meta data is defined, and the training graph and model are saved. See below:
 ```python
 def train(self, dataset_path: str, save_path: str, batch_size=4, epochs=200):
@@ -288,27 +288,27 @@ def train(self, dataset_path: str, save_path: str, batch_size=4, epochs=200):
     epoch_acc = 0
         for batch in data_loader:
             inputs, labels = batch
-            # zero the paramter gradients
-            # to prevent graidnet accumulation
+            # zero the parameter gradients
+            # to prevent gradient accumulation
             optimizer.zero_grad()
 
             # perform forward pass
             outputs = self.model(inputs)
 
             # cross entropy loss expects the target as a single
-            # number between 0 and number of classses which is determined as:
+            # number between 0 and number of classes which is determined as:
             target = torch.max(labels, 1)[1]
 
             # calculate loss
             loss = criterion(outputs, target)
 
-            # determine paramter gradients
+            # determine parameter gradients
             loss.backward()
 
-            # update paramters based on gradients
+            # update parameters based on gradients
             optimizer.step()
 
-            # calculte accuracy
+            # calculate accuracy
             # this accuracy is simply the percentage of predictions
             # with the correct class having the highest activation
             pred_idxs = torch.argmax(outputs, dim=1)
@@ -347,7 +347,7 @@ import pickle
 import json
 import os
 
-# Natural language toolkit (used for semming and tokenization)
+# Natural language toolkit (used for stemming and tokenization)
 import nltk
 nltk.download('punkt', quiet=True)
 nltk.download('wordnet', quiet=True)
@@ -406,7 +406,7 @@ def _define_documents(self, test_data):
     return documents
 ```
 
-The `_create_dataloader` works similarly to the on in the training:
+The `_create_dataloader` works similarly to the one in the training:
 ```python
 def _create_dataloader(self, documents):
     inputs = []
@@ -482,7 +482,7 @@ def evaluate(self, dataset_path: str, model_path: str, batch_size=4, load_method
         # calculate loss
         loss += criterion(outputs, target)
 
-        # calculte accuracy
+        # calculate accuracy
         # this accuracy is simply the percentage of predictions
         # with the correct class having the highest activation
         pred_idxs = torch.argmax(outputs, dim=1)
@@ -502,7 +502,7 @@ import pickle
 import json
 import os
 
-# Natural language toolkit (used for semming and tokenization)
+# Natural language toolkit (used for stemming and tokenization)
 import nltk
 nltk.download('punkt', quiet=True)
 nltk.download('wordnet', quiet=True)
@@ -513,7 +513,7 @@ import torch
 from torch.nn.functional import softmax
 ```
 
-The `__init__` function is the same as used for evaluation. Before defining `predict` - `_preprocess` and `_postprocess` will be defined. `_preprocess` takes the input sentence and encodes it into the _"bag og words"_ format and returns it. If no words from the sentence are present in the vocabulary `_preprocess` will return `None`. This if because, if not words are present in the vocabulary, the model will not be able to make a valid prediction.  
+The `__init__` function is the same as used for evaluation. Before defining `predict` - `_preprocess` and `_postprocess` will be defined. `_preprocess` takes the input sentence and encodes it into the _"bag of words"_ format and returns it. If no words from the sentence are present in the vocabulary `_preprocess` will return `None`. This is because if no words are present in the vocabulary, the model will not be able to make a valid prediction.  
 ```python
 def _preprocess(self, sample):
     # tokenize and stem the pattern
@@ -527,7 +527,7 @@ def _preprocess(self, sample):
                 # assign 1 if current word is in the vocabulary position
                 bow[i] = 1
     bow = np.array(bow)
-    # return None if the sum of bow is 0 size that means non of the words
+    # return None if the sum of bow is 0 size, that means none of the words
     # in the input sentence is present in our vocabulary hence no valid
     # prediction can made. Otherwise return the bow in tensor form.
     if sum(bow) == 0:
@@ -539,7 +539,7 @@ def _preprocess(self, sample):
 `_postprocess` takes the prediction made by the model, performs softmax and determines the class with the highest probability. This class along with its probability is then returned.
 ```python
 def _postprocess(self, prediction):
-    # perform softmax to get class probabilies
+    # perform softmax to get class probabilities
     prediction = softmax(prediction, dim=0)
 
     # determine class with the highest probability
@@ -584,4 +584,4 @@ def predict(self, sample: str, model_path: str, load_method='state dict'):
 ```
 
 ## Conclusion
-You have now seen how the implement text recognition to predict the class/context of sentences in the Emily framework. You can now try to improve the model by expanding the network architecture defined in [model.py](#modelpy) or improving the preprocessing steps by for example counting the number of times a words is present in a sentence, instead of just, if it is present or not. You could also try to create your own dataset and see if you can make the computer understand the context of sentences related to a different topic.
+You have now seen how the implement text recognition to predict the class/context of sentences in the Emily framework. You can now try to improve the model by expanding the network architecture defined in [model.py](#modelpy) or improving the preprocessing steps by for example counting the number of times a words is present in a sentence, instead of just checking whether or not it is present. You could also try to create your own dataset and see if you can make the computer understand the context of sentences related to a different topic.
