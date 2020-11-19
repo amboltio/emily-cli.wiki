@@ -67,6 +67,7 @@ class Trainer:
         return dataset
 ``` 
 
+## Preprocessing
 Next, we will create a function for normalising text. We will import the Natural Language ToolKit package `nltk` for doing this. 
 
 Text preprocessing is arduous work, and it's difficult to make efficient without writing ugly code.
