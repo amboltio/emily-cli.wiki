@@ -8,7 +8,7 @@ This is demo we will build the following:
 2. A simple HTML/JS/CSS client that consumes the API
 
 # Data
-We will use the (IMDB Dataset of 50K Movie Reviews)[https://www.kaggle.com/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews] for training and evaluating our model. We are given a CSV file of the following format: 
+We will use the [IMDB Dataset of 50K Movie Reviews](https://www.kaggle.com/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews) for training and evaluating our model. We are given a CSV file of the following format: 
 ```
 review          sentiment
 -------------------------
