@@ -4,10 +4,15 @@ The Emily command line interface (CLI) is build for helping developers and teams
 
 In this Wiki you can find guides on how to install and how to use the Emily CLI as well as demos. Use the sidebar on the right or the links below to navigate the wiki.
 
-* How to install Emily
+* [How to install Emily](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily)
     * [Linux](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Linux)
     * [Windows](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Windows)
-* [How to set up Emily - Emily doctor fix](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Emily)
+    * [Mac](https://github.com/amboltio/emily-cli/wiki/How-to-install-emily-on-Mac)
+* [How to uninstall Emily](https://github.com/amboltio/emily-cli/wiki/How-to-uninstall-Emily)
+    * [Linux](https://github.com/amboltio/emily-cli/wiki/How-to-uninstall-Emily-on-Linux)
+    * [Windows](https://github.com/amboltio/emily-cli/wiki/How-to-uninstall-Emily-on-Windows)
+    * [Mac](https://github.com/amboltio/emily-cli/wiki/How-to-uninstall-emily-on-Mac)
+* [How to set up Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Emily)
     * [How to set up VS Code with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-VS-Code-with-Emily)
     * [How to set up Docker with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Docker-with-Emily)
     * [How to set up Nvidia Driver with Emily](https://github.com/amboltio/emily-cli/wiki/How-to-set-up-Nvidia-Driver-with-Emily)
@@ -21,9 +26,9 @@ In this Wiki you can find guides on how to install and how to use the Emily CLI 
     * [trainer.py](https://github.com/amboltio/emily-cli/wiki/trainer.py)
     * [evaluator.py](https://github.com/amboltio/emily-cli/wiki/evaluator.py)
 * Demonstrations
-    * [Linear regression](https://github.com/amboltio/emily-cli/wiki/Linear-regression)
-    * Face mask detector (TBA)
-    * Text recognition (TBA)
+    * [House price prediction](https://github.com/amboltio/emily-cli/wiki/House-price-prediction)
+    * [Face mask detector](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection)
+    * [Text recognition](https://github.com/amboltio/emily-cli/wiki/Text-recognition)
     * Object detection w/ CUDA (TBA)
 
 Code for the demonstration can be found and downloaded from the [Emily CLI github repository](https://github.com/amboltio/emily-cli).

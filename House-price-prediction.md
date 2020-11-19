@@ -1,10 +1,10 @@
-This guide will show you how to implement a simple linear regression model in the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/linear-regression).
+This guide will show you how to predict house prices via a simple linear regression model in the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/house-price-prediction).
 
 # Data
-We will be working with the Boston housing dataset which can be downloaded from [here](https://www.kaggle.com/altavish/boston-housing-dataset). For more info about the dataset, see [this page](https://www.cs.toronto.edu/~delve/data/boston/bostonDetail.html). The dataset contains 506 entries and 14 attributes for each entry. The attributes we will look at in this guide are `RM`, which denotes the number of rooms in a house, and `MEDV`, which denotes the median value of a house in $1000's. Download and extract this dataset into a folder called `data` somewhere.
+We will be working with the Boston housing dataset which can be downloaded [here](https://www.kaggle.com/altavish/boston-housing-dataset). For more info about the dataset, see [this page](https://www.cs.toronto.edu/~delve/data/boston/bostonDetail.html). The dataset contains 506 entries and 14 attributes for each entry. The attributes we will look at in this guide are `RM`, which denotes the number of rooms in a house, and `MEDV`, which denotes the median value of a house in $1000's. Download and extract this dataset into a folder called `data`.
 
 For the purpose of this guide, we will need to split the data into two parts: a training dataset and a test dataset. To do this we will make a small python script which uses the [pandas](https://pandas.pydata.org/) library to read and save the dataset, and the [sklearn](https://scikit-learn.org/stable/) method `train_test_split` to do the splitting of the data. Make a file called `split.py` in the `data` folder where you saved the dataset, and write the following in that file.
-```
+```python
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
@@ -18,7 +18,7 @@ test.to_csv(r'test_data.csv', index=False)
 Run the script in a terminal by typing `python split.py` or `python3 split.py`, depending on your python installation, and you should see two new files in your `data` folder called `train_data.csv` and `test_data.csv`.
 
 # Create Emily project
-Now that the data has been made ready, we can create the Emily project. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api linear-regression` to make an Emily project called `linear-regression`. Select the slim image, and say no to GPU and CUDA support. When asked whether you want to mount data, select yes, and enter the path to the `data` folder that you created in the previous step. For example, if the `data` folder was created in the `Documents` folder, type `/home/user/Documents/data` when prompted. Finally, agree to have VS Code and Docker automatically start.
+Now that the data has been made ready, we can create the Emily project. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api house-price-prediction` to make an Emily project called `house-price-prediction`. Select the slim image, and say no to GPU and CUDA support. When asked whether you want to mount data, select yes, and enter the path to the `data` folder that you created in the previous step. For example, if the `data` folder was created in the `Documents` folder, type `/home/user/Documents/data` when prompted. Finally, agree to have VS Code and Docker automatically start.
 
 # Emily API
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
@@ -28,21 +28,21 @@ No changes are needed in this file, so we can leave it as it is.
 
 ## [[model.py]]
 In this file, we will specify that we want to use a linear regression model. Furthermore, we need to implement a way to save and load models. For the linear regression model, we want to import the LinearRegression model from [sklearn](https://scikit-learn.org/stable/). For saving and loading, we will use the [pickle](https://docs.python.org/3/library/pickle.html) library. To do this, add the following to the beginning of the file.
-```
+```python
 import pickle
 from sklearn.linear_model import LinearRegression
 ```
-After having done these imports, we will specify that we are interested in working with a linear regression model. To do this, we simply let the Model class inherit from the LinearRegression class by writing
-```
+After having done these imports, we will specify that we are interested in working with a linear regression model. To do this, we let the Model class inherit from the LinearRegression class by writing
+```python
 class Model(LinearRegression):
 ```
-To implement the `forward` method, we simply use the `predict` method inherited from the LinearRegression class.
-```
+To implement the `forward` method, we use the `predict` method inherited from the LinearRegression class.
+```python
 def forward(self, sample):
     return self.predict(sample)
 ```
 Next we will implement the `save_model` method. For this, we will use `pickle.dump` from the pickle library to save a model as a binary file. 
-```
+```python
 def save_model(self, save_path):
     opened_file = open(save_path, 'wb')
     pickle.dump(self, opened_file)
@@ -52,7 +52,7 @@ def save_model(self, save_path):
     return successfully_saved
 ```
 For the `load_model` method, we will instead use `pickle.load` to load a pickled model again. This time we will also implement some error handling in case the model we are trying to load does not exist, which may happen if we forgot to first train and save the model.
-```
+```python
 def load_model(self, model_path):
     try:
         opened_file = open(model_path, 'rb')
@@ -66,24 +66,24 @@ def load_model(self, model_path):
 
 ## [[trainer.py]]
 Next let's have a look at the Trainer class. This class lets us train and save a model based on training data. This model can then later be loaded to make predictions. As part of this class we will be reading and processing data from the dataset, which is stored in a .csv file. Therefore we will import the [pandas](https://pandas.pydata.org/) library which is useful for reading and processing data. So, start the file with
-```
+```python
 from ml.model import Model
 import pandas as pd
 ```
 We first implement the `_load_train_data` method. Here we use the `pandas.read_csv` method, which reads a .csv file into a pandas DataFrame.
-```
+```python
 def _load_train_data(self, dataset_path):
     train_dataset = pd.read_csv(dataset_path)
     return train_dataset
 ```
-Next we look at the `_preprocess_train_data` method. Here we can preprocess the data in various ways, such as normalising or removing outliers or faulty data. In this simple case, since we are only using one variable, we will simply remove entries that have missing values, since these may cause problems. Strictly speaking, this is not necessary, since if you have a look at the data, neither of the `RM` or `MEDV` attributes have missing values. However, if we want to add more variables later, we should be careful about missing values, so we remove them now. There are various ways to handle missing values, such as assigning the average or most common value. Here we will simply remove them using the `dropna` method from pandas.
-```
+Next we look at the `_preprocess_train_data` method. Here we can preprocess the data in various ways, such as normalising or removing outliers or faulty data. In this simple case, since we are only using one variable, we will simply remove entries that have missing values, since these may cause problems. Strictly speaking, this is not necessary, since if you have a look at the data, neither of the `RM` or `MEDV` attributes have missing values. However, if we want to add more variables later, we should be careful about missing values, so we remove them now. There are various ways to handle missing values, such as assigning the average or most common value. Here we remove them using the `dropna` method from pandas.
+```python
 def _preprocess_train_data(self, train_data):
     preprocessed_train_data = train_data.dropna()
     return preprocessed_train_data
 ```
-Now we can implement the main `train` method. First we simply read and preprocess the data using the methods we just implemented. Then we select the variable we wish to use to predict, which in this case is the number of rooms given by the `RM` column, and save it to the variable `X`, and also select the variable which we wish to predict, which in this case is the median value given by the `MEDV` column, and save it to the variable `y`. We then fit a model based on these variables and save it.
-```
+Now we can implement the main `train` method. First we read and preprocess the data using the methods we just implemented. Then we select the variable we wish to use to predict, which in this case is the number of rooms given by the `RM` column, and save it to the variable `X`, and also select the variable which we wish to predict, which in this case is the median value given by the `MEDV` column, and save it to the variable `y`. We then fit a model based on these variables and save it.
+```python
 def train(self, dataset_path, save_path):
     """
     Starts the training of a model based on data loaded by the self._load_train_data function
@@ -94,6 +94,7 @@ def train(self, dataset_path, save_path):
     # Preprocess the dataset
     preprocessed_train_data = self._preprocess_train_data(train_data)
 
+    # Train the model
     X = pd.DataFrame(preprocessed_train_data['RM'])
     y = pd.DataFrame(preprocessed_train_data['MEDV'])
     self.model.fit(X,y)
@@ -104,25 +105,25 @@ def train(self, dataset_path, save_path):
 
 ## [[evaluator.py]]
 The next class we will implement is the Evaluator class, which lets us evaluate a model which we have trained and saved. In order to evaluate a model, we will need to load test data, and for this we will again use the [pandas](https://pandas.pydata.org/) library. Furthermore, we need to use some evaluation metric to evaluate our models, and for this we use the mean absolute error. This is easily done by importing the `mean_absolute_error` from the [sklearn](https://scikit-learn.org/stable/) library. Hence we need the following imports at the beginning of the file.
-```
+```python
 from ml.model import Model
 import pandas as pd
 from sklearn.metrics import mean_absolute_error
 ```
 Next we implement the `_load_test_data` by using the pandas method `pd.read_csv`.
-```
+```python
 def _load_test_data(self, dataset_path):
     test_dataset = pd.read_csv(dataset_path)
     return test_dataset
 ```
-In order to implement the `_preprocess_test_data` method, we simply replicate the steps we took to preprocess the training data. In this case, this means that we simply remove missing values.
-```
+In order to implement the `_preprocess_test_data` method, we simply replicate the steps we took to preprocess the training data. In this case, this means that we only remove missing values.
+```python
 def _preprocess_test_data(self, test_data):
     preprocessed_test_data = test_data.dropna()
     return preprocessed_test_data
 ```
-With these methods implemented, we can now implement the `evaluate` method. We first load the model and save it and the path to the model in the Evaluate class, so that we can retrieve them later. Then we load and preprocess the test data using the methods we implemented previously. Then we make predictions on the test dataset by passing the `RM` data to the model, which returns the predicted values for this data, and we find the actual values in the `MEDV` column in the dataset. Then we compare the two using the `mean_absolute_error` method, and the result of this comparison is the score which we return.
-```
+With these methods implemented, we can now implement the `evaluate` method. We first load the model and save it so that we can retrieve it later. Then we load and preprocess the test data using the methods we implemented previously. Then we make predictions on the test dataset by passing the `RM` data to the model, which returns the predicted values for this data, and we find the actual values in the `MEDV` column in the dataset. Then we compare the two using the `mean_absolute_error` method, and the result of this comparison is the score which we return.
+```python
 def evaluate(self, dataset_path, model_path):
     """
     Evaluates a trained model located at 'model_path' based on test data from the self._load_test_data function
@@ -139,6 +140,7 @@ def evaluate(self, dataset_path, model_path):
     # Preprocess dataset to prepare it for the evaluator
     test_dataset = self._preprocess_test_data(test_data)
 
+    # Evaluate model
     predictions = self.model(test_dataset['RM'].values.reshape(-1,1))
     actual = test_dataset['MEDV']
 
@@ -149,17 +151,22 @@ def evaluate(self, dataset_path, model_path):
 
 ## [[predictor.py]]
 Lastly we take a look at the Predictor class, which lets us make predictions from new data based on the model we have saved. Here we will use the [numpy](https://numpy.org/) library to transform the input sample which we want to predict from. To do this, we import numpy at the beginning of the file.
-```
+```python
 from ml.model import Model
 import numpy as np
 ```
 Now we implement the `_preprocess` method, in which we transform the input data, which is given as a simple number, into a format which is accepted by the model. Here we use the numpy library.
-```
+```python
 def _preprocess(self, sample):
     return np.array(float(sample)).reshape(-1,1)
 ```
-The output of the prediction is a number, which does not need any postprocessing. Hence we make no modifications to the `_postprocessing` method. Finally we implement the `predict` method, which first loads the model, then preprocesses the input sample and forwards it to the model in order to make a prediction.
+For the `_postprocess` method, since the `MEDV` variable is given in $1000's, we multiply the result by 1000 and add a dollar symbol to the front.
 ```
+def _postprocess(self, prediction):
+    return "$" + str((float(prediction) * 1000))
+```
+Finally we implement the `predict` method, which first loads the model, then preprocesses the input sample and forwards it to the model in order to make a prediction.
+```python
 def predict(self, sample, model_path):
     # Loads a trained instance of the Model class
     # If no model has been trained yet proceed to follow the steps in ml.trainer.py
@@ -210,11 +217,7 @@ This means that the mean absolute error of our model is about $4000.
 Finally, let's try to make a prediction. If we have a house with 6 rooms, how much does the model predict that our house will be worth? To see this, we make a POST request to `http://127.0.0.1:4242/api/train` where the key `sample` has value `6` and the key `model_path` has value `data/model.sav`. This should give you the following output
 ```
 {
-    "prediction": [
-        [
-            19.588876274013202
-        ]
-    ]
+    "prediction": "$19588.8762740132"
 }
 ```
 This means that the model predicts that a house with 6 rooms should have a value of around $19500.

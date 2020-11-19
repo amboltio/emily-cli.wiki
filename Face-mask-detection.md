@@ -1,18 +1,163 @@
-This guide will show you how to implement and use a Face Mask Detector. The Face Mask Detector will be implemented using the Emily API framework build with the [Emily CLI](https://github.com/amboltio/emily-cli) (```emily build api <projectName>```). 
+This guide will show you how to implement a face mask detector. The face mask detector will be implemented using the [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API), build with the [Emily CLI](https://github.com/amboltio/emily-cli) and it's (```emily build api <projectName>```) command. 
 
-The demo code is available at [link](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api).
+If you want to jump ahead and run the demo, the code and guide for getting started is available here: [Face Mask Detector](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api).
 
-### What you will get
-1. A Face Mask Detector implemented as an Emily API framework.
+If you want to learn more about how the Face Mask detector is implemented in detail, please continue reading.
+
+## Content of this demo
+1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
+2. [Implementing the Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-the-face-mask-detector-in-the-emily-api)
+    * [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy)
+    * [predictor.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)
+3. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
+
+### What you will end up with
+1. A Face Mask Detector implemented in the Emily API.
 2. A simple client for testing the API (requires a device with webcam).  
 
 <div align="center">
 <img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500"/>
 </div>
 
-## Create Emily Project
+## Creating an Emily API Project
 
-Firstly, we can create an empty Emily API project using the Emily CLI. Open a terminal and navigate to the folder where the new project should be created. Now, write ```emily build api face-mask-detector``` to make an Emily API project called **face-mask-detector**. 
+Firstly, we create an empty [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` in the terminal, to make an [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project called **face-mask-detector**. 
 
-When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount data, select **yes**, and enter a path to an empty folder called **pretrained_models**, in which we will download a pre-trained Face mask classifier to later on. E.g. /user/name/pretrained_models. **Note:** you have to create this folder. 
-Finally, agree to have VS Code and Docker automatically start.
+When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
+
+## Implementing the Face Mask Detector in the Emily API
+
+Now that the Emily API is created and ready, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. As of right now the ml folder in the project should contain the following files:
+```
+ml/
+  - __init__.py
+  - emily.py
+  - evaluator.py
+  - model.py
+  - predictor.py
+  - trainer.py
+```
+
+The only files which we will make addition to, are the [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy) and the [predictor.py]((https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)). The [[emily.py]], [[trainer.py]] and [[evaluator.py]] files should simply be left as they are for this demo. 
+
+### [[model.py]]
+Inside the [[model.py]] file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
+
+#### Import necessary libraries
+First we will import PyTorch at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
+
+```
+import torch  # This will import PyTorch
+
+class Model(torch.nn.Module):
+    # class code below
+    ...
+```
+
+### Define the layers of the Face Mask Classifier Neural Network
+In the Model class' constructor (```def __init__(self)```) we will define the layers of the face mask classifier.
+
+```
+class Model(torch.nn.Module):
+
+    def __init__(self):
+        super().__init__()  # Inherit methods from the super class which this class extends from
+        self.conv1 = torch.nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, stride=1)    
+        self.conv2 = torch.nn.Conv2d(32, 64, 3, 1)
+        self.conv3 = torch.nn.Conv2d(64, 128, 3, 1)
+        self.conv4 = torch.nn.Conv2d(128, 128, 3, 1)
+        self.dropout1 = torch.nn.Dropout(0.25)
+        self.dropout2 = torch.nn.Dropout(0.5)
+        self.fc1 = torch.nn.Linear(4608, 128)
+        self.fc2 = torch.nn.Linear(128, 2)
+    
+    # class code below
+    ...
+```
+
+The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
+
+### Implement the Model's forward method
+
+Now we will define the forward method of the Model class. The forward method is the method which takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later.
+
+First, we have to import the convolution functions module from PyTorch to utilize pre-made activation methods and pooling methods.
+
+```
+import torch  
+from torch.nn import functional as F    # This will import PyTorch's convolution function module 
+
+class Model(torch.nn.Module):
+    # class code below
+    ...
+```
+
+Next, we will define the forward method (```def forward(self, sample):```):
+
+```
+class Model(torch.nn.Module):
+    
+    # class code above
+    ...
+
+    def forward(self, sample):
+        # First layer
+        x = self.conv1(sample)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Second layer
+        x = self.conv2(x)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Third layer
+        x = self.conv3(x)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Fourth layer
+        x = self.dropout1(x)
+        x = self.conv4(x)
+        x = F.relu(x)
+        x = F.max_pool2d(x, 2)
+
+        # Fifth layer
+        x = torch.flatten(x, 1)
+        x = self.fc1(x)
+        x = F.relu(x)
+        x = self.dropout2(x)
+
+        # Final layer
+        x = self.dropout2(x)
+        x = self.fc2(x)
+        output = F.log_softmax(x, dim=1)
+        return output
+    
+    # class code below
+    ...
+```
+
+What the forward method will do, is take a sample (an image) as input and output two probabilities, one for whether the face in the input image is wearing a facemask and one for whether the face is not wearing a facemask. The fully connected layer (```self.fc2(x)```) outputs two numbers, which are then converted to probabilities by the softmax layer (```F.log_softmax(x, dim=1)```).
+
+## Importing the Pre-made Face Detector (OpenCV)
+
+The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
+For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
+
+We will not be going through the face detector in detail here, but refer to the comments in the **face_detector.py** file.
+The FaceDetector class is implemented using the very popular Python computer vision library [OpenCV](https://opencv.org/).
+Download the **face_detector.py** file and place it in the ml-folder inside the **face-mask-detector project**. 
+
+The ml-folder inside the **face-mask-detector** project should now look the following:
+```
+ml/
+  - __init__.py
+  - emily.py
+  - evaluator.py
+  - face_detector.py
+  - model.py
+  - predictor.py
+  - trainer.py
+```
+
