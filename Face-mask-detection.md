@@ -4,7 +4,7 @@ If you want to jump ahead and run the demo, the code and guide for getting start
 
 If you want to learn more about how the Face Mask detector is implemented in detail, please continue reading.
 
-# Content of this demo
+# Table of contents
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
 2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
 3. [Implementing a Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-a-face-mask-detector-in-the-emily-api)
