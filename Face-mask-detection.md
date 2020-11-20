@@ -5,7 +5,7 @@ If you just want to jump ahead and run this demo, a short demo for getting start
 If you want to learn more about how a face mask detector can be implemented in detail, continue reading.
 
 # What you will end up with
-1. A Face Mask Detector implemented in the Emily API.
+1. A [Face Mask Detector](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api) implemented in the Emily API.
 2. A [simple client](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-client) for testing the API (requires a device with webcam).  
 
 <div align="center">
