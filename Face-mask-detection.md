@@ -235,10 +235,10 @@ class Predictor:
 ### The **predict** method
 
 The **predict** method is the main method of the Predictor class. The predict method will do four things:
-    1. Load a pre-trained face mask classifier model given the a path to a model (model_path)
-    2. Pre-process the inputted sample (in our case a base 64 encoded image)
-    3. Forward the preprocessed sample into the loaded model
-    4. Post-process the sample to prepare it for the client
+1. Load a pre-trained face mask classifier model given the a path to a model (model_path)
+2. Pre-process the inputted sample (in our case a base 64 encoded image)
+3. Forward the preprocessed sample into the loaded model
+4. Post-process the sample to prepare it for the client
 
 ```
 class Predictor:
