@@ -324,7 +324,25 @@ class Predictor:
     ...
 ```
 
+### The **\_postprocess** method
 
-* The **\_preprocess** method: which 
-* The **\_postprocess** method: which prepares the output from the model for the client
+The purpose of the **\_postprocess** method is to prepare the output of the face mask classifier model for the client.
+The output of the model is two probabilities; one probability for whether a person in the image is wearing a face mask and one probability for whether the person is not. 
+
+The only thing which is left to do, is check which of the probabilities are greatest and return that one and to convert the outputted probability from being a PyTorch tensor to a float. the **\_postprocess** method then looks the following:
+
+```
+class Predictor:
+    ...
+    def _postprocess(self, prediction):
+        """
+        Steps which prepares the prediction for the client
+        """
+        _, prediction = prediction.max(1)
+        prediction = prediction.detach().cpu().numpy()[0]
+        return prediction
+    ...
+```
+
+
 
