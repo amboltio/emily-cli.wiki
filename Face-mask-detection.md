@@ -272,9 +272,59 @@ class Predictor:
         return prediction
     ...
 ```
+### The **\_preprocess** method
+
+The purpose of the preprocessing method is to prepare the inputted image sample for the model. 
+We convert the 64 bit encoded image into a Pillow (PIL) Image and makes sure to only use the
+3 color channels (some webcameras might have additional channels e.g. an alpha channel). 
+
+Then we pass the image into the face detector. 
+
+Finally, the image is transformed by resizing it to a height of 128 and a width of 128 and 
+converting it into a tensor (This is necessary as our face mask classifier model is a PyTorch model,
+and PyTorch models requires tensor objects as input).
+
+```
+class Predictor:
+    ...
+
+    def _preprocess(self, sample):
+        """
+        Steps which prepares the inputted sample for the model
+        """
+        # Convert the base64 encoded input image into a PIL Image
+        self._image = Image.open(BytesIO(base64.b64decode(sample)))
+        self._image = np.asarray(self._image)
+        self._image = self._image[:,:,:3]
+
+        # Extract the face from the image
+        self._face = self.face_detector.detect_face(self._image)
+        if self._face is None:
+            return None
+        face, eyes = self._face
+        (x1, y1, x2, y2) = face
+        self._face_image = self._image[y1:y2, x1:x2].copy()
+        self._face_image = Image.fromarray(self._image)
+
+        # Define transformation functions and compose into a single PyTorch transformation function
+        transform_fns = transforms.Compose([
+            transforms.Resize((128, 128)),
+            transforms.ToTensor()
+        ])
+
+        # Transform image into a PyTorch Tensor
+        tensor = transform_fns(self._face_image)
+
+        # Append an extra dimension to the image (128, 128, 3) -> (1, 128, 128, 3)
+        tensor = tensor.unsqueeze(0)
+
+        # Prepare the sample for the CPU or GPU
+        tensor = tensor.to(device="cpu")
+        return tensor
+    ...
+```
 
 
-
-* The **\_preprocess** method: which prepares the inputted sample for the model
+* The **\_preprocess** method: which 
 * The **\_postprocess** method: which prepares the output from the model for the client
 
