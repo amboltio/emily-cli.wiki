@@ -30,5 +30,6 @@ In this Wiki you can find guides on how to install and how to use the Emily plat
     * [Face mask detector](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection)
     * [Text recognition](https://github.com/amboltio/emily-cli/wiki/Text-recognition)
     * Object detection w/ CUDA (TBA)
+    * [Sentiment Analysis](https://github.com/amboltio/emily-cli/wiki/Sentiment-analysis)
 
 Code for the demonstration can be found and downloaded from the [Emily platform github repository](https://github.com/amboltio/emily-cli).
