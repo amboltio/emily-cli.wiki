@@ -52,7 +52,6 @@ from torch import nn                    # This will import PyTorch's Neural Netw
 from torch.nn import functional as F    # This will import PyTorch's convolution function module 
 
 class Model(torch.nn.Module):           # The Model inherits methods and properties from the torch.nn.Module
-    # class code below
     ...
 ```
 
@@ -73,7 +72,6 @@ class Model(torch.nn.Module):
         self.fc1 = torch.nn.Linear(4608, 128)
         self.fc2 = torch.nn.Linear(128, 2)
     
-    # class code below
 ```
 
 The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
@@ -85,7 +83,8 @@ Now we will define the forward method (```def forward(self, sample):```) of the 
 ```
 class Model(torch.nn.Module):
     
-    # class code above
+    def __init__(self):
+        ...
     
     def forward(self, sample):
         # First layer
@@ -121,7 +120,7 @@ class Model(torch.nn.Module):
         output = F.log_softmax(x, dim=1)
         return output
     
-    # class code below
+    ...
 ```
 
 What the forward method will do, is take a sample (an image) as input and output two probabilities, one for whether the face in the input image is wearing a facemask and one for whether the face is not wearing a facemask. The fully connected layer (```self.fc2(x)```) outputs two numbers, which are then converted to probabilities by the softmax layer (```F.log_softmax(x, dim=1)```).
