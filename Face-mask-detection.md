@@ -51,7 +51,7 @@ import torch                            # This will import PyTorch
 from torch import nn                    # This will import PyTorch's Neural Network module
 from torch.nn import functional as F    # This will import PyTorch's convolution function module 
 
-class Model(torch.nn.Module):
+class Model(torch.nn.Module):           # The Model inherits methods and properties from the torch.nn.Module
     # class code below
     ...
 ```
