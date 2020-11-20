@@ -29,7 +29,7 @@ When prompted, select the **full emily image** (we will be using PyTorch for thi
 # Importing a Face Detector (OpenCV)
 
 The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
-For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
+For that purpose, a simple face detector class has been created which can be found and downloaded from here: [face_detector.py](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
 
 We will not be going through the face detector in detail here, but refer to the comments in the **face_detector.py** file.
 The FaceDetector class is implemented using the very popular Python computer vision library [OpenCV](https://opencv.org/).
