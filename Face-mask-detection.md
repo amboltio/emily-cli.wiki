@@ -44,10 +44,12 @@ The only files which we will make addition to, are the [model.py](https://github
 Inside the [[model.py]] file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
 
 #### Import necessary libraries
-First we will import PyTorch at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
+First we will import PyTorch and some of it's sub-modules at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
 
 ```
-import torch  # This will import PyTorch
+import torch                            # This will import PyTorch
+from torch import nn                    # This will import PyTorch's Neural Network module
+from torch.nn import functional as F    # This will import PyTorch's convolution function module 
 
 class Model(torch.nn.Module):
     # class code below
@@ -72,34 +74,19 @@ class Model(torch.nn.Module):
         self.fc2 = torch.nn.Linear(128, 2)
     
     # class code below
-    ...
 ```
 
 The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
 
 ### Implement the Model's forward method
 
-Now we will define the forward method of the Model class. The forward method is the method which takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later.
-
-First, we have to import the convolution functions module from PyTorch to utilize pre-made activation methods and pooling methods.
-
-```
-import torch  
-from torch.nn import functional as F    # This will import PyTorch's convolution function module 
-
-class Model(torch.nn.Module):
-    # class code below
-    ...
-```
-
-Next, we will define the forward method (```def forward(self, sample):```):
+Now we will define the forward method (```def forward(self, sample):```) of the Model class. The forward method is the method which takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later. 
 
 ```
 class Model(torch.nn.Module):
     
     # class code above
-    ...
-
+    
     def forward(self, sample):
         # First layer
         x = self.conv1(sample)
@@ -135,10 +122,17 @@ class Model(torch.nn.Module):
         return output
     
     # class code below
-    ...
 ```
 
 What the forward method will do, is take a sample (an image) as input and output two probabilities, one for whether the face in the input image is wearing a facemask and one for whether the face is not wearing a facemask. The fully connected layer (```self.fc2(x)```) outputs two numbers, which are then converted to probabilities by the softmax layer (```F.log_softmax(x, dim=1)```).
+
+Note that the ```__call__``` method in the Model class calls the forward method. The ```__call__``` method is a [built-in Python function](https://docs.python.org/3/library/functions.html), which makes the Model class a 'callable'. This simply means we will be able to write things like:
+
+```
+model = Model()
+model(sample)    # This will pass the sample into the __call__ method
+```
+
 
 ## Importing the Pre-made Face Detector (OpenCV)
 
