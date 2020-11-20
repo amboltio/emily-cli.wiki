@@ -155,7 +155,7 @@ class Model(torch.nn.Module):
 
 ```
 
-#### The **save_model(self, save_path) method**
+#### The **save_model method**
 We will leave this method as it is. The method is only used when training a new model, from within the Trainer class in **trainer.py**.
 
 ### [[predictor.py]]
