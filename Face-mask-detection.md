@@ -43,7 +43,7 @@ The only files which we will make addition to, are the [model.py](https://github
 ### [[model.py]]
 Inside the [[model.py]] file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
 
-#### Import necessary libraries
+#### Import libraries
 First we will import PyTorch and some of it's sub-modules at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
 
 ```
@@ -55,7 +55,7 @@ class Model(torch.nn.Module):           # The Model inherits methods and propert
     ...
 ```
 
-### Define the layers of the Face Mask Classifier Neural Network
+#### The def __init__ method
 In the Model class' constructor (```def __init__(self)```) we will define the layers of the face mask classifier.
 
 ```
@@ -76,7 +76,7 @@ class Model(torch.nn.Module):
 
 The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
 
-### Implement the Model's forward method
+#### The def forward(self, sample) method
 
 Now we will define the forward method (```def forward(self, sample):```) of the Model class. The forward method is the method which takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later. 
 
