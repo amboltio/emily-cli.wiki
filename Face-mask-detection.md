@@ -199,13 +199,82 @@ We will leave this method as it is. The method is only used when training a new 
 
 Inside the predictor.py file we find the Predictor class, which is used for making predictions using a trained model instance based on the Model class which we have just defined in the [[model.py]] file. 
 
-The Predictor class contains four methods:
-* The **\_\_init\_\_** method: which is the class' constructor
-* The **predict** method: which is the class' main method. The predict method will do four things:
-    1. Load a pre-trained model given the model_path 
-    2. Pre-process the inputted sample (in our case a base 64 encoding of an image)
+### Import libraries
+First we will import the libraries which we are going to need for implementing the Predictor class. By default, the Model class is imported. 
+The following libraries should be imported:
+
+```
+from ml.model import Model
+from ml.face_detector import FaceDetector    # Import the pre-made face detector
+
+import torch                                 # Import PyTorch
+import base64                                # Import library for encoding/decoding base64 strings. The input image is a base64 string
+
+import numpy as np
+
+from torchvision import transforms
+from PIL import Image
+from io import BytesIO
+```
+
+### The **\_\_init\_\_ method**
+
+In the Predictor's constructor method (```def \_\_init\_\_```) we will initiate the pre-made Face Detector class from face_detector.py.
+
+```
+class Predictor:
+
+    def __init__(self):
+        self.model_path = ""
+        self.model = None
+        self.face_detector = FaceDetector()
+    
+    ...
+```
+
+### The **predict** method
+
+The **predict** method is the main method of the Predictor class. The predict method will do four things:
+    1. Load a pre-trained face mask classifier model given the a path to a model (model_path)
+    2. Pre-process the inputted sample (in our case a base 64 encoded image)
     3. Forward the preprocessed sample into the loaded model
     4. Post-process the sample to prepare it for the client
+
+```
+class Predictor:
+    ...
+
+    def predict(self, sample, model_path):
+        # Loads a trained instance of the Model class
+        # If no model has been trained yet proceed to follow the steps in model.trainer.py
+        if model_path != self.model_path:
+            self.model = Model()
+            self.model.load_model(model_path)
+            self.model_path = model_path
+        else:
+            self.model = self.model
+
+        # Preprocess the inputted sample to prepare it for the model
+        preprocessed_sample = self._preprocess(sample)
+
+        # Forward the preprocessed sample into the model as defined in the __call__ function in the Model class
+        if preprocessed_sample is None:
+            prediction = None
+            return prediction
+           
+         # Forward input into the model
+        torch.no_grad()    # Disable gradient calculations which are only necessary during training.
+        prediction = self.model(preprocessed_sample)
+
+        # Postprocess the prediction to prepare it for the client
+        prediction = self._postprocess(prediction)
+
+        return prediction
+    ...
+```
+
+
+
 * The **\_preprocess** method: which prepares the inputted sample for the model
 * The **\_postprocess** method: which prepares the output from the model for the client
 
