@@ -344,5 +344,12 @@ class Predictor:
     ...
 ```
 
+## Conclusion
+
+We have now successfully implemented a face mask detector into the Emily API.
+Finally, start the Face Mask Detector API by executing the following command from the terminal in VSCode:
+python api.py
+
+To test the Face Mask Detector, a simple client has been implemented which makes use of your web camera and sends POST requests to the Face Mask Detector API. Check out the [Face Mask Detector client](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-client)
 
 
