@@ -136,9 +136,7 @@ model(sample)    # This will pass the sample into the __call__ method
 
 The load_model method will load a trained face mask classifier located at a path defined by model_path. The load_model method is called from inside the Predictor class in **predictor.py**, before making a prediction.
 
-For this demonstration a pre-trained face mask classifier model has been created, which can be found here: [pre-trained model](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api/data).
-
-**Important:** Make sure to download the pre-trained model named 'custom_model.pt' and place in under face-mask-detector/data/custom_model.pt.
+**Important:**  For this demonstration a pre-trained face mask classifier model has been created. Make sure to download the pre-trained model named 'custom_model.pt' and place in under face-mask-detector/data/custom_model.pt. Download the pre-trained model here: [download pre-trained model](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api/data).
 
 The load_model method should look the following:
 ```
