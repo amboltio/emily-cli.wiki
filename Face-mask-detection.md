@@ -78,7 +78,7 @@ The face mask classifier will be a small Convolutional Neural Network (CNN), con
 
 #### The **forward(self, sample) method**
 
-Now we will define the forward method (```def forward(self, sample):```) of the Model class. The forward method is the method which takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later. 
+Now we will define the forward method (```def forward(self, sample):```) of the Model class. The forward method takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later. 
 
 ```
 class Model(torch.nn.Module):
