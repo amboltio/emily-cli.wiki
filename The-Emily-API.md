@@ -1,14 +1,8 @@
 This guide gives an overview of the parts that make up the Emily API.
 
-In order to start using the Emily API, you must first [[create an Emily project|How to set up an Emily project]]. Open a terminal and navigate to the project folder created by Emily. For example, if you have created a project called test-project using `emily build api test-project` in the Documents folder, then type `cd ~/Documents/test-project`. Once you have navigated to the project folder, type `code .` to open the project in VS Code.
-
-[[images/emily-api/emily-api1.png]]
-
-You will see a box in the bottom-right corner saying
-"Folder contains a Dev Container configuration file. Reopen folder to develop in a container."
-Press the button "Reopen in Container". When this is done, you will see [Dev Container: test-project on Emily] in the status bar, indicating that the project now runs in the container created by Emily.
-
-[[images/emily-api/emily-api2.png]]
+# Table of contents
+* [Structure of the Emily API](#structure-of-the-api)
+* [How to use the API](#how-to-use-the-api)
 
 # Structure of the Emily API
 An Emily project consists of six different parts:
@@ -24,3 +18,14 @@ These six parts correspond to six different python scripts:
 4. [[model.py]]: The Model class determines what kind of model is used in your Emily project. There are a myriad of models used in AI, such as neural networks, decision trees, support vector machines, and linear regression, to name a few. You must choose a model and make sure that the Model class inherits from the relevant model class.
 5. [[predictor.py]]: The Predictor class uses the Model class to make predictions from new data.
 6. [[trainer.py]]: The Trainer class trains a model from training data, and saves this model so that it can later be used for evaluation by the Evaluator class and for prediction by the Predictor class.
+
+# How to use the API
+In order to start using the Emily API, you must first [[create an Emily project|How to set up an Emily project]]. Open a terminal and navigate to the project folder created by Emily. For example, if you have created a project called test-project using `emily build api test-project` in the Documents folder, then type `cd ~/Documents/test-project`. Once you have navigated to the project folder, type `code .` to open the project in VS Code.
+
+[[images/emily-api/emily-api1.png]]
+
+You will see a box in the bottom-right corner saying
+"Folder contains a Dev Container configuration file. Reopen folder to develop in a container."
+Press the button "Reopen in Container". When this is done, you will see [Dev Container: test-project on Emily] in the status bar, indicating that the project now runs in the container created by Emily.
+
+[[images/emily-api/emily-api2.png]]
