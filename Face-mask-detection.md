@@ -72,6 +72,7 @@ class Model(torch.nn.Module):
         self.fc1 = torch.nn.Linear(4608, 128)
         self.fc2 = torch.nn.Linear(128, 2)
     
+    ...
 ```
 
 The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
@@ -83,8 +84,7 @@ Now we will define the forward method (```def forward(self, sample):```) of the 
 ```
 class Model(torch.nn.Module):
     
-    def __init__(self):
-        ...
+    ...
     
     def forward(self, sample):
         # First layer
@@ -131,6 +131,48 @@ Note that the ```__call__``` method in the Model class calls the forward method.
 model = Model()
 model(sample)    # This will pass the sample into the __call__ method
 ```
+
+#### The **load_model(self, model_path) method**
+
+The load_model method will load a trained face mask classifier located at a path defined by model_path. The load_model method is called from inside the Predictor class in **predictor.py**, before making a prediction.
+
+For this demonstration a pre-trained face mask classifier model has been created, which can be found here: [pre-trained model](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api/data).
+
+**Important:** Make sure to download the pre-trained model named 'custom_model.pt' and place in under face-mask-detector/data/custom_model.pt.
+
+The load_model method should look the following:
+```
+class Model(torch.nn.Module):
+    
+    ...
+
+    def load_model(self, model_path):
+        """
+        Steps for loading a trained model
+        model_path : str
+            The path where the trained model is located and should be loaded from
+        """
+        self.load_state_dict(torch.load(model_path))
+    ...
+
+```
+
+#### The **save_model(self, save_path) method**
+We will leave this method as it is. The method is only used when training a new model, from within the Trainer class in **trainer.py**.
+
+### [[predictor.py]]
+
+The Predictor class is used for making predictions using a trained model instance based on the Model class which we have just defined in the [[model.py]] file. 
+
+The Predictor class contains four methods:
+* The \_\_init\_\_ method: which is the class' constructor
+* The predict method: which is the class' main method. The predict method will do four things:
+    1. Load a pre-trained model given the model_path 
+    2. Pre-process the inputted sample (in our case a base 64 encoding of an image)
+    3. Forward the preprocessed sample into the loaded model
+    4. Post-process the sample to prepare it for the client
+* The \_preprocess method: which prepares the inputted sample for the model
+* 
 
 
 ## Importing the Pre-made Face Detector (OpenCV)
