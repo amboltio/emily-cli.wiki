@@ -6,7 +6,7 @@ If you want to learn more about how a face mask detector can be implemented in d
 
 # What you will end up with
 1. A Face Mask Detector implemented in the Emily API.
-2. A simple client for testing the API (requires a device with webcam).  
+2. A [simple client](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-client) for testing the API (requires a device with webcam).  
 
 <div align="center">
 <img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500"/>
