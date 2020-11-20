@@ -163,7 +163,8 @@ class Model(torch.nn.Module):
 
 What the forward method will do, is take a sample (an image) as input and output two probabilities, one for whether the face in the input image is wearing a facemask and one for whether the face is not wearing a facemask. The fully connected layer (```self.fc2(x)```) outputs two numbers, which are then converted to probabilities by the softmax layer (```F.log_softmax(x, dim=1)```).
 
-Note that the ```__call__``` method in the Model class calls the forward method. The ```__call__``` method is a [built-in Python function](https://docs.python.org/3/library/functions.html), which makes the Model class a 'callable'. This simply means we will be able to write things like:
+### the **\_\_call\_\_ method**
+The ```__call__``` method in the Model class calls the forward method. The ```__call__``` method is a [built-in Python function](https://docs.python.org/3/library/functions.html), which makes the Model class a 'callable'. This simply means we will be able to write things like:
 
 ```
 model = Model()
