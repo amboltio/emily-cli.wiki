@@ -4,7 +4,7 @@ If you want to jump ahead and run the demo, the code and guide for getting start
 
 If you want to learn more about how the Face Mask detector is implemented in detail, please continue reading.
 
-## Content of this demo
+# Content of this demo
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
 2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
 3. [Implementing a Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-a-face-mask-detector-in-the-emily-api)
@@ -12,7 +12,7 @@ If you want to learn more about how the Face Mask detector is implemented in det
     * [predictor.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)
 
 
-## What you will end up with
+# What you will end up with
 1. A Face Mask Detector implemented in the Emily API.
 2. A simple client for testing the API (requires a device with webcam).  
 
@@ -20,13 +20,13 @@ If you want to learn more about how the Face Mask detector is implemented in det
 <img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500"/>
 </div>
 
-## Creating an Emily API Project
+# Creating an Emily API Project
 
 Firstly, we create an empty [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project using the Emily CLI. Open a terminal and navigate to a folder where the new project should be created in. Now, write ```emily build api face-mask-detector``` in the terminal, to make an [Emily API](https://github.com/amboltio/emily-cli/wiki/The-Emily-API) project called **face-mask-detector**. 
 
 When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
 
-## Importing a Face Detector (OpenCV)
+# Importing a Face Detector (OpenCV)
 
 The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
 For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
@@ -47,7 +47,7 @@ ml/
   - trainer.py
 ```
 
-## Implementing a Face Mask Detector in the Emily API
+# Implementing a Face Mask Detector in the Emily API
 
 Now that the Emily API is created and the face detetor ready, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. As of right now the ml folder in the project should contain the following files:
 ```
@@ -62,10 +62,10 @@ ml/
 
 The only files which we will make addition to, are the [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy) and the [predictor.py]((https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)). The [[emily.py]], [[trainer.py]] and [[evaluator.py]] files should simply be left as they are for this demo. 
 
-### [[model.py]]
+## [[model.py]]
 Inside the [[model.py]] file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
 
-#### Import libraries
+### Import libraries
 First we will import PyTorch and some of it's sub-modules at the top of our **model.py** file and make our **Model** class inherit from PyTorch's neural network module (```torch.nn.Module```). The torch.nn.Module is the base class for all neural network modules in PyTorch.
 
 ```
@@ -77,7 +77,7 @@ class Model(torch.nn.Module):           # The Model inherits methods and propert
     ...
 ```
 
-#### The **\_\_init\_\_ method**
+### The **\_\_init\_\_ method**
 In the Model class' constructor (```def __init__(self)```) we will define the layers of the face mask classifier.
 
 ```
@@ -99,7 +99,7 @@ class Model(torch.nn.Module):
 
 The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
 
-#### The **forward method**
+### The **forward method**
 
 Now we will define the forward method (```def forward(self, sample):```) of the Model class. The forward method takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later. 
 
@@ -154,7 +154,7 @@ model = Model()
 model(sample)    # This will pass the sample into the __call__ method
 ```
 
-#### The **load_model method**
+### The **load_model method**
 
 The load_model method will load a trained face mask classifier located at a path defined by model_path. The load_model method is called from inside the Predictor class in **predictor.py**, before making a prediction.
 
@@ -177,10 +177,10 @@ class Model(torch.nn.Module):
 
 ```
 
-#### The **save_model method**
+### The **save_model method**
 We will leave this method as it is. The method is only used when training a new model, from within the Trainer class in **trainer.py**.
 
-### [[predictor.py]]
+## [[predictor.py]]
 
 Inside the predictor.py file we find the Predictor class, which is used for making predictions using a trained model instance based on the Model class which we have just defined in the [[model.py]] file. 
 
