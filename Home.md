@@ -1,8 +1,8 @@
-# The Emily CLI wiki
+# The Emily platform wiki
 
-The Emily command line interface (CLI) is build for helping developers and teams implement production ready machine learning powered micro service's fast and easy.
+The Emily platform is built to help developers and teams implement production ready machine learning powered micro services fast and easy.
 
-In this Wiki you can find guides on how to install and how to use the Emily CLI as well as demos. Use the sidebar on the right or the links below to navigate the wiki.
+In this Wiki you can find guides on how to install and how to use the Emily platform as well as demos showcasing the possibilities of Emily. Use the sidebar on the right or the links below to navigate the wiki.
 
 * [How to install Emily](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily)
     * [Linux](https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Linux)
@@ -31,4 +31,4 @@ In this Wiki you can find guides on how to install and how to use the Emily CLI 
     * [Text recognition](https://github.com/amboltio/emily-cli/wiki/Text-recognition)
     * Object detection w/ CUDA (TBA)
 
-Code for the demonstration can be found and downloaded from the [Emily CLI github repository](https://github.com/amboltio/emily-cli).
+Code for the demonstration can be found and downloaded from the [Emily platform github repository](https://github.com/amboltio/emily-cli).
