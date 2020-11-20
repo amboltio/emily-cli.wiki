@@ -6,10 +6,11 @@ If you want to learn more about how the Face Mask detector is implemented in det
 
 ## Content of this demo
 1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
-2. [Implementing a Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-a-face-mask-detector-in-the-emily-api)
+2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
+3. [Implementing a Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-a-face-mask-detector-in-the-emily-api)
     * [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy)
     * [predictor.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)
-3. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
+
 
 ### What you will end up with
 1. A Face Mask Detector implemented in the Emily API.
@@ -25,9 +26,30 @@ Firstly, we create an empty [Emily API](https://github.com/amboltio/emily-cli/wi
 
 When prompted, select the **full emily image** (we will be using PyTorch for this project). When asked whether you want to mount a local data drive, select **No**. Finally, agree to have VS Code and Docker automatically start.
 
+## Importing a Face Detector (OpenCV)
+
+The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
+For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
+
+We will not be going through the face detector in detail here, but refer to the comments in the **face_detector.py** file.
+The FaceDetector class is implemented using the very popular Python computer vision library [OpenCV](https://opencv.org/).
+Download the **face_detector.py** file and place it in the ml-folder inside the **face-mask-detector project**. 
+
+The ml-folder inside the **face-mask-detector** project should now look the following:
+```
+ml/
+  - __init__.py
+  - emily.py
+  - evaluator.py
+  - face_detector.py
+  - model.py
+  - predictor.py
+  - trainer.py
+```
+
 ## Implementing a Face Mask Detector in the Emily API
 
-Now that the Emily API is created and ready, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. As of right now the ml folder in the project should contain the following files:
+Now that the Emily API is created and the face detetor ready, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. As of right now the ml folder in the project should contain the following files:
 ```
 ml/
   - __init__.py
@@ -160,37 +182,15 @@ We will leave this method as it is. The method is only used when training a new 
 
 ### [[predictor.py]]
 
-The Predictor class is used for making predictions using a trained model instance based on the Model class which we have just defined in the [[model.py]] file. 
+Inside the predictor.py file we find the Predictor class, which is used for making predictions using a trained model instance based on the Model class which we have just defined in the [[model.py]] file. 
 
 The Predictor class contains four methods:
-* The \_\_init\_\_ method: which is the class' constructor
-* The predict method: which is the class' main method. The predict method will do four things:
+* The **\_\_init\_\_** method: which is the class' constructor
+* The **predict** method: which is the class' main method. The predict method will do four things:
     1. Load a pre-trained model given the model_path 
     2. Pre-process the inputted sample (in our case a base 64 encoding of an image)
     3. Forward the preprocessed sample into the loaded model
     4. Post-process the sample to prepare it for the client
-* The \_preprocess method: which prepares the inputted sample for the model
-* 
-
-
-## Importing the Pre-made Face Detector (OpenCV)
-
-The first step of being able to detect whether a person is wearing a face mask or not is to find the face in input image. 
-For that purpose, a simple face detector class has been created which can be found and downloaded from here: [Face Detector](https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-api/ml/face_detector.py).
-
-We will not be going through the face detector in detail here, but refer to the comments in the **face_detector.py** file.
-The FaceDetector class is implemented using the very popular Python computer vision library [OpenCV](https://opencv.org/).
-Download the **face_detector.py** file and place it in the ml-folder inside the **face-mask-detector project**. 
-
-The ml-folder inside the **face-mask-detector** project should now look the following:
-```
-ml/
-  - __init__.py
-  - emily.py
-  - evaluator.py
-  - face_detector.py
-  - model.py
-  - predictor.py
-  - trainer.py
-```
+* The **\_preprocess** method: which prepares the inputted sample for the model
+* The **\_postprocess** method: which prepares the output from the model for the client
 
