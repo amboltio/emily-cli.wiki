@@ -49,18 +49,35 @@ ml/
 
 # Implementing a Face Mask Detector in the Emily API
 
-Now that the Emily API is created and the face detetor ready, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. As of right now the ml folder in the project should contain the following files:
+Now that the Emily API is created and the pre-made face detector is imported, let's go through each of the files in the empty Emily API and see what needs to be added, in order to implement a face mask detector. We will make addition to the following files:
+
+* api.py 
+* ml/model.py
+* ml/predictor.py
+
+The [[emily.py]], [[trainer.py]] and [[evaluator.py]] files should simply be left as they are for this demo. 
+
+## [[api.py]]
+
+The api.py file is where the endpoints of our REST API are defined. We will make changes to the /api/predict endpoint defined inside 
+the predict method (``def predict()``).  
+
 ```
-ml/
-  - __init__.py
-  - emily.py
-  - evaluator.py
-  - model.py
-  - predictor.py
-  - trainer.py
+@app.route('/api/predict', methods=['POST'])
+def predict():
+
+    sample = request.form['sample']
+    model_path = os.path.join(os.getcwd(), "data/custom_model.pt")
+
+    return jsonify({
+        'prediction': emily.predict(sample, model_path)
+    })
 ```
 
-The only files which we will make addition to, are the [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy) and the [predictor.py]((https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)). The [[emily.py]], [[trainer.py]] and [[evaluator.py]] files should simply be left as they are for this demo. 
+There are two things to note here. First, the 'sample' is read from a request form. The 'sample' is assumed to be a base 64 encoding of an image. A demo client which shows how exactly to send the POST requests can be found here: [face mask detector client](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-client).
+Secondly, we need to create a directory inside the face-mask-predictor project directory in which a pre-trained face mask classifier model should be placed, called 'custom_model.pt'.
+
+**Important:** Make sure to download the pre-trained model named 'custom_model.pt' and place in under face-mask-detector/data/custom_model.pt. Download the pre-trained model here: [download pre-trained model](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api/data).
 
 ## [[model.py]]
 Inside the [[model.py]] file, we will define and implement a face mask classifier model, which given an image, will make a prediction whether the image is containing a face wearing a face mask or not. The face mask classifier will be implemented using, [PyTorch](https://pytorch.org/), a deep learning library for Python. 
@@ -157,8 +174,6 @@ model(sample)    # This will pass the sample into the __call__ method
 ### The **load_model method**
 
 The load_model method will load a trained face mask classifier located at a path defined by model_path. The load_model method is called from inside the Predictor class in **predictor.py**, before making a prediction.
-
-**Important:**  For this demonstration a pre-trained face mask classifier model has been created. Make sure to download the pre-trained model named 'custom_model.pt' and place in under face-mask-detector/data/custom_model.pt. Download the pre-trained model here: [download pre-trained model](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector/face-mask-detector-api/data).
 
 The load_model method should look the following:
 ```
