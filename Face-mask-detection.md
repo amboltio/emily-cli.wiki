@@ -77,7 +77,7 @@ class Model(torch.nn.Module):
 
 The face mask classifier will be a small Convolutional Neural Network (CNN), consisting of 4 convolutional layers, 2 dropout layers and 2 fully connected layers. ```self.conv1 = torch.nn.Conv2d(3, 32, 3, 1)``` defines a convolutional layer which has 3 input channels, 32 output channels, a kernel size of 3 and a stride of 1. For more info checkout the documentation for [torch.nn.Conv2d](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html).
 
-#### The **forward(self, sample) method**
+#### The **forward method**
 
 Now we will define the forward method (```def forward(self, sample):```) of the Model class. The forward method takes an image as input and passes it forward into the neural network layers. The forward method is called in the Predictor class' predict method. But we will get back to that later. 
 
@@ -132,7 +132,7 @@ model = Model()
 model(sample)    # This will pass the sample into the __call__ method
 ```
 
-#### The **load_model(self, model_path) method**
+#### The **load_model method**
 
 The load_model method will load a trained face mask classifier located at a path defined by model_path. The load_model method is called from inside the Predictor class in **predictor.py**, before making a prediction.
 
