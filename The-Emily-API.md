@@ -10,7 +10,12 @@ Press the button "Reopen in Container". When this is done, you will see [Dev Con
 
 [[images/emily-api/emily-api2.png]]
 
-The main part of an Emily project consists of six different python scripts:
+# Structure of the Emily API
+An Emily project consists of six different parts:
+
+[[images/emily-overview.png]]
+
+These six parts correspond to six different python scripts:
 1. api.py: This file defines the endpoints which can be called in the Emily API. By default, the three main endpoints are train, evaluate, and predict, which call the corresponding classes. These are used, respectively, to train a model, evaluate a model, and use a model to predict. For more information, see [[api.py]].
 2. emily.py: The Emily class is a wrapper class. When calls are made to the API, the API calls the Emily class, which in turn calls methods on the Evaluator, Predictor, or Trainer class, depending on what API call was made. You should not need to make any modifications to the Emily class. For more information, see [[emily.py]].
 3. evaluator.py: The Evaluator class handles the evaluation of a trained model, i.e. assigning a score to a given model, indicating how well this model performs on test data. You will need to choose how you want to evaluate a model, and implement the chosen method in the Evaluator class. For more information, see [[evaluator.py]].
