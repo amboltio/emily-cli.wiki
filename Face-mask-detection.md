@@ -4,14 +4,6 @@ If you want to jump ahead and run the demo, the code and guide for getting start
 
 If you want to learn more about how the Face Mask detector is implemented in detail, please continue reading.
 
-# Table of contents
-1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
-2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
-3. [Implementing a Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-a-face-mask-detector-in-the-emily-api)
-    * [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy)
-    * [predictor.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)
-
-
 # What you will end up with
 1. A Face Mask Detector implemented in the Emily API.
 2. A simple client for testing the API (requires a device with webcam).  
@@ -19,6 +11,14 @@ If you want to learn more about how the Face Mask detector is implemented in det
 <div align="center">
 <img src="https://github.com/amboltio/emily-cli/blob/main/demos/face-mask-detector/face-mask-detector-client/static/imgs/face_mask_detector.png" alt="Face Mask Detector" width="400" height="500"/>
 </div>
+
+# Table of contents
+1. [Creating an Emily API Project](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#creating-an-emily-api-project)
+2. [Importing the Face Detector (OpenCV)](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#importing-the-pre-made-face-detector-opencv)
+3. [Implementing a Face Mask Detector in the Emily API](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#Implementing-a-face-mask-detector-in-the-emily-api)
+    * [model.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#modelpy)
+    * [predictor.py](https://github.com/amboltio/emily-cli/wiki/Face-mask-detection#predictorpy)
+
 
 # Creating an Emily API Project
 
