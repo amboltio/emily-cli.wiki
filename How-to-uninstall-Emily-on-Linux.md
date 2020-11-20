@@ -4,22 +4,26 @@
 
    Press `y` to proceed with the uninstallation.
 
-2. Emily will tell you where it thinks it has been installed. Note that you may see paths different from the screenshot if you chose to install Emily in paths different from the default ones.
+2. Emily will tell you what files will be removed by the uninstallation. Note that you may see paths different from the screenshot if you chose to install Emily in paths different from the default ones.
 
    [[images/uninstall-linux/uninstall-linux2.png]]
 
-3. If the paths are correct, press `y` to proceed with the uninstallation.
+   Press `y` to proceed with the uninstallation.
 
-   If the paths are _not_ correct, press `n`. You will then be prompted to enter the correct paths manually.
+3. You will be prompted to enter your sudo password.
 
    [[images/uninstall-linux/uninstall-linux3.png]]
 
+   Simply enter your password and press `enter`. You have now uninstalled Emily.
+
    [[images/uninstall-linux/uninstall-linux4.png]]
 
-5. You will be prompted to enter your sudo password.
+4. In case the `.emily` folder is empty, you will be asked whether you want to remove it.
 
    [[images/uninstall-linux/uninstall-linux5.png]]
 
-   Simply enter your password and press `enter`. You have now uninstalled Emily.
+   You can press `y` if you want it to be removed automatically, or `n` if not.
+
+   If there are still files present in the `.emily` folder, it will not be automatically removed.
 
    [[images/uninstall-linux/uninstall-linux6.png]]

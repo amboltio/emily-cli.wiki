@@ -4,7 +4,11 @@ Open a terminal and type `emily doctor`. This will display a list of required de
 
 [[images/setup/setup1.png]]
 
-If one or more of the dependencies have a red X next to them, Emily can help you install them. See the below guides for help with installing the individual dependencies.
+If one or more of the dependencies have a red X next to them, Emily can help you install them. The optional dependencies shown in yellow are not required for using Emily, but you may find them useful.
+
+See the below guides for help with installing the individual dependencies. 
 
 * [[How to set up VS Code with Emily]]
 * [[How to set up Docker with Emily]]
+* [[How to set up Nvidia Driver with Emily]]
+* [[How to set up Nvidia Docker with Emily]]
