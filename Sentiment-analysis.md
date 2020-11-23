@@ -1,10 +1,10 @@
 In this demo we will build a sentiment analysis model for inferring the sentiment of movie reviews. 
 
+> In sentiment analysis, we attempt to infer the sentiment underlying a piece of text, a soundbite, a facial expression, etc. Generally, we are mostly concerned with whether the data displays *negative* or *positive* sentiment.
+
 <div align="center">
 [[images/demos/sentiment-analysis/sentiment-analysis-client.png]]
 </div>
-
-> In sentiment analysis, we attempt to infer the sentiment underlying a piece of text, a soundbite, a facial expression, etc. Generally, we are mostly concerned with whether the data displays *negative* or *positive* sentiment.
 
 Moreover, we will use a model much simpler (and *significantly* faster) than a neural network, capable of analysing millions of reviews without breaking a sweat. 
 
