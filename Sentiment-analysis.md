@@ -1,6 +1,6 @@
 In this demo we will build a sentiment analysis model for inferring the sentiment of movie reviews. 
 
-<div style="align: center">
+<div align="center">
 [[images/demos/sentiment-analysis/sentiment-analysis-client.png]]
 </div>
 
