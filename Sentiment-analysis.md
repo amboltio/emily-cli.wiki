@@ -1,4 +1,4 @@
-In this demo we will build a sentiment analysis model for inferring the sentiment of movie reviews. 
+In this demo we will build a sentiment analysis model for inferring the sentiment of movie reviews (full source code available [here](https://github.com/amboltio/emily-cli/tree/main/demos/sentiment-analysis)).
 
 > In sentiment analysis, we attempt to infer the sentiment underlying a piece of text, a soundbite, a facial expression, etc. Generally, we are mostly concerned with whether the data displays *negative* or *positive* sentiment.
 
