@@ -10,7 +10,7 @@
 * [[How to set up Emily]]
   * [[Set up VS Code with Emily]]
   * [[Set up Docker with Emily]]
-  * [[How to set up Nvidia Driver with Emily]]
+  * [[Set up Nvidia Driver with Emily]]
   * [[How to set up Nvidia Docker with Emily]]
 * [[How to set up an Emily project]]
 * [[The Emily API]]
