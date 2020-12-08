@@ -8,7 +8,7 @@
   * [[Windows|How to uninstall Emily on Windows]]
   * [[Mac|How to uninstall Emily on Mac]]
 * [[How to set up Emily]]
-  * [[How to set up VS Code with Emily]]
+  * [[Set up VS Code with Emily]]
   * [[How to set up Docker with Emily]]
   * [[How to set up Nvidia Driver with Emily]]
   * [[How to set up Nvidia Docker with Emily]]
