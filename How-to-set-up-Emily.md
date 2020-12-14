@@ -8,7 +8,7 @@ If one or more of the dependencies have a red X next to them, Emily can help you
 
 See the below guides for help with installing the individual dependencies. 
 
-* [[How to set up VS Code with Emily]]
-* [[How to set up Docker with Emily]]
-* [[How to set up Nvidia Driver with Emily]]
-* [[How to set up Nvidia Docker with Emily]]
+* [[Set up VS Code with Emily]]
+* [[Set up Docker with Emily]]
+* [[Set up Nvidia Driver with Emily]]
+* [[Set up Nvidia Docker with Emily]]
