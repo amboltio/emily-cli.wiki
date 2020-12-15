@@ -1,3 +1,5 @@
+# Setup
+
 To create a pure/empty project you can simply run `emily build pure` which will start the creation of the project. Before it can start however you will be prompted with questions on how to configure the project. You can avoid these prompts by detailing the configuration using flags. Details on these flags can be found by running `emily build pure --help`.  
 [[images/pure/help.PNG]]  
 In this guide we will run `emily build pure` without any flags set.  
@@ -16,3 +18,7 @@ In this guide we will run `emily build pure` without any flags set.
 [[images/pure/mount2.PNG]]  
 4. Lastly you will be asked whether you want to automatically start CS Code and Docker now and open your project. If you do simply press `Y`. If not, you can press `n` and start these manually later using `emily open`.  
 [[images/pure/autostart.PNG]]  
+
+# Contents
+
+# Usage
