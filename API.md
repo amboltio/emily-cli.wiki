@@ -56,17 +56,38 @@ if __name__ == '__main__':
 As can be seen from the code the `config.json` file is initially loaded and an API is configured.  
 Two endpoints are then defined (`/api` and `/api/health`) the first returning the _project name_ and _application uptime_ and the second _application uptime_, _status_, _host IP_ and _host port_.  
 
-Lastly, the script starts a waitress server serving the application on the _host IP_ and _host port_ contained defined during setup. Waitress is a python implementation of a Web Server Gateway Interface(WSGI) server.
+Lastly, the script starts a waitress server - serving the application on the _host IP_ and _host port_ contained defined during setup. Waitress is a python implementation of a Web Server Gateway Interface(WSGI) server.
 
 # Usage
-You can now run the `api.py` script and in the terminal you should see:  
+You can now start the API by executing the following command from the terminal in VSCode:
+```
+python api.py
+```
+Given that you have not changed the _host IP_ and _host port_ form the default settings you should see:
 ```
 Serving on http://0.0.0.0:4242
 Serving on http://[::]:4242
 ``` 
-Given that you have not changed the _host IP_ and _host port_ form the default settings.  
-You can call the endpoints, using Postman (EXPLAIN) or the CURL commands seen below.
+You can now call the `/api` endpoint by running the following command from a bash terminal:
 ``` 
 curl --location --request GET 'http://127.0.0.1:4242/api'
+``` 
+Alternatively the [Postman](https://www.postman.com/) tool can be used. Download and install this software, and then start it. You do not need to register a user in order to use it. Send a GET request to `http://127.0.0.1:4242/api`. This should return:
+``` 
 curl --location --request GET 'http://127.0.0.1:4242/api/health'
 ``` 
+You can do the same with the `/api/health` endpoint by running:
+``` 
+{
+  "host": "*",
+  "port": 4242,
+  "status": "UP",
+  "uptime": "0:00:04.283687"
+}
+``` 
+or alternatively using [Postman](https://www.postman.com/). This should return:
+``` 
+The my_api_project API is running (uptime: 0:00:03.705748)
+``` 
+Now you can start writing your own Emily API by defining your own endpoints and scripts.  
+You could for table create an endpoint which returns some data stored in the data folder.
