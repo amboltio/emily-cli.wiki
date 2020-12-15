@@ -20,11 +20,11 @@ In this guide we will run `emily build api` without any flags set.
 [[images/pure/autostart.PNG]]  
 
 # Contents
-The newly created project will now contain the files shown in the image below.
-
+The newly created project will now contain the files shown in the image below.  
+[[images/api/contents.PNG]]  
 Notably it has a data folder which was mounted during setup and a python file called `api.py`.
 Looking at the `api.py` it contains the following code (not including the imports and docstring).  
-```javascript
+```python
 config_file = 'config.json'
 config = json.load(open(config_file))
 
