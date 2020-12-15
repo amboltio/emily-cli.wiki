@@ -90,4 +90,4 @@ or alternatively using [Postman](https://www.postman.com/). This should return:
 The my_api_project API is running (uptime: 0:00:03.705748)
 ``` 
 Now you can start writing your own Emily API by defining your own endpoints and scripts.  
-You could for table create an endpoint which returns some data stored in the data folder.
+You could for example create an endpoint which returns some data stored in the data folder.
