@@ -27,4 +27,4 @@ This project is essentially empty and the only file of note is `main.py` which i
 if __name__ == '__main__':
     print("Hello World!")
 ```
-You will have setup an API yourself. If you want the API setup automatically simply call `emily build api` instead if `emily build pure`.
+You will have setup an API yourself. If you want the API setup automatically simply call `emily build api` instead of `emily build pure`.
