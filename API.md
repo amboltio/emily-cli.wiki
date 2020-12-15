@@ -3,7 +3,7 @@ To create an API project you can simply run `emily build api` which will start t
 In this guide we will run `emily build api` without any flags set.  
 
 1. Initially you will be asked what the project name should be. In this example it will name it `my_api_project` and hit enter.  
-[[images/api/name.PNG]]  
+[[images/api/name.PNG]] 
 2. You will now be asked which Emily image you want to use. An image is a collection of all the software libraries that will be available when developing your application in Emily. The slim Emily image does not contain libraries that are often used in deep learning, such as PyTorch, however it is much smaller than the full Emily image, which does contains libraries for deep learning. Use the `arrow keys` to select which image you want and press `enter`. For this example we will select slim.  
 [[images/pure/image.PNG]]  
    1. If you choose the full Emily image, and you are on a Linux based system, you will be asked whether you want the project to have GPU and Nvidia CUDA support. This means that you can use your graphics card as additional processing power, which is often useful for computationally heavy deep learning tasks such as computer vision. Select the option that you want and press `enter`.  
