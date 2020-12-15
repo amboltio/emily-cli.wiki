@@ -10,7 +10,7 @@ In this guide we will run `emily build pure` without any flags set.
 ```diff
 - (image here)
 ``` 
-3. Next you will be asked if you want to mount a local drive to the Emily container you are creating. This allows you to move data into the Emily container so that it can be easily used in the created Emily project. Press `y` if you want to mount local data to the project, and `n` if you do not.
+3. Next you will be asked if you want to mount a local drive to the Emily container you are creating. This allows you to move data into the Emily container so that it can be easily used in the created Emily project. Press `y` if you want to mount local data to the project, and `n` if you do not.  
 [[images/pure/mount.PNG]]  
    1. If you said yes to mounting data, you will be prompted for the path to mount. Let's say your data is in a folder called data in the current directory. In this case, you would write `data`.  
 [[images/pure/mount2.PNG]]  
