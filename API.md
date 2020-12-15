@@ -1,3 +1,5 @@
+# Setup
+
 To create an API project you can simply run `emily build api` which will start the creation of the project. Before it can start however you will be prompted with questions on how to configure the project. You can avoid these prompts by detailing the configuration using flags. Details on these flags can be found by running `emily build api --help`.  
 [[images/api/help.PNG]]  
 In this guide we will run `emily build api` without any flags set.  
@@ -16,3 +18,55 @@ In this guide we will run `emily build api` without any flags set.
 [[images/pure/mount2.PNG]]  
 4. Lastly you will be asked whether you want to automatically start CS Code and Docker now and open your project. If you do simply press `Y`. If not, you can press `n` and start these manually later using `emily open`.  
 [[images/pure/autostart.PNG]]  
+
+# Contents
+The newly created project will now contain the files shown in the image below.
+
+Notably it has a data folder which was mounted during setup and a python file called `api.py`.
+Looking at the `api.py` it contains the following code (not including the imports and docstring).  
+```javascript
+config_file = 'config.json'
+config = json.load(open(config_file))
+
+app = configure_app(config['project_name'], cors={
+    r'/api/*': {
+        "origins": "*"
+    }
+})
+
+
+@app.route('/api/health')
+def healthcheck():
+    return jsonify({
+        'uptime': get_uptime(),
+        'status': 'UP',
+        'host': config['connection']['host'],
+        'port': config['connection']['port'],
+    })
+
+
+@app.route('/api')
+def hello():
+    return f'The {config["project_name"]} API is running (uptime: {get_uptime()})'
+
+if __name__ == '__main__':
+    serve(app, listen=f'{config["connection"]["host"]}:{config["connection"]["port"]}')
+
+```  
+As can be seen from the code the `config.json` file is initially loaded and an API is configured.  
+Two endpoints are then defined (`/api` and `/api/health`) the first returning the _project name_ and _application uptime_ and the second _application uptime_, _status_, _host IP_ and _host port_.  
+
+Lastly, the script starts a waitress server serving the application on the _host IP_ and _host port_ contained defined during setup. Waitress is a python implementation of a Web Server Gateway Interface(WSGI) server.
+
+# Usage
+You can now run the `api.py` script and in the terminal you should see:  
+```
+Serving on http://0.0.0.0:4242
+Serving on http://[::]:4242
+``` 
+Given that you have not changed the _host IP_ and _host port_ form the default settings.  
+You can call the endpoints, using Postman (EXPLAIN) or the CURL commands seen below.
+``` 
+curl --location --request GET 'http://127.0.0.1:4242/api'
+curl --location --request GET 'http://127.0.0.1:4242/api/health'
+``` 
