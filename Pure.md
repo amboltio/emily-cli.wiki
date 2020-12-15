@@ -20,5 +20,11 @@ In this guide we will run `emily build pure` without any flags set.
 [[images/pure/autostart.PNG]]  
 
 # Contents
-
-# Usage
+The newly created project will now contain the files shown in the image below.  
+[[images/pure/contents.PNG]]  
+This project is essentially empty and the only file of note is `main.py` which is a simply _hallo world_ script as seen below:
+```python
+if __name__ == '__main__':
+    print("Hello World!")
+```
+You will have setup an API yourself. If you want the API setup automatically simply call `emily build api` instead if `emily build pure`.
