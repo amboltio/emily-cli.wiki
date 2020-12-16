@@ -91,5 +91,5 @@ Lastly a waitress server is started to serve the API. Waitress implements a pyth
 if __name__ == '__main__':
     serve(app, listen=f'{config["connection"]["host"]}:{config["connection"]["port"]}')
 ```
-[[Next|model.py]] we will go through `model.py`.  
+[[Next|emily.py]] we will go through `emily.py`.  
 You can also [[return|machine-learning-api#python-scripts]] to Machine learning API.
