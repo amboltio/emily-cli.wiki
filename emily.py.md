@@ -43,5 +43,5 @@ class Emily:
         return self.evaluator(request)
 ```
 
-[[Next|model.py]] we will go through `model.py` or you can return to the [[previous|emily.py]] file.  
+[[Next|model.py]] we will go through `model.py` or you can return to the [[previous|api.py]] file.  
 You can also [[return|machine-learning-api#python-scripts]] to Machine learning API.
