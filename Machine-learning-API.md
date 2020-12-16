@@ -19,9 +19,10 @@ In this guide we will run `emily build ml-api` without any flags set.
 4. Then you will be asked whether you want to automatically start CS Code and Docker now and open your project. If you do simply press `Y`. If not, you can press `n` and start these manually later using `emily open`.  
 [[images/pure/autostart.PNG]]  
 5. Lastly, you will be asked if you want the default or advanced machine learning(ML) setup(see the image below).  
+[[images/ml-api/default_setup.PNG]]  
    1. If you choose the default setup, the project will contain endpoints for both training, evaluation and prediction, along with template code for each endpoint. The template code and endpoints will be explained in [Contents](#contents) and [Usage](#usage). For this example we will choose the default setup.  
    2. If you choose the advanced setup you will be prompted to select which endpoints you desire(see the image below).  
-[[images/ml-api/endpoints.PNG]]  
+[[images/ml-api/advanced_setup.PNG]]  
 Simply use the `arrow keys` to go to the endpoints you desire and select them by pressing `space`. When you have made your selections press `enter`.
 
 # Contents
@@ -41,7 +42,7 @@ The API exposes endpoints for training, evaluation and prediction. When these en
 The train and evaluate endpoints are mostly for the development phase of a machine learning project, as they let you train a model and see how well it performs on test data, making modifications to the model and the training methods as you go along, in order to improve the evaluation score. Once a model has been trained that performs well enough, the predict endpoint allows you to make predictions from new data based on this model. This is usually the part of the API that will be used in production.
 
 ## Python scripts
-The six parts of an Emily project correspond to six different python scripts:
+The six parts of an Emily machine learning project correspond to six different python scripts:
 1. [[api.py]]: This file defines the endpoints which can be called in the Emily API. By default, the three main endpoints are train, evaluate, and predict, which call the corresponding classes. These are used, respectively, to train a model, evaluate a model, and use a model to predict.
 2. [[emily.py]]: The Emily class is a wrapper class. When calls are made to the API, the API calls the Emily class, which in turn calls methods on the Evaluator, Predictor, or Trainer class, depending on what API call was made. You should not need to make any modifications to the Emily class.
 3. [[model.py]]: The Model class determines what kind of model is used in your Emily project. There are a myriad of models used in AI, such as neural networks, decision trees, support vector machines, and linear regression, to name a few. You must choose a model and make sure that the Model class inherits from the relevant model class.
@@ -59,26 +60,56 @@ Given that you have not changed the _host IP_ and _host port_ form the default s
 Serving on http://0.0.0.0:4242
 Serving on http://[::]:4242
 ``` 
-You can now call the `/api` endpoint by running the following command from a bash terminal:
+You can now call the standard API endpoints outlined in the [[API guide|API#usage]]).  
+You are also able to call the three machine learning endpoints train, evaluate and predict. These endpoints take `POST` requests meaning you must provide/post some information when you make your request. 
+
+## Train
+Firstly you can call the `/api/train` endpoint by running the following command from a bash terminal:
 ``` 
-curl --location --request GET 'http://127.0.0.1:4242/api'
+curl --location --request POST '127.0.0.1:4242/api/train?dataset_path=<path to train dataset>&save_path=<path to model save>'
 ``` 
-Alternatively the [Postman](https://www.postman.com/) tool can be used. Download and install this software, and then start it. You do not need to register a user in order to use it. Send a GET request to `http://127.0.0.1:4242/api`. This should return:
+Here you must replace `<path to train dataset>` with the path to the desired dataset to be trained on and `<path to model save>` with the path to the location in which the model must be saved when the training is done. For now you can provide any paths e.g.:
 ``` 
-curl --location --request GET 'http://127.0.0.1:4242/api/health'
+curl --location --request POST '127.0.0.1:4242/api/train?dataset_path=data/train_dataset.sav&save_path=data/model.sav'
 ``` 
-You can do the same with the `/api/health` endpoint by running:
-``` 
+or alternatively using [Postman](https://www.postman.com/) send a POST request to `127.0.0.1:4242/api/train` with the `Params` key/value pairs `dataset_path|data/train_dataset.sav` and `save_path|data/model.sav`. This should return:
+```json
 {
-  "host": "*",
-  "port": 4242,
-  "status": "UP",
-  "uptime": "0:00:04.283687"
+    "result": null
 }
 ``` 
-or alternatively using [Postman](https://www.postman.com/). This should return:
+as the template is not yet set up to perform any operation. For more information on the training template and endpoint see [[trainer.py]] and [[api.py]], respectively.
+
+## Evaluate
+Firstly you can call the `/api/evaluate` endpoint by running the following command from a bash terminal:
 ``` 
-The my_api_project API is running (uptime: 0:00:03.705748)
+curl --location --request POST '127.0.0.1:4242/api/evaluate?dataset_path=<path to test dataset>&model_path=<path to model>'
 ``` 
-Now you can start writing your own Emily API by defining your own endpoints and scripts.  
-You could for example create an endpoint which returns some data stored in the data folder.
+Here you must replace `<path to test dataset>` with the path to the desired dataset to be evaluated on and `<path to model>` with the path to the location of the model to be evaluated. For now you can provide any paths e.g.:
+``` 
+curl --location --request POST '127.0.0.1:4242/api/evaluate?dataset_path=data/test_dataset.sav&model_path=data/model.sav'
+``` 
+or alternatively using [Postman](https://www.postman.com/) send a POST request to `127.0.0.1:4242/api/evaluate` with the `Params` key/value pairs `dataset_path|data/test_dataset.sav` and `model_path|data/model.sav`. This should return:
+```json
+{
+    "result": null
+}
+``` 
+as the template is not yet set up to perform any operation. For more information on the evaluation template and endpoint see [[evaluator.py]] and [[api.py]], respectively.
+
+## Predict
+Firstly you can call the `/api/predict` endpoint by running the following command from a bash terminal:
+``` 
+curl --location --request POST '127.0.0.1:4242/api/predict?sample=<some sample>&model_path=<path to model>'
+``` 
+Here you must replace `<some sample>` with some value and `<path to model>` with the path to the location of the model to be used to predict on the sample. For now you can provide any sample and model path e.g.:
+``` 
+curl --location --request POST '127.0.0.1:4242/api/predict?sample=10&model_path=data/model.sav'
+``` 
+or alternatively using [Postman](https://www.postman.com/) send a POST request to `127.0.0.1:4242/api/predict` with the `Params` key/value pairs `sample|10` and `model_path|data/model.sav`. This should return:
+```json
+{
+    "result": 10
+}
+``` 
+as the template is not yet set up to perform any operation and simply returns the input sample. For more information on the prediction template and endpoint see [[predictor.py]] and [[api.py]], respectively.
