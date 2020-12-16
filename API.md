@@ -74,20 +74,20 @@ curl --location --request GET 'http://127.0.0.1:4242/api'
 ``` 
 Alternatively the [Postman](https://www.postman.com/) tool can be used. Download and install this software, and then start it. You do not need to register a user in order to use it. Send a GET request to `http://127.0.0.1:4242/api`. This should return:
 ``` 
-curl --location --request GET 'http://127.0.0.1:4242/api/health'
+The my_api_project API is running (uptime: 0:00:03.705748)
 ``` 
 You can do the same with the `/api/health` endpoint by running:
 ``` 
+curl --location --request GET 'http://127.0.0.1:4242/api/health'
+``` 
+or alternatively using [Postman](https://www.postman.com/). This should return:
+```json
 {
   "host": "*",
   "port": 4242,
   "status": "UP",
   "uptime": "0:00:04.283687"
 }
-``` 
-or alternatively using [Postman](https://www.postman.com/). This should return:
-``` 
-The my_api_project API is running (uptime: 0:00:03.705748)
 ``` 
 Now you can start writing your own Emily API by defining your own endpoints and scripts.  
 You could for example create an endpoint which returns some data stored in the data folder.
