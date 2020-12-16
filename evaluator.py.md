@@ -73,4 +73,4 @@ Lastly, the `__call__` method simply calls the evaluate method.
     def __call__(self, request):
         return self.evaluate(request)
 ```
-Return to [[Machine learning API|machine-learning-api#python-scripts]].  
+Go to the [[previous|trainer.py]] file or return to [[Machine learning API|machine-learning-api#python-scripts]].  
