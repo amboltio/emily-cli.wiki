@@ -1,7 +1,5 @@
 The Model class specifies which kind of model will be used in your Emily project. To do this, make the Model class inherit from a specific type of model implementation, such as `class Model(LinearRegression)` for a linear regression model.
-
-Since most of its functionality comes from the inherited model implementation, the Model class itself does not have many methods.
-```
+```python
 class Model():
     """
     The Model class defines the Machine Learning model which should be used for training/evaluation/prediction
@@ -13,8 +11,8 @@ class Model():
     def __init__(self):
         super().__init__()  # Inherit methods from the super class which this class extends from
 ```
-Since most of its functionality comes from the inherited model implementation, the Model class itself does not have many methods. However, there are some methods which you must implement. The first is the `forward`-method, which forwards the given sample into the model, in order to make predictions. Since the details of how this is done depends on the chosen model implementation, you will have to fill in the details of this method.
-```
+Since most of its functionality comes from the inherited model implementation, the Model class itself does not have many methods. However, there are some methods which must be implemented. The first is the `forward`-method, which forwards the given sample into the model, in order to make predictions. Since the details of how this is done depends on the chosen model implementation, you will have to fill in the details of this method.
+```python
     def forward(self, sample):
         """
         TODO 2:Implement the steps which forwards the inputted sample into the model
@@ -24,17 +22,14 @@ Since most of its functionality comes from the inherited model implementation, t
         return sample
 ```
 In addition you must specify how the model is stored and loaded, since the details of this also depends on the chosen model implementation. Popular ways of saving and loading models include [Pickle](https://docs.python.org/3/library/pickle.html) and [Joblib](https://joblib.readthedocs.io/en/latest/).
-```
-    def save_model(self, save_path):
+```python
+     def save_model(self, save_path):
         """
         TODO 3: Implement steps for saving the model instance.
         e.g. using the pickle module (pickle.dump(model)) for sklearn models or torch.save(model) for PyTorch models
         save_path : str
             The path where a trained model should be saved to
-        :return: True if the model is successfully save else False
         """
-        successfully_saved = False
-        return successfully_saved
 
     def load_model(self, model_path):
         """
@@ -42,11 +37,10 @@ In addition you must specify how the model is stored and loaded, since the detai
         e.g. using the pickle module (pickle.load(model)) for sklearn models or torch.load for PyTorch models'
         model_path : str
             The path where the trained model is located and should be loaded from
-        :return: A trained model
         """
-        loaded_model = self
-        return loaded_model
-
+```
+Lastly, the `__call__` method is defined which simply calls the implement forward method.
+```python
     def __call__(self, sample):
         return self.forward(sample)
 ```
