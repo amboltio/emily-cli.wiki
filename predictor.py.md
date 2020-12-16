@@ -13,16 +13,23 @@ class Predictor:
         self.model_path = ""
         self.model = None
 ```
-The main part of the Predictor class is the `predict` method, which takes as input a sample and the path to a saved model made by the [[Trainer class|trainer.py]]. This method first loads the model from the model path.
+The main part of the Predictor class is the `predict` method, which takes as input the POST request from the API call. This request should contain a sample as well as the path to a model saved by the [[Trainer class|trainer.py]]. This method first unpacks the arguments from the request and then loads the model from the model path.
 ```
-    def predict(self, sample, model_path):
+    def predict(self, request):
+        """
+        Performs prediction on a sample using the model at the given path
+        """
+
+        # Unpack request
+        sample = request.args['sample']
+        model_path = request.args['model_path']
+
         # Loads a trained instance of the Model class
         # If no model has been trained yet proceed to follow the steps in ml.trainer.py
         if model_path != self.model_path:
-            self.model = Model().load_model(model_path)
+            self.model = Model()
+            self.model.load_model(model_path)
             self.model_path = model_path
-        else:
-            self.model = self.model
 ```
 Afterwards, the sample data is preprocessed as specified in the `_preprocess` method. Since the kind of preprocessing needed for a project depends on the nature of the data and model involved in the project, the `_preprocess` method is left for you to implement. In order to have meaningful predictions, it is important that you make the same preprocessing for the sample data as you did for the training data in the [[Trainer class|trainer.py]].
 ```
@@ -55,6 +62,6 @@ After the preprocessing, the sample is forwarded into the model in order to make
         """
         return prediction
 
-    def __call__(self, sample, model_path):
-        return self.predict(sample, model_path)
+    def __call__(self, request):
+        return self.predict(request)
 ```
