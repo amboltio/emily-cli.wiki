@@ -45,7 +45,7 @@ def hello():
     return f'The {config["project_name"]} API is running (uptime: {get_uptime()})'
 ```
 The three machine learning endpoints are then defined.  
-The first of which is is the train endpoint, which allows you to train and save a model, as implemented in the [Trainer class](). This model can then subsequently be used to make predictions. This endpoint is a POST request, which takes as arguments a `dataset_path`, which is the path to the training dataset, and a `save_path`, which is the path to where you want the trained model to be saved.
+The first of which is is the train endpoint, which allows you to train and save a model, as implemented in the [[Trainer class|trainer.py]]. This model can then subsequently be used to make predictions. This endpoint is a POST request, which takes as arguments a `dataset_path`, which is the path to the training dataset, and a `save_path`, which is the path to where you want the trained model to be saved.
 ```python
 @app.route('/api/train', methods=['POST'])
 def train():
@@ -58,7 +58,7 @@ def train():
         'result': emily.train(request)
     })
 ```
-The second machine learning endpoint is the evaluate endpoint, which allows you to evaluate how well a model performs. The exact metric (such as classification accuracy, mean absolute error, etc.) by which the model is evaluated is determined by the implementation of the [Evaluator class](). This endpoint is a POST request, which takes as arguments a `dataset_path`, which is the path to the test data, and a `model_path`, which is the path to the saved model that is to be evaluated.
+The second machine learning endpoint is the evaluate endpoint, which allows you to evaluate how well a model performs. The exact metric (such as classification accuracy, mean absolute error, etc.) by which the model is evaluated is determined by the implementation of the [[Evaluator class|evaluator.py]]. This endpoint is a POST request, which takes as arguments a `dataset_path`, which is the path to the test data, and a `model_path`, which is the path to the saved model that is to be evaluated.
 ```python
 @app.route('/api/evaluate', methods=['POST'])
 def evaluate():
@@ -71,7 +71,7 @@ def evaluate():
         'result': emily.evaluate(request)
     })
 ```
-The third machine learning endpoint is the predict endpoint, which allows you to send data to the API and have it use a model to make predictions based on the data, as implemented in the [Predictor class](). This endpoint is a POST request, which takes as arguments a `sample`, which is the data from which to make a prediction, and a `model_path`, which is the path to the saved model that will make the prediction.
+The third machine learning endpoint is the predict endpoint, which allows you to send data to the API and have it use a model to make predictions based on the data, as implemented in the [[Predictor class|predictor.py]]. This endpoint is a POST request, which takes as arguments a `sample`, which is the data from which to make a prediction, and a `model_path`, which is the path to the saved model that will make the prediction.
 ```python
 @app.route('/api/predict', methods=['POST'])
 def predict():
