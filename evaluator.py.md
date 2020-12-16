@@ -1,3 +1,5 @@
+Return to [[Machine learning API|machine-learning-api#python-scripts]].  
+  
 The Evaluator class lets you evaluate how well a trained model performs against some evaluation metric.
 ```python
 from ml.model import Model
@@ -71,3 +73,4 @@ Lastly, the `__call__` method simply calls the evaluate method.
     def __call__(self, request):
         return self.evaluate(request)
 ```
+Return to [[Machine learning API|machine-learning-api#python-scripts]].  
