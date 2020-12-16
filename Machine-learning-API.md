@@ -60,7 +60,7 @@ Given that you have not changed the _host IP_ and _host port_ form the default s
 Serving on http://0.0.0.0:4242
 Serving on http://[::]:4242
 ``` 
-You can now call the standard API endpoints outlined in the [[API guide|API#usage]]).  
+You can now call the standard API endpoints outlined in the [[API guide|API#usage]].  
 You are also able to call the three machine learning endpoints train, evaluate and predict. These endpoints take `POST` requests meaning you must provide/post some information when you make your request. 
 
 ## Train
