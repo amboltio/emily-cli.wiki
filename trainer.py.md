@@ -1,5 +1,5 @@
 The Trainer class allows you to train an instance of the [[Model class|model.py]] on a given training dataset.
-```
+```python
 from ml.model import Model
 
 class Trainer:
@@ -15,7 +15,7 @@ class Trainer:
         self.model = Model()  # creates an instance of the Model class (see guidelines in ml.model.py)
 ```
 The main part of the Trainer class is the `train` method, which takes as input the POST request from the API call. By default, this will contain a path to the training dataset and another path to where the trained model will be saved. First these paths are unpacked from the request, and then the training dataset is read through the `_load_train_data` method, which you must implement the details of. After this, the training data is preprocessed in the `_preprocess_train_data` method, which you must also implement to get the kind of preprocessing that is relevant for your data and project. Finally, the part which trains the model must be implemented, after which the trained model is saved and returned by the method.
-```
+```python
     def train(self, request):
         """
         Starts the training of a model based on data loaded by the self._load_train_data function
