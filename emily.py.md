@@ -1,4 +1,4 @@
-The Emily class is a wrapper class which is created and called by [[api.py]]. It encapsulates the three classes [[Predictor|predictor.py]], [[Trainer|trainer.py]], and [[Evaluator|evaluator.py]].
+The Emily class is a wrapper class which is initialized and called by [[api.py]]. It encapsulates the three classes [[Predictor|predictor.py]], [[Trainer|trainer.py]], and [[Evaluator|evaluator.py]] and simply passes requests to their respective class.
 
 ```python
 from ml.predictor import Predictor
@@ -12,7 +12,6 @@ class Emily:
     - The Trainer class (see ml.trainer.py)      # Used for training a model
     - The Evaluator class (see ml.evaluator.py)  # Used for evaluating a trained model
 
-    Get started by following the steps in ml.trainer.py and ml.model.py
     """
 
     def __init__(self):
@@ -20,24 +19,24 @@ class Emily:
         self.trainer = Trainer()        # Creates instance of the Trainer class
         self.evaluator = Evaluator()    # Creates instance of the Evaluator class
 
-    def predict(self, sample, model_path):
+    def predict(self, request):
         """
         This function calls the __call__ function from the Predictor class in ml.predictor.py.
         Make sure the __call__ method is implemented correctly
         """
-        return self.predictor(sample, model_path)
-
-    def train(self, dataset_path, save_path):
+        return self.predictor(request)
+    
+    def train(self, request):
         """
         This function calls the __call__ function from the Trainer class in ml.trainer.py.
         Make sure the __call__ method is implemented correctly
         """
-        return self.trainer(dataset_path, save_path)
+        return self.trainer(request)
 
-    def evaluate(self, dataset_path, model_path):
+    def evaluate(self, request):
         """
         This function calls the __call__ function from the Evaluator class in ml.evaluator.py.
         Make sure the __call__ method is implemented correctly
         """
-        return self.evaluator(dataset_path, model_path)
+        return self.evaluator(request)
 ```
