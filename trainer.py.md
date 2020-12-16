@@ -1,3 +1,5 @@
+Return to [[Machine learning API|machine-learning-api#python-scripts]].  
+  
 The Trainer class allows you to train an instance of the [[Model class|model.py]] on a given training dataset.
 ```python
 from ml.model import Model
@@ -56,3 +58,7 @@ The main part of the Trainer class is the `train` method, which takes as input t
     def __call__(self, request):
         return self.train(request)
 ```
+
+
+[[Next|evaluator.py]] we will go through `evaluator.py` or you can return to the [[previous|predictor.py]] file.  
+You can also [[return|machine-learning-api#python-scripts]] to Machine learning API.
