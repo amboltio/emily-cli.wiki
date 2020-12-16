@@ -68,6 +68,6 @@ The `_load_test_data` and `_preprocess_test_data` methods are defined as:
 ```
 Lastly, the `__call__` method simply calls the evaluate method.
 ```python
-    def __call__(self, dataset_path, model_path):
-        return self.evaluate(dataset_path, model_path)
+    def __call__(self, request):
+        return self.evaluate(request)
 ```
