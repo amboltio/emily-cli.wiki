@@ -1,3 +1,5 @@
+Return to [[Machine learning API|machine-learning-api#python-scripts]].  
+  
 The Predictor class is responsible for making predictions from a model given new input data.
 ```python
 from ml.model import Model
@@ -69,3 +71,6 @@ Lastly the `__call__` method is simply defined to call the predict method with t
     def __call__(self, request):
         return self.predict(request)
 ```
+
+[[Next|trainer.py]] we will go through `trainer.py` or you can return to the [[previous|model.py]] file.  
+You can also [[return|machine-learning-api#python-scripts]] to Machine learning API.
