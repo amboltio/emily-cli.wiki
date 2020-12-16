@@ -1,3 +1,4 @@
+Return to [[Machine learning API]].  
 The `api.py` file is responsible for defining the API endpoints and what happens when they are accessed.
 
 The first part of the file is setup. Importing the required libraries, initializing the Emily class and configuring the API.  
@@ -90,3 +91,5 @@ Lastly a waitress server is started to serve the API. Waitress implements a pyth
 if __name__ == '__main__':
     serve(app, listen=f'{config["connection"]["host"]}:{config["connection"]["port"]}')
 ```
+[[Next|model.py]] we will go through `model.py`.  
+You can also [[return|machine-learning-api#python-scripts]] to Machine learning API.
