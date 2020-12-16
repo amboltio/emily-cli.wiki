@@ -14,12 +14,17 @@ class Trainer:
     def __init__(self):
         self.model = Model()  # creates an instance of the Model class (see guidelines in ml.model.py)
 ```
-The main part of the Trainer class is the `train` method, which takes as input a path to the training dataset and another path to where the trained model will be saved. First the training dataset is read through the `_load_train_data` method, which you must implement the details of. Then the training data is preprocessed in the `_preprocess_train_data` method, which you must also implement to get the kind of preprocessing that is relevant for your data and project. Finally, the part which trains the model must be implemented, after which the trained model is saved and returned by the method.
+The main part of the Trainer class is the `train` method, which takes as input the POST request from the API call. By default, this will contain a path to the training dataset and another path to where the trained model will be saved. First these paths are unpacked from the request, and then the training dataset is read through the `_load_train_data` method, which you must implement the details of. After this, the training data is preprocessed in the `_preprocess_train_data` method, which you must also implement to get the kind of preprocessing that is relevant for your data and project. Finally, the part which trains the model must be implemented, after which the trained model is saved and returned by the method.
 ```
-    def train(self, dataset_path, save_path):
+    def train(self, request):
         """
         Starts the training of a model based on data loaded by the self._load_train_data function
         """
+
+        # Unpack request
+        dataset_path = request.args['dataset_path']
+        save_path = request.args['save_path']
+
         # Read the dataset from the dataset_path
         train_data = self._load_train_data(dataset_path)
 
@@ -48,6 +53,6 @@ The main part of the Trainer class is the `train` method, which takes as input a
         preprocessed_train_data = train_data
         return preprocessed_train_data
 
-    def __call__(self, dataset_path, save_path):
-        return self.train(dataset_path, save_path)
+    def __call__(self, request):
+        return self.train(request)
 ```
