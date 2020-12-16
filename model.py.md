@@ -1,3 +1,5 @@
+Return to [[Machine learning API|machine-learning-api#python-scripts]].  
+  
 The Model class specifies which kind of model will be used in your Emily project. To do this, make the Model class inherit from a specific type of model implementation, such as `class Model(LinearRegression)` for a linear regression model.
 ```python
 class Model():
@@ -44,3 +46,6 @@ Lastly, the `__call__` method is defined which simply calls the implement forwar
     def __call__(self, sample):
         return self.forward(sample)
 ```
+
+[[Next|predictor.py]] we will go through `predictor.py` or you can return to the [[previous|emily.py]] file.  
+You can also [[return|machine-learning-api#python-scripts]] to Machine learning API.
