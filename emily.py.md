@@ -1,3 +1,5 @@
+Return to [[Machine learning API|machine-learning-api#python-scripts]].  
+  
 The Emily class is a wrapper class which is initialized and called by [[api.py]]. It encapsulates the three classes [[Predictor|predictor.py]], [[Trainer|trainer.py]], and [[Evaluator|evaluator.py]] and simply passes requests to their respective class.
 
 ```python
@@ -40,3 +42,6 @@ class Emily:
         """
         return self.evaluator(request)
 ```
+
+[[Next|model.py]] we will go through `model.py` or you can return to the [[previous|emily.py]] file 
+You can also [[return|machine-learning-api#python-scripts]] to Machine learning API.
