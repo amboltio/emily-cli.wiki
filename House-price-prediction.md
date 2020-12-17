@@ -55,20 +55,16 @@ def save_model(self, save_path):
     pickle.dump(self, opened_file)
     opened_file.close()
 
-    successfully_saved = True
-    return successfully_saved
+    return True
 ```
 For the `load_model` method, we will instead use `pickle.load` to load a pickled model again. This time we will also implement some error handling in case the model we are trying to load does not exist, which may happen if we forgot to first train and save the model.
 ```python
 def load_model(self, model_path):
-    try:
-        opened_file = open(model_path, 'rb')
-        loaded_model = pickle.load(opened_file)
-        opened_file.close()
+    opened_file = open(model_path, 'rb')
+    loaded_model = pickle.load(opened_file)
+    opened_file.close()
 
-        return loaded_model
-    except IOError:
-        print("Could not open file ", model_path)
+    return loaded_model
 ```
 
 ## [[trainer.py]]
@@ -91,10 +87,15 @@ def _preprocess_train_data(self, train_data):
 ```
 Now we can implement the main `train` method. First we read and preprocess the data using the methods we just implemented. Then we select the variable we wish to use to predict, which in this case is the number of rooms given by the `RM` column, and save it to the variable `X`, and also select the variable which we wish to predict, which in this case is the median value given by the `MEDV` column, and save it to the variable `y`. We then fit a model based on these variables and save it.
 ```python
-def train(self, dataset_path, save_path):
+def train(self, request):
     """
     Starts the training of a model based on data loaded by the self._load_train_data function
     """
+
+    # Unpack request
+    dataset_path = request.args['dataset_path']
+    save_path = request.args['save_path']
+
     # Read the dataset from the dataset_path
     train_data = self._load_train_data(dataset_path)
 
@@ -104,7 +105,7 @@ def train(self, dataset_path, save_path):
     # Train the model
     X = pd.DataFrame(preprocessed_train_data['RM'])
     y = pd.DataFrame(preprocessed_train_data['MEDV'])
-    self.model.fit(X,y)
+    self.model.fit(X, y)
 
     # Save the trained model
     return self.model.save_model(save_path)
@@ -131,10 +132,15 @@ def _preprocess_test_data(self, test_data):
 ```
 With these methods implemented, we can now implement the `evaluate` method. We first load the model and save it so that we can retrieve it later. Then we load and preprocess the test data using the methods we implemented previously. Then we make predictions on the test dataset by passing the `RM` data to the model, which returns the predicted values for this data, and we find the actual values in the `MEDV` column in the dataset. Then we compare the two using the `mean_absolute_error` method, and the result of this comparison is the score which we return.
 ```python
-def evaluate(self, dataset_path, model_path):
+def evaluate(self, request):
     """
     Evaluates a trained model located at 'model_path' based on test data from the self._load_test_data function
     """
+
+    # Unpack request
+    dataset_path = request.args['dataset_path']
+    model_path = request.args['model_path']
+
     # Loads a trained instance of the Model class
     # If no model has been trained yet proceed to follow the steps in ml.trainer.py
     self.model = Model()
@@ -148,7 +154,7 @@ def evaluate(self, dataset_path, model_path):
     test_dataset = self._preprocess_test_data(test_data)
 
     # Evaluate model
-    predictions = self.model(test_dataset['RM'].values.reshape(-1,1))
+    predictions = self.model(test_dataset['RM'].values.reshape(-1, 1))
     actual = test_dataset['MEDV']
 
     score = mean_absolute_error(actual, predictions)
@@ -170,11 +176,19 @@ def _preprocess(self, sample):
 For the `_postprocess` method, since the `MEDV` variable is given in $1000's, we multiply the result by 1000 and add a dollar symbol to the front.
 ```
 def _postprocess(self, prediction):
-    return "$" + str((float(prediction) * 1000))
+    return "$" + str(float(prediction) * 1000)
 ```
 Finally we implement the `predict` method, which first loads the model, then preprocesses the input sample and forwards it to the model in order to make a prediction.
 ```python
-def predict(self, sample, model_path):
+def predict(self, request):
+    """
+    Performs prediction on a sample using the model at the given path
+    """
+
+    # Unpack request
+    sample = request.args['sample']
+    model_path = request.args['model_path']
+
     # Loads a trained instance of the Model class
     # If no model has been trained yet proceed to follow the steps in ml.trainer.py
     self.model = Model()
@@ -196,24 +210,23 @@ def predict(self, sample, model_path):
 # Testing the API
 Now that we have finished implementing all the details, it is time to test how it works through the API. In order to send requests to the API, we will make use the [Postman](https://www.postman.com/) tool. Download and install this software, and then start it. You do not need to register a user in order to use it.
 
-In VS Code, open a terminal by clicking the Terminal button in the top toolbar and selecting New terminal. Then type `python api.py` into the terminal and press enter to start the webserver. Now go to the Postman tool and send a GET request to `http://127.0.0.1:4242/api/health`. If you get the following output, the server is ready to be used.
+In VS Code, open a terminal by clicking the Terminal button in the top toolbar and selecting New terminal. Then type `python api.py` into the terminal and press enter to start the webserver. Now go to the Postman tool and send a GET request to `http://0.0.0.0:4242/api/health`. If you get the following output, the server is ready to be used.
 ```
 {
-    "host": "127.0.0.1",
+    "host": "*",
     "port": 4242,
     "status": "UP",
-    "threaded": true,
-    "uptime": "0:00:48.890604"
+    "uptime": "0:00:18.809341"
 }
 ```
 
-Now, it is important that we train a model and save it before trying to evaluate or predict, otherwise we will get errors. In the Postman tool, make a POST request to `http://127.0.0.1:4242/api/train` where the key `dataset_path` has the value `data/train_data.csv` and the key `save_path` has the value `data/model.sav`. You should receive the following output, indicating success.
+Now, it is important that we train a model and save it before trying to evaluate or predict, otherwise we will get errors. In the Postman tool, make a POST request to `http://0.0.0.0:4242/api/train` where the key `dataset_path` has the value `data/train_data.csv` and the key `save_path` has the value `data/model.sav`. You should receive the following output, indicating success.
 ```
 {
-    "success": true
+    "result": true
 }
 ```
-You can also observe in VS Code that the data folder now contains a file called `model.sav`. Now that we have a trained model, we can evaluate its performance with a call to the evaluate endpoint. In Postman, make a POST request to `http://127.0.0.1:4242/api/evaluate` where the key `dataset_path` has the value `data/test_data.csv` and the key `model_path` has the value `data/model.sav`. You should get the following output.
+You can also observe in VS Code that the data folder now contains a file called `model.sav`. Now that we have a trained model, we can evaluate its performance with a call to the evaluate endpoint. In Postman, make a POST request to `http://0.0.0.0:4242/api/evaluate` where the key `dataset_path` has the value `data/test_data.csv` and the key `model_path` has the value `data/model.sav`. You should get the following output.
 ```
 {
     "result": 4.0203266061645495
@@ -221,10 +234,10 @@ You can also observe in VS Code that the data folder now contains a file called 
 ```
 This means that the mean absolute error of our model is about $4000.
 
-Finally, let's try to make a prediction. If we have a house with 6 rooms, how much does the model predict that our house will be worth? To see this, we make a POST request to `http://127.0.0.1:4242/api/train` where the key `sample` has value `6` and the key `model_path` has value `data/model.sav`. This should give you the following output
+Finally, let's try to make a prediction. If we have a house with 6 rooms, how much does the model predict that our house will be worth? To see this, we make a POST request to `http://0.0.0.0:4242/api/train` where the key `sample` has value `6` and the key `model_path` has value `data/model.sav`. This should give you the following output
 ```
 {
-    "prediction": "$19588.8762740132"
+    "result": "$19588.8762740132"
 }
 ```
 This means that the model predicts that a house with 6 rooms should have a value of around $19500.
