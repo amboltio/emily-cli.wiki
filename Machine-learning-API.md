@@ -16,7 +16,7 @@ In this guide we will run `emily build ml-api` without any flags set.
 [[images/pure/mount.PNG]]  
    1. If you said yes to mounting data, you will be prompted for the path to mount. Let's say your data is in a folder called data in the current directory. In this case, you would write `data`.  
 [[images/pure/mount2.PNG]]  
-4. Then you will be asked whether you want to automatically start CS Code and Docker now and open your project. If you do simply press `Y`. If not, you can press `n` and start these manually later using `emily open`.  
+4. Then you will be asked whether you want to automatically start VSCode and Docker now and open your project. If you do simply press `Y`. If not, you can press `n` and start these manually later using `emily open`.  
 [[images/pure/autostart.PNG]]  
 5. Lastly, you will be asked if you want the default or advanced machine learning(ML) setup(see the image below).  
 [[images/ml-api/default_setup.PNG]]  
@@ -24,6 +24,10 @@ In this guide we will run `emily build ml-api` without any flags set.
    2. If you choose the advanced setup you will be prompted to select which endpoints you desire(see the image below).  
 [[images/ml-api/advanced_setup.PNG]]  
 Simply use the `arrow keys` to go to the endpoints you desire and select them by pressing `space`. When you have made your selections press `enter`.
+6. When the project is opened in VSCode the following prompts might pop up in the bottom right corner.  
+[[images/pure/pure-rebuild2.PNG]]  
+[[images/pure/pure-reload.PNG]]  
+In that case click _Rebuild_ and _Reload Window_, respectively.  
 
 # Contents
 The newly created project will now contain the files shown in the image below.  
