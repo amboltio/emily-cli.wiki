@@ -21,7 +21,7 @@ In this guide we will run `emily build pure` without any flags set.
 5. When the project is opened in VSCode the following prompts might pop up in the bottom right corner.  
 [[images/pure/pure-rebuild2.PNG]]  
 [[images/pure/pure-reload.PNG]]  
-In that case click _Rebuild_ and _Reload Window_, respectably.  
+In that case click _Rebuild_ and _Reload Window_, respectively.  
 # Contents
 The newly created project will now contain the files shown in the image below.  
 [[images/pure/contents.PNG]]  
