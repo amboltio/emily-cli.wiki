@@ -1,9 +1,9 @@
 In order to provide inspiration and show how different types of solutions can be made in Emily we have made demonstration projects.
 An explanation of each project can be found here:
-* [[House price prediction]]  
-* [[Face mask detection]]  
-* [[Text recognition]]  
-* [[Sentiment analysis]]  
+* [[House price prediction]] (linear regression)
+* [[Face mask detection]] (key point detection, image classification) 
+* [[Text recognition]] (topic identification, natural language processing)
+* [[Sentiment analysis]] (sentiment analysis, natural language processing)
 * [[Recommendation]]  
 * [[Object detection w/ CUDA]]  
   
