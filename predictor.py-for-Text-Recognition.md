@@ -6,7 +6,6 @@ In this file additional libraries must be imported. These are the same as for ev
 ```python
 import numpy as np
 import pickle
-import json
 import os
 
 # Natural language toolkit (used for stemming and tokenization)
@@ -62,7 +61,11 @@ The last function before `predict` is `__call__` which remains unchanged.
 
 The `predict` function is provided one additional arguments `load_method` which by default is set to `state dict`. `predict` then performs the same model path check as in `evaluate`. It then calls `_preprocess` to prepare the sample for the model. The sample is then passed through the model and its class and probability is determined using `_postprocess`. Finally the result is returned.
 ```python
-def predict(self, sample: str, model_path: str, load_method='state dict'):
+def predict(self, request, load_method='state dict'):
+
+    sample = request.args['sample']
+    model_path = request.args['model_path']
+
     # (Re)load model if the given model path differs from the pervious model path
     if model_path != self.model_path:
         self.model = Model()
