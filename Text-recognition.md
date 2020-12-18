@@ -14,7 +14,7 @@ This guide will show you how to implement a text recognition model in the Emily 
 ## Data
 [Return to Table-of-Contents](#content-of-this-demo)  
 The dataset for this demo is a single file named `intents_pizza_chatbot-danish.json`. This dataset contains a series of intents related to a pizza ordering chatbot. These intents contain the sentences (patterns) a pizza vendor is expected to say and their associated class (context). The patters are in Danish and an example is the pattern `hæng lige på` which is given the context `wait`. The data format is illustrated below:
-```
+```json
 {"intents": [
         {"tag": "order",
          "patterns": ["Hvad skulle det være", "hvad skal du have", "hvad skal du bruge", "hvad kan jeg gøre for dig"],
@@ -32,7 +32,7 @@ This dataset must be downloaded from the [github repository](https://github.com/
 
 ## Create Emily project
 [Return to Table-of-Contents](#content-of-this-demo)  
-Now that the data has been made ready, an Emily project can be created. See [[How to set up an Emily project]] for details. Open a terminal and write `emily build api text-recognition` to make an Emily project called `text-recognition`. Select the full image, as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to perform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
+Now that the data has been made ready, an Emily project can be created. See [[How to build an Emily project]] for details. Open a terminal and write `emily build api text-recognition` to make an Emily project called `text-recognition`. Select the full image, as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to perform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
 
 ## Emily API
 [Return to Table-of-Contents](#content-of-this-demo)  
@@ -56,7 +56,7 @@ curl http://127.0.0.1:4242/api/health
 ```
 Alternatively the [Postman](https://www.postman.com/) tool can be used. Download and install this software, and then start it. You do not need to register a user in order to use it. Send a GET request to `http://127.0.0.1:4242/api/health`.
 This should return:
-```
+```json
 {
   "host": "127.0.0.1",
   "port": 4242,
@@ -80,7 +80,7 @@ curl --location --request POST '127.0.0.1:4242/api/train?dataset_path=emily/data
 or using [Postman](https://www.postman.com/) sending a POST request to `127.0.0.1:4242/api/train` with the key/value pairs defined in the `Params` field.  
 
 This should return:
-```
+```json
 {
   "success": true
 }
@@ -98,7 +98,7 @@ curl --location --request POST '127.0.0.1:4242/api/evaluate?dataset_path=emily/d
 or using [Postman](https://www.postman.com/) sending a POST request to `127.0.0.1:4242/api/train` with the key/value pairs defined in the `Params` field.  
 
 This should return:
-```
+```json
 {
   "result": {
     "acc": 1.0,
@@ -119,7 +119,7 @@ curl --location --request POST '127.0.0.1:4242/api/predict?sample=%22Er%20du%20d
 Alternativly the request can be made by using [Postman](https://www.postman.com/). Send a POST request to `127.0.0.1:4242/api/predict` with the key/value pairs defined in the `Params` field.  
 **Note**: When using Postman the sample does not need to be manually encoded - simply write the sample in the value field. Remember to include quotation marks! 
 This should return:
-```
+```json
 {
   "prediction": {
     "class": "prompt-for-presence",
