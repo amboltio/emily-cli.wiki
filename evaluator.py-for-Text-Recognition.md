@@ -103,9 +103,13 @@ def _create_dataloader(self, documents):
 
 The last function before `evaluate` is `__call__` which remains unchanged.
 
-The `evaluate` function is provided two additional arguments `batch_size` and `load_method` which by default are set to `4` and `state dict`, respectively. Initially the function determines if the `model_path` has changed from the last class, if so it updates the model to the one at the provided path. The test data is then loaded using `_load_test_data` and a `dataloader` is constructed using `_preprocess_test_data`. The evaluation criterion is set and the function loops over the entire dataset - batch by batch. It determines the loss and accuracy of the model, for each batch. After the loop is complete, it determines the overall loss and accuracy of the model, on the given test dataset, which it then returns. See below:
+The `evaluate` function is provided two additional arguments(other than the request) `batch_size` and `load_method` which by default are set to `4` and `state dict`, respectively. Initially the function determines if the `model_path` has changed from the last class, if so it updates the model to the one at the provided path. The test data is then loaded using `_load_test_data` and a `dataloader` is constructed using `_preprocess_test_data`. The evaluation criterion is set and the function loops over the entire dataset - batch by batch. It determines the loss and accuracy of the model, for each batch. After the loop is complete, it determines the overall loss and accuracy of the model, on the given test dataset, which it then returns. See below:
 ```python
-def evaluate(self, dataset_path: str, model_path: str, batch_size=4, load_method='state dict'):
+def evaluate(self, request, batch_size=4, load_method='state dict'):
+    
+    dataset_path = request.args['dataset_path']
+    model_path = request.args['model_path']
+
     # (Re)load model if the given model path differes from the privous model path
     if model_path != self.model_path:
         self.model = Model()
