@@ -127,10 +127,13 @@ def _create_dataloader(self, classes, documents, vocab):
 
 The last function before `train` is `__call__` which remains unchanged.
 
-The `train` function is provided two additional arguments `batch_size` and `epoch` which by default are set to `4` and `200`, respectively. The function then creates the path to which the model will be saved (if it does not already exist). It then calls the `_load_train_data` followed by the `_preprocess_train_data`. When these have been called the data is prepared for training. The model is setup by defining the network layers based on the needed input and output size. Lastly the optimizer and criterion is defined and the training is ready to commence. For each epoch, batches are retrieved from the `dataloader`. The batches are forwarded through the network and based on the models prediction, the loss can be calculated. This loss is then backpropagated. 
+The `train` function is provided two additional arguments(other than the `request`) `batch_size` and `epoch` which by default are set to `4` and `200`, respectively. The function then creates the path to which the model will be saved (if it does not already exist). It then calls the `_load_train_data` followed by the `_preprocess_train_data`. When these have been called the data is prepared for training. The model is setup by defining the network layers based on the needed input and output size. Lastly the optimizer and criterion is defined and the training is ready to commence. For each epoch, batches are retrieved from the `dataloader`. The batches are forwarded through the network and based on the models prediction, the loss can be calculated. This loss is then backpropagated. 
 For each epoch the accuracy of the model is calculated and stored. Finally after the training, the meta data is defined, and the training graph and model are saved. See below:
 ```python
-def train(self, dataset_path: str, save_path: str, batch_size=4, epochs=200):
+def train(self, request, batch_size=4, epochs=200):
+    dataset_path = request.args['dataset_path']
+    save_path = request.args['save_path']
+
     self.batch_size = batch_size
     self.epochs = epochs
 
