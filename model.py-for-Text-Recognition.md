@@ -65,11 +65,11 @@ def load_model(self, model_path, load_method=None):
     with open(os.path.join(model_path, 'meta.json'), 'r') as fp:
         meta_data = json.load(fp)
     self.define_network_layers(meta_data['input_size'], meta_data['output_size'])
-        if load_method == 'state dict':
-            return self.load_state_dict(torch.load(os.path.join(model_path, 'model_state_dict.pt')))
-        elif load_method == 'checkpoint':
-            checkpoint = torch.load(os.path.join(model_path, 'model_checkpoint.pt'))
-            return self.load_state_dict(checkpoint['model_state_dict'])
+    if load_method == 'state dict':
+        return self.load_state_dict(torch.load(os.path.join(model_path, 'model_state_dict.pt')))
+    elif load_method == 'checkpoint':
+        checkpoint = torch.load(os.path.join(model_path, 'model_checkpoint.pt'))
+        return self.load_state_dict(checkpoint['model_state_dict'])
 ```
 
 An additional function is added to the file, named `save_training_diagram`. This function will take the training history of the model accuracy and loss, and plot it on an image which is saved after training, along with the model. This function is defined as below:
