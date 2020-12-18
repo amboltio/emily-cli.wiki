@@ -3,7 +3,7 @@ An explanation of each project can be found here:
 * [[House price prediction]] (linear regression)
 * [[Face mask detection]] (key point detection, image classification) 
 * [[Text recognition]] (topic identification, natural language processing)
-* [[Sentiment analysis]] (sentiment analysis, natural language processing)
+* [[Sentiment analysis]] (naive Bayes, sentiment analysis, natural language processing)
 * [[Recommendation]]  
 * [[Object detection w/ CUDA]]  
   
