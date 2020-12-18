@@ -1,4 +1,4 @@
-This guide will show you how to implement a text recognition model in the Emily framework. Please note this demonstration is not supposed to provide an in-depth on text recognition, but rather show how to implement such solutions within the emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) along with instructions on how the use/call the API.
+This guide will show you how to implement a text recognition model in the Emily framework. Please note this demonstration is not supposed to provide an in-depth on text recognition, but rather show how to implement such solutions within the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) along with instructions on how the use/call the API.
 
 ## Content of this demo
 - [Data](#data)
@@ -32,7 +32,7 @@ This dataset must be downloaded from the [github repository](https://github.com/
 
 ## Create Emily project
 [Return to Table-of-Contents](#content-of-this-demo)  
-Now that the data has been made ready, an Emily project can be created. See [[How to build an Emily project]] for details. Open a terminal and write `emily build api text-recognition` to make an Emily project called `text-recognition`. Select the full image, as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to perform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
+Now that the data has been made ready, an Emily project can be created. See [[How to build an Emily project]] for details. Specifically a [[Machine learning API]] must be made. When creating the project name it `text-recognition`. Select the full image, as [PyTorch](https://pytorch.org/) is needed for the deep learning model used to perform text recognition. Say no to GPU and CUDA support and when asked whether you want to mount data, select no.  
 
 ## Emily API
 [Return to Table-of-Contents](#content-of-this-demo)  
