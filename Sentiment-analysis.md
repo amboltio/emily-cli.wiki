@@ -88,7 +88,6 @@ Create the following functions:
 ```python
 import re
 import nltk
-import string
 from nltk.stem.porter import PorterStemmer
 
 ...
@@ -96,14 +95,11 @@ from nltk.stem.porter import PorterStemmer
 nltk.download('punkt')      # Load punctuation sets
 nltk.download('stopwords')  # Load stopword sets
 
-porter = PorterStemmer()
 stopwords = set(nltk.corpus.stopwords.words('english'))
+porter = PorterStemmer()
 clause_punctuation_regex = re.compile(r"^[.:;!?]$")
 negating_word_regex = re.compile(r"(?:^(?:never|no|nothing|nowhere|noone|none|not|havent|hasnt|hadnt|cant|"
                                  r"couldnt|shouldnt|wont|wouldnt|dont|doesnt|didnt|isnt|arent|aint)$)|n't")
-
-def _remove_punctuation(text):
-    return text.translate(str.maketrans('', '', string.punctuation))  # Not very readable but extremely fast
 
 def _negate(words):
     negated = []
@@ -154,7 +150,8 @@ from tqdm import tqdm  # Wraps iterables and prints a progress bar
 
 class Trainer:
     ...
-    def _preprocess_train_data(self, train_data):
+    def _preprocess_train_data(self, train_data, preprocess_data_path):
+        ...
         preprocessed = []
         for review, sentiment in tqdm(train_data, '[Preprocessing training data...]'):
             preprocessed.append((normalize_text(review), sentiment))
@@ -172,7 +169,7 @@ import pickle
 
 class Trainer:
     ...
-    def _preprocess_train_data(self, train_data, preprocess_data_path):  # Add preprocess_data_path as an argument
+    def _preprocess_train_data(self, train_data, preprocess_data_path):
         # Check if we already have a preprocessed dataset, load it if we do
         if preprocess_data_path and os.path.isfile(preprocess_data_path):
             with open(preprocess_data_path, 'rb') as fp:
@@ -188,17 +185,31 @@ class Trainer:
         return preprocessed
 ```
 
-With that, we just have to provide a path for the preprocessing data to `_preprocess_train_data()`:
+With that, we just have to provide a path (we can just put the preprocessed data in the same directory as the training data) for the preprocessing data to `_preprocess_train_data()`:
 ```python
 class Trainer:
 
     ...
 
-    def train(self, dataset_path, save_path):
-        ...
-        # Preprocess the dataset (we can just put the preprocessed data in the same directory as the training data)
-        preprocessed_train_data = self._preprocess_train_data(train_data, './data/preprocessed.pickle')
-        ...
+    def train(self, request):
+        # Unpack request
+        dataset_path = './data/dataset.csv'
+        save_path = './data/nb.pickle'
+
+        # Read the dataset from the dataset_path
+        train_data = self._load_train_data(dataset_path)
+
+        # Preprocess the dataset
+        preprocessed_train_data = self._preprocess_train_data(
+            train_data, './data/preprocessed.pickle')
+
+        # Fit the model
+        self.model.fit(preprocessed_train_data)
+
+        # Save the trained model
+        self.model.save_model(save_path)
+
+        return True
 
 ```
 
