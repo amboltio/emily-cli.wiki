@@ -202,21 +202,11 @@ class Trainer:
         # Preprocess the dataset
         preprocessed_train_data = self._preprocess_train_data(
             train_data, './data/preprocessed.pickle')
-
-        # Fit the model
-        self.model.fit(preprocessed_train_data)
-
-        # Save the trained model
-        self.model.save_model(save_path)
-
-        return True
-
+        ...
 ```
 
 # [[model.py]]
-We will implement a Naïve Bayes classifier by hand.
-
-> Naïve Bayes classifiers are incredibly simple and powerful models of computation that leverage basic probability theory to classify data intelligently. *This makes them prime choices for analysing huge amounts of data without requiring significant resources.*
+We will implement a naive Bayes classifier by hand. Naive Bayes classifiers are incredibly simple and powerful models of computation that leverage basic probability theory to classify data intelligently. *This makes them prime choices for analysing huge amounts of data without requiring significant resources.*
 
 The classification is simple. The score for a review to be in class `c` where `c` is either `positive` or `negative`, is given by the chain-rule: 
 ```
@@ -225,10 +215,10 @@ score(review, c) = Product of P(w|c) * P(c) for w in vocabulary
 where `P(w|c)` is either the occurrence or non-occurrence `P(!w|c)` of the word `w` in the review.
 
 The probabilities `P(w|c)` and `P(c)` is what the model learns from the training data. 
-The training algorithm is even simpler; it's simple counting:
-1. `P(word|positive)` is how often `word` occurs in a `positive` review divided by the number of `positive` reviews
-   - `P(!word|positive) = 1 - P(word|positive)`
-2. `P(positive)` is the number of reviews that are `positive` divided by the total number of reviews
+The training algorithm is even simpler; it's just counting:
+1. `P(word|positive)` is how often `word` occurs in a `positive` review divided by the number of `positive` reviews.
+   - `P(!word|positive) = 1 - P(word|positive)`.
+2. `P(positive)` is the number of reviews that are `positive` divided by the total number of reviews.
 
 ## Tricks of the trade
 The chain-rule is theoretically sound, but taking the product of many probabilities will lead to very small numbers, leading to numerical instability in most computers.
@@ -305,7 +295,6 @@ class Model():
             model = pickle.load(fp)
             self.__dict__.update(model.__dict__)
 
-
     def _idx_vector(self, words):
         return [self.word_idx_map[word] for word in words]
 
@@ -360,20 +349,27 @@ Inside `trainer.py`, add the call to `model.fit()` inside the `train()` method:
 ```python
 class Trainer:
     ...
-    train(self, dataset_path, save_path): 
+    train(self, request): 
         ...
-        # Preprocess the dataset
-        preprocessed_train_data = self._preprocess_train_data(train_data, './data/preprocessed.pickle')
-
         # Fit the model
         self.model.fit(preprocessed_train_data)
 
         # Save the trained model
-        return self.model.save_model(save_path)
+        self.model.save_model(save_path)
+
+        return True
 ```
 
 # [[predictor.py]]
-The only changes we need to make to this file is the `_preprocess()` and `_postprocess()` methods:
+We change the unpacking of the request slightly so that it always saves to the same file.
+
+```python
+def predict(self, request):
+    # Unpack request
+    sample = request.args['sample']
+    model_path = './data/nb.pickle'
+
+Other than that, the only changes we need to make to this file is in the `_preprocess()` and `_postprocess()` methods:
 ```python
 from ml.trainer import normalize_text
 ...
@@ -391,34 +387,11 @@ class Predictor:
 ```
 
 # [[api.py]]
-Only a few changes left. Add the following to your `api.py` file: 
+Only a few changes left. In the `api.py` file, we train the model when the server starts up:
 ```python
-
-from ml.emily import Emily
-
-...
-
-emily = Emily()
-
-...
-
-dataset_path = './data/dataset.csv'
-model_path = './data/nb.pickle'
-
-...
-
-@app.route('/api/predict', methods=['POST'])
-def predict():
-    sample = request.args['sample']
-
-    return jsonify({
-        'prediction': emily.predict(sample, model_path)
-    })
-
-...
-
 if __name__ == '__main__':
-    emily.trainer.train(dataset_path, model_path)  # Train the model when the API starts (training is skipped after the data has been written once)
+    # Train the model when the API starts (training is skipped after the data has been written once)
+    emily.trainer.train(request)
     serve(app, listen=f'{config["connection"]["host"]}:{config["connection"]["port"]}')
 ```
 
