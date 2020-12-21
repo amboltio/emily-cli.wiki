@@ -1,6 +1,6 @@
 In this demo we will build a sentiment analysis model for inferring the sentiment of movie reviews (full source code available [here](https://github.com/amboltio/emily-cli/tree/main/demos/sentiment-analysis)).
 
-> In sentiment analysis, we attempt to infer the sentiment underlying a piece of text, a soundbite, a facial expression, etc. Generally, we are mostly concerned with whether the data displays *negative* or *positive* sentiment.
+The general goal of sentiment analysis is to attempt to infer the sentiment underlying a piece of text, a soundbite, a facial expression, etc. Generally, we are mostly concerned with whether the data displays *negative* or *positive* sentiment. In this demo, the sentiment analysis will be performed on pieces of text.
 
 <div align="center">
 [[images/demos/sentiment-analysis/sentiment-analysis-client.png]]
@@ -9,10 +9,10 @@ In this demo we will build a sentiment analysis model for inferring the sentimen
 Moreover, we will use a model much simpler (and *significantly* faster) than a neural network, capable of analysing millions of reviews without breaking a sweat. 
 
 Specifically, the guide includes the following:
-1. A simple sentiment analysis model built in Emily
+1. A simple sentiment analysis model built in Emily using
    - Naive Bayes
    - Text analysis
-   - Exposed through a REST API
+   - REST API
 2. A simple HTML/JS/CSS client that consumes the API
 
 ## Table of contents
@@ -48,9 +48,9 @@ Our job will be to learn from this data how to classify and arbitrary piece of t
 Make a directory for your project with a `data` subdirectory and download the dataset to that directory, e.g. to `~/dev/sentiment-analysis/data/dataset.csv`. 
 
 # Building the REST API
-From your project directory, run the `emily build api` command: 
+From your project directory, run the `emily build ml-api` command: 
 ```
-emily build api sentiment-analysis-api
+emily build ml-api
 ```
 ... and select the following options: 
 
