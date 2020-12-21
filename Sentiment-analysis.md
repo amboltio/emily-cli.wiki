@@ -406,16 +406,11 @@ curl -X POST http://localhost:4242/api/predict?sample=The+movie+was+great+and+I+
 
 You should see the following result: 
 ```
-{
-  "prediction": {
-    "negative": 0.021088196957689532,
-    "positive": 0.10361999719777508
-  }
-}
+{"result":{"negative":0.043361251614724365,"positive":0.1955567123235549}}
 ```
 
 # Consuming the API from a web client
-While implementing a web-client is out of scope for this guide, you can get the code at **INSERT LINK FOR CLIENT CODE HERE** and serve it at localhost:8000 with `python3 -m http.server 8000` (this is run from your computer, not from the Emily container in VS Code). 
+While implementing a web-client is out of scope for this guide, you can get the code [here](https://github.com/amboltio/emily-cli/tree/main/demos/sentiment-analysis/client) and serve it at localhost:8000 with `python3 -m http.server 8000` (this is run from your computer, not from the Emily container in VS Code). 
 
 Once the client and API is running, you should be able to use it right away by opening `http://localhost:8000` in your browser.
 For the interested, `scripts/script.js` contains the code that consumes the Emily API: 
