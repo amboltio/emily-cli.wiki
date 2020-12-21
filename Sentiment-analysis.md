@@ -410,15 +410,14 @@ You should see the following result:
 ```
 
 # Consuming the API from a web client
-While implementing a web-client is out of scope for this guide, you can get the code [here](https://github.com/amboltio/emily-cli/tree/main/demos/sentiment-analysis/client) and serve it at localhost:8000 with `python3 -m http.server 8000` (this is run from your computer, not from the Emily container in VS Code). 
+While implementing a web-client is out of scope for this guide, you can get the code [here](https://github.com/amboltio/emily-cli/tree/main/demos/sentiment-analysis/client). To use the client, start the API in your Emily project by running `python api.py` in the VS Code terminal. Once the API is running, you should be able to use the client by opening the `index.html` in your browser.
 
-Once the client and API is running, you should be able to use it right away by opening `http://localhost:8000` in your browser.
 For the interested, `scripts/script.js` contains the code that consumes the Emily API: 
 ```javascript
 ...
 const getPrediction = async (text) => {
     const response = await fetch(`http:localhost:8000/api/predict?sample=${text}`, { method: 'POST' })
     const body = await response.json()
-    return body.prediction
+    return body.result
 }
 ```
