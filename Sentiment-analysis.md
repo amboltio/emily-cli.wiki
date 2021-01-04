@@ -416,7 +416,7 @@ For the interested, `scripts/script.js` contains the code that consumes the Emil
 ```javascript
 ...
 const getPrediction = async (text) => {
-    const response = await fetch(`http:localhost:8000/api/predict?sample=${text}`, { method: 'POST' })
+    const response = await fetch(`http:localhost:4242/api/predict?sample=${text}`, { method: 'POST' })
     const body = await response.json()
     return body.result
 }
