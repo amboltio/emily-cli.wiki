@@ -368,6 +368,7 @@ def predict(self, request):
     # Unpack request
     sample = request.args['sample']
     model_path = './data/nb.pickle'
+```
 
 Other than that, the only changes we need to make to this file is in the `_preprocess()` and `_postprocess()` methods:
 ```python
