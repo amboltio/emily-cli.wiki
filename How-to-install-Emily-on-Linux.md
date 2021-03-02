@@ -1,4 +1,6 @@
-1. Download the Emily executable from the [Emily website](https://ambolt.io/home-work-together/emily/).
+1. Download the Emily zip file containing the executable from the [Emily website](https://ambolt.io/home-work-together/emily/).
+
+2. Unzip the executable.
 
 2. Open a terminal and go to the folder where the Emily executable was downloaded to. For example, if it was downloaded into the Downloads folder, enter `cd ~/Downloads` into the terminal.
 
