@@ -2,7 +2,7 @@
 
 2. Unzip the executable.
 
-2. Open a terminal and go to the folder where the Emily executable was downloaded to. For example, if it was downloaded into the Downloads folder, enter `cd ~/Downloads` into the terminal.
+2. Open a terminal and go to the folder where the Emily executable was unzipped to. For example, if it was downloaded into the Downloads folder, enter `cd ~/Downloads` into the terminal.
 
 3. Now run the Emily executable by typing `./emily`. You will be greeted by the following message.
 
