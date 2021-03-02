@@ -218,7 +218,7 @@ def predict(self, request):
     self.model_path = model_path
 
     # Preprocess the inputted sample to prepare it for the model
-    preprocessed_sample = self._preprocess(sample)
+    preprocessed_sample = self._preprocess(sqft_living, condition, zipcode)
 
     # Forward the preprocessed sample into the model as defined in the __call__ function in the Model class
     prediction = self.model(preprocessed_sample)
