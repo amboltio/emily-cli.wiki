@@ -237,9 +237,9 @@ In VS Code, open a terminal by clicking the Terminal button in the top toolbar a
 INFO:     Started server process [268]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:4242 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:4242 (Press CTRL+C to quit)
 ```
-Now open another terminal and type `curl http://0.0.0.0:4242/api/health`. If you get the following output, the server is ready to be used.
+Now open another terminal and type `curl http://127.0.0.1:4242/api/health`. If you get the following output, the server is ready to be used.
 ```
 {
     "uptime": "0:01:58.134678",
@@ -248,13 +248,13 @@ Now open another terminal and type `curl http://0.0.0.0:4242/api/health`. If you
 }
 ```
 
-Now, it is important that we train a model and save it before trying to evaluate or predict, otherwise we will get errors. Execute the following command in a terminal: `curl --header "Content-Type: application/json" --request POST --data '{"dataset_path":"house-price-data/train_data.csv","save_path":"house-price-data/model.sav"}' http://0.0.0.0:4242/api/train`. You should receive the following output, indicating success.
+Now, it is important that we train a model and save it before trying to evaluate or predict, otherwise we will get errors. Execute the following command in a terminal: `curl --header "Content-Type: application/json" --request POST --data '{"dataset_path":"house-price-data/train_data.csv","save_path":"house-price-data/model.sav"}' http://127.0.0.1:4242/api/train`. You should receive the following output, indicating success.
 ```
 {
     "result": true
 }
 ```
-You can also observe in VS Code that the data folder now contains a file called `model.sav`. Now that we have a trained model, we can evaluate its performance with a call to the evaluate endpoint by executing the following command: `curl --header "Content-Type: application/json" --request POST --data '{"dataset_path":"house-price-data/test_data.csv","model_path":"house-price-data/model.sav"}' http://0.0.0.0:4242/api/evaluate`. You should get the following output.
+You can also observe in VS Code that the data folder now contains a file called `model.sav`. Now that we have a trained model, we can evaluate its performance with a call to the evaluate endpoint by executing the following command: `curl --header "Content-Type: application/json" --request POST --data '{"dataset_path":"house-price-data/test_data.csv","model_path":"house-price-data/model.sav"}' http://127.0.0.1:4242/api/evaluate`. You should get the following output.
 ```
 {
     "result": 172375.82537201577
@@ -262,7 +262,7 @@ You can also observe in VS Code that the data folder now contains a file called 
 ```
 This means that the mean absolute error of our model is about $172375.
 
-Finally, let's try to make a prediction. If we have a house with 2000 square feet of living space in a condition with a rating of 3 and a zip code of 98107, how much does the model predict that our house will be worth? To see this, type `curl --header "Content-Type: application/json" --request POST --data '{"sqft_living":"2000","condition":"3","zipcode":"98107","model_path":"house-price-data/model.sav"}' http://0.0.0.0:4242/api/predict` into a terminal. This should give you the following output
+Finally, let's try to make a prediction. If we have a house with 2000 square feet of living space in a condition with a rating of 3 and a zip code of 98107, how much does the model predict that our house will be worth? To see this, type `curl --header "Content-Type: application/json" --request POST --data '{"sqft_living":"2000","condition":"3","zipcode":"98107","model_path":"house-price-data/model.sav"}' http://127.0.0.1:4242/api/predict` into a terminal. This should give you the following output
 ```
 {
     "result": "$518379.0194906518"
