@@ -393,7 +393,6 @@ Only a few changes left. In the `api.py` file, we train the model when the serve
 if __name__ == '__main__':
     # Train the model when the API starts (training is skipped after the data has been written once)
     emily.trainer.train(request)
-    serve(app, listen=f'{config["connection"]["host"]}:{config["connection"]["port"]}')
 ```
 
 # Testing the API
