@@ -8,7 +8,7 @@ This guide will show you how to predict house prices via a simple linear regress
 * [Conclusion](#conclusion)
 
 # Data
-We will be working with the King County housing dataset which can be downloaded [here](https://www.kaggle.com/harlfoxem/housesalesprediction). The dataset contains 21613 entries and 20 attributes for each entry. The attributes we will look at in this guide are `sqft_living`, which denotes the indoor living area in square feet, `condition`, which is a value from 1 to 5 indicating the condition of the house, `zipcode`, which denotes the zip code the house is located in, and `price`, which denotes the price of the house. Download and extract this dataset into a folder called `house-price-data`.
+We will be working with the King County housing dataset which can be downloaded [here](https://www.kaggle.com/harlfoxem/housesalesprediction). The dataset contains 21613 entries and 20 attributes for each entry. The attributes we will look at in this guide are `sqft_living`, which denotes the indoor living area in square feet, `condition`, which is a value from 1 to 5 indicating the condition of the house, `yr_built`, which denotes the year in which the house was built, and `price`, which denotes the price of the house. Download and extract this dataset into a folder called `house-price-data`.
 
 For the purpose of this guide, we will need to split the data into two parts: a training dataset and a test dataset. To do this we will make a small python script which uses the [pandas](https://pandas.pydata.org/) library to read and save the dataset, and the [sklearn](https://scikit-learn.org/stable/) method `train_test_split` to do the splitting of the data. Make a file called `split.py` in the `data` folder where you saved the dataset, and write the following in that file.
 ```python
@@ -36,7 +36,7 @@ Since we will be making use of not one but three features to predict house price
 class PredictItem(BaseModel):
     sqft_living: str
     condition: str
-    zipcode: str
+    yr_built: str
     model_path: str
 
 
@@ -99,7 +99,7 @@ Next we look at the `_preprocess_train_data` method. Here we can preprocess the 
 def _preprocess_train_data(self, train_data):
     return train_data
 ```
-Now we can implement the main `train` method. First we read and preprocess the data using the methods we just implemented. Then we select the variables we wish to use to predict, which in this case is the square footage, condition, and zip code, given by the `sqft_living`, `condition`, and `zipcode` columns, and save it to the variable `X`, and also select the variable which we wish to predict, which in this case is the price given by the `price` column, and save it to the variable `y`. We then fit a model based on these variables and save it.
+Now we can implement the main `train` method. First we read and preprocess the data using the methods we just implemented. Then we select the variables we wish to use to predict, which in this case is the square footage, condition, and age, given by the `sqft_living`, `condition`, and `yr_built` columns, and save it to the variable `X`, and also select the variable which we wish to predict, which in this case is the price given by the `price` column, and save it to the variable `y`. We then fit a model based on these variables and save it.
 ```python
 def train(self, request):
     """
@@ -118,7 +118,7 @@ def train(self, request):
 
     # Train the model
     X = pd.DataFrame(preprocessed_train_data[[
-                     'sqft_living', 'condition', 'zipcode']])
+                     'sqft_living', 'condition', 'yr_built']])
     y = pd.DataFrame(preprocessed_train_data['price'])
     self.model.fit(X, y)
 
@@ -144,7 +144,7 @@ Since no preprocessing is done, we simply return the test data in the `_preproce
 def _preprocess_test_data(self, test_data):
     return test_data
 ```
-With these methods implemented, we can now implement the `evaluate` method. We first load the model and save it so that we can retrieve it later. Then we load and preprocess the test data using the methods we implemented previously. Then we make predictions on the test dataset by passing the `sqft_living`, `condition`, and `zipcode` columns to the model, which returns the predicted prices for this data, and we find the actual values in the `price` column in the dataset. Then we compare the two using the `mean_absolute_error` method, and the result of this comparison is the score which we return.
+With these methods implemented, we can now implement the `evaluate` method. We first load the model and save it so that we can retrieve it later. Then we load and preprocess the test data using the methods we implemented previously. Then we make predictions on the test dataset by passing the `sqft_living`, `condition`, and `yr_built` columns to the model, which returns the predicted prices for this data, and we find the actual values in the `price` column in the dataset. Then we compare the two using the `mean_absolute_error` method, and the result of this comparison is the score which we return.
 ```python
 def evaluate(self, request):
     """
@@ -169,7 +169,7 @@ def evaluate(self, request):
 
     # Evaluate model
     predictions = self.model(
-        test_dataset[['sqft_living', 'condition', 'zipcode']]
+        test_dataset[['sqft_living', 'condition', 'yr_built']]
     )
     actual = test_dataset['price']
 
@@ -184,13 +184,13 @@ Lastly we take a look at the Predictor class, which lets us make predictions fro
 from ml.model import Model
 import numpy as np
 ```
-Now we implement the `_preprocess` method, in which we transform the input data into a format which is accepted by the model. Since we need to input the square footage, condition, and zip code, we take these three values and put them into a numpy array, which we can then give to the model.
+Now we implement the `_preprocess` method, in which we transform the input data into a format which is accepted by the model. Since we need to input the square footage, condition, and year built, we take these three values and put them into a numpy array, which we can then give to the model.
 ```python
-def _preprocess(self, sqft_living, condition, zipcode):
+def _preprocess(self, sqft_living, condition, yr_built):
     array = np.zeros((1, 3), dtype=int)
     array[0][0] = sqft_living
     array[0][1] = condition
-    array[0][2] = zipcode
+    array[0][2] = yr_built
     return array
 ```
 For the `_postprocess` method, we add a dollar symbol to the front to clearly show that the price is given in dollars.
@@ -208,7 +208,7 @@ def predict(self, request):
     # Unpack request
     sqft_living = request.sqft_living
     condition = request.condition
-    zipcode = request.zipcode
+    yr_built = request.yr_built
     model_path = request.model_path
 
     # Loads a trained instance of the Model class
@@ -218,7 +218,7 @@ def predict(self, request):
     self.model_path = model_path
 
     # Preprocess the inputted sample to prepare it for the model
-    preprocessed_sample = self._preprocess(sqft_living, condition, zipcode)
+    preprocessed_sample = self._preprocess(sqft_living, condition, yr_built)
 
     # Forward the preprocessed sample into the model as defined in the __call__ function in the Model class
     prediction = self.model(preprocessed_sample)
@@ -262,13 +262,13 @@ You can also observe in VS Code that the data folder now contains a file called 
 ```
 This means that the mean absolute error of our model is about $172375.
 
-Finally, let's try to make a prediction. If we have a house with 2000 square feet of living space in a condition with a rating of 3 and a zip code of 98107, how much does the model predict that our house will be worth? To see this, type `curl --header "Content-Type: application/json" --request POST --data '{"sqft_living":"2000","condition":"3","zipcode":"98107","model_path":"house-price-data/model.sav"}' http://127.0.0.1:4242/api/predict` into a terminal. This should give you the following output
+Finally, let's try to make a prediction. If we have a house with 2000 square feet of living space in a condition with a rating of 3 and a build year of 1987, how much does the model predict that our house will be worth? To see this, type `curl --header "Content-Type: application/json" --request POST --data '{"sqft_living":"2000","condition":"3","yr_built":"1987","model_path":"house-price-data/model.sav"}' http://127.0.0.1:4242/api/predict` into a terminal. This should give you the following output
 ```
 {
-    "result": "$518379.0194906518"
+    "result": "$475692.4778796383"
 }
 ```
-This means that the model predicts that a house with the given features should have a value of around $518379.
+This means that the model predicts that a house with the given features should have a value of around $475692.
 
 # Conclusion
 You have now seen how to implement a simple linear regression model to predict house prices in the Emily framework. Of course, the simplicity of this model means that it also does not give great predictions. You can now try to improve the predictions of the model by including more variables in the model, by preprocessing the data more meaningfully, by training the model in a different way, or perhaps by trying a different kind of model.
