@@ -1,5 +1,7 @@
 This guide will show you how to implement a text recognition model in the Emily framework. Please note this demonstration is not supposed to provide an in-depth on text recognition, but rather show how to implement such solutions within the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition) along with instructions on how the use/call the API.
 
+If you just want to jump ahead and run this demo, a short tutorial for getting started is available here: [Text Recognition](https://github.com/amboltio/emily-cli/tree/main/demos/text-recognition).
+
 ## Content of this demo
 - [Data](#data)
 - [Create Emily project](#create-emily-project)
