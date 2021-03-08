@@ -2,6 +2,8 @@ In this demo we will build a sentiment analysis model for inferring the sentimen
 
 The general goal of sentiment analysis is to attempt to infer the sentiment underlying a piece of text, a soundbite, a facial expression, etc. Generally, we are mostly concerned with whether the data displays *negative* or *positive* sentiment. In this demo, the sentiment analysis will be performed on pieces of text.
 
+If you just want to jump ahead and run this demo, a short tutorial for getting started is available here: [Sentiment Analysis](https://github.com/amboltio/emily-cli/tree/main/demos/sentiment-analysis).
+
 <div align="center">
 [[images/demos/sentiment-analysis/sentiment-analysis-client.png]]
 </div>
