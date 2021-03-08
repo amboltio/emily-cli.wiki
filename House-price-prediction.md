@@ -1,6 +1,6 @@
 This guide will show you how to predict house prices via a simple linear regression model in the Emily framework. The full code is available at the [github repository](https://github.com/amboltio/emily-cli/tree/main/demos/house-price-prediction).
 
-If you just want to jump ahead and run this demo, a short tutorial for getting started is available here: [House Price Prediction](https://github.com/amboltio/emily-cli/tree/main/demos/house-price-predition).
+If you just want to jump ahead and run this demo, a short tutorial for getting started is available here: [House Price Prediction](https://github.com/amboltio/emily-cli/tree/main/demos/house-price-prediction).
 
 # Table of contents
 * [Data](#data)
