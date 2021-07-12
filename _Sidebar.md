@@ -31,3 +31,6 @@
   * [[Recommendation]]
   * [[Sentiment analysis]]
 * [[Emily Docker Images]]
+  * [[Slim]]
+  * [[PyTorch]]
+  * [[Tensorflow]]
