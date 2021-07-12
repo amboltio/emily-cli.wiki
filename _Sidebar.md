@@ -36,5 +36,7 @@
     * [[Slim Python Packages]]
   * [[PyTorch v1.0.3]]
     * [[PyTorch Debian Packages]]
-  * [[Tensorflow]]
+    * [[PyTorch Python Packages]]
+  * [[Tensorflow v1.0.3]]
     * [[Tensorflow Debian Packages]]
+    * [[Tensorflow Python Packages]]
