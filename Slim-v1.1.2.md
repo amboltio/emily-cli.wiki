@@ -3,18 +3,18 @@ This is the smallest Docker image provided by Emily. It is made to contain the e
 You can download the image using `docker pull ambolt/emily:1.1.2-slim` or just by selecting the image when you create your Emily project.
 
 ## Base image
-The slim image uses `python:3.8.3-buster` as its base image. It defines the image run with the latest Debian operating system [`debian:buster`] (https://hub.docker.com/_/debian). It also installs and sets up Python version 3.8.3 and installs common Debian packages defined by [`buildpack-deps`] (https://hub.docker.com/_/buildpack-deps/).  
-More information about this image can be found on the [Python Docker hub] (https://hub.docker.com/_/python).
+The slim image uses `python:3.8.3-buster` as its base image. It defines the image run with the latest Debian operating system [`debian:buster`](https://hub.docker.com/_/debian). It also installs and sets up Python version 3.8.3 and installs common Debian packages defined by [`buildpack-deps`](https://hub.docker.com/_/buildpack-deps/).  
+More information about this image can be found on the [Python Docker hub](https://hub.docker.com/_/python).
 
 ## Debian Packages
-A full list of the installed Debian packages can be found [here] (slim-debian-packages).
+A full list of the installed Debian packages can be found [here](slim-debian-packages).  
 Additional included Debian packages, apart from the ones included in the base image, are:
 * python3-dev
 * unixodbc-dev
 * sudo
 
 ## Python Packages
-A full list of the installed Python packages can be found [here] (slim-python-packages).
+A full list of the installed Python packages can be found [here](slim-python-packages).  
 Below notable packages are highlighted along with their functionality:
 ### Machine Learning
 - scikit-learn
