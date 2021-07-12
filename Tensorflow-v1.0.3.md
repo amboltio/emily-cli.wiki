@@ -16,7 +16,7 @@ Additional included Debian packages, apart from the ones included in the base im
 * sudo
 
 ## Python Packages
-A full list of the installed Python packages can be found [here](tensorflow-python-packages).
+A full list of the installed Python packages can be found [here](tensorflow-python-packages).  
 As mentioned previously this image contains the same Python packages as the Emily [Slim](slim-v1.1.2) image.
 Additionally the following Python packages are included:
 ### Deep Learning
