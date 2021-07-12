@@ -31,7 +31,7 @@
   * [[Recommendation]]
   * [[Sentiment analysis]]
 * [[Emily Docker Images]]
-  * [[Slim]]
+  * [[Slim v1.1.2]]
     * [[Slim Debian Packages]]
     * [[Slim Python Packages]]
   * [[PyTorch]]
