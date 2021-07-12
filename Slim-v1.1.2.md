@@ -1,4 +1,3 @@
-# Slim v1.1.2
 This is the smallest Docker image provided by Emily. It is made to contain the essentials for creating solutions for common machine learning problems.
 You can download the image using `docker pull ambolt/emily:1.1.2-slim` or just by selecting the image when you create your Emily project.
 
