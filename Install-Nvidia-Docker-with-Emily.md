@@ -6,7 +6,7 @@
 
    [[images/setup-nvidia-docker/v0.2.5/nvidia-docker-install-prompt.png]]
 
-3. Following the installation steps for Docker and Nvidia Driver(If these were not already installed) the Nvidia Docker installation process will look as shown, no action is required.  
+3. Following the installation steps for [Docker|Install docker with Emily] and [Nvidia Driver|Install nvidia driver with Emily](If these were not already installed) the Nvidia Docker installation process will look as shown, no action is required.  
 
    [[images/setup-nvidia-docker/v0.2.5/nvidia-docker-installation-steps.png]]
 
