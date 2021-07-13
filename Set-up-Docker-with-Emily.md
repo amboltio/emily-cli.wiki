@@ -22,10 +22,6 @@
 
 8. Next you will be asked whether you want to install Docker Compose. This is necessary for Emily to work, so press `y` to agree to install it.
 
-   [[images/setup-docker/setup-docker8.png]]
-
-   Docker Compose will now be installed.
-
    [[images/setup-docker/setup-docker9.png]]
 
 9. If you already have Docker installed using `Snap` this instance of Docker must be removed. Press `y` to allow Emily to remove it.
