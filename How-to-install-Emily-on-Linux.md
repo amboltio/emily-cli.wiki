@@ -29,7 +29,7 @@ Press `n` to deny, or press any other button to confirm. You can always turn Emi
 
    [[images/install-linux/checking-requirements.png]]
 
-   * **See a guide about installation of requirements here**
+   * **See a guide about installation of requirements [[here|How to install Emily]]**
 
 8. Emily has now been installed on your computer, congratulations! In order to run Emily, simply type `emily` into your terminal and press enter. You may have to restart your terminal for the changes to take effect.
 
