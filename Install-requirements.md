@@ -5,7 +5,7 @@ The requiements can be install after the installation by running the `emily inst
 This command automatically checks which requirements are missing and prompts the user to allow Emily to install them.  
 
 See the below guides for help with installing the individual dependencies.
-* [[Set up VS Code with Emily]]
-* [[Set up Docker with Emily]]
-* [[Set up Nvidia Driver with Emily]]
-* [[Set up Nvidia Docker with Emily]]
+* [[Install VS Code with Emily]]
+* [[Install Docker with Emily]]
+* [[Install Nvidia Driver with Emily]]
+* [[Install Nvidia Docker with Emily]]
