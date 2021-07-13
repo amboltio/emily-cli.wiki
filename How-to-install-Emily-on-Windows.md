@@ -1,27 +1,33 @@
 1. Download the Emily executable from the [Emily website](https://ambolt.io/home-work-together/emily/).
 
-2. Double-click the `emily.exe` file. This will open a command prompt.
+2. Double-click the `emily-installer.exe` file.
 
-   [[images/install-windows/install-windows1.png]]
+3. You will now be presented with the Emily setup wizard.
 
-   Press `y` to proceed with the installation.
+   [[images/install-windows/windows-installer-v0.2.5/first-page.png]]
 
-3. You will be asked where to install Emily. Either enter a path to where you want to install Emily, or simply press `enter` to use the default path, which is `C:\Users\user\.emily`.
+4. Go through the wizard to complete the installation 
 
-   [[images/install-windows/install-windows2.png]]
+   * During the setup you will be presented with the following screen
 
-4. A dialog box will appear asking whether you want to allow Windows Command Processor to make changes to your device.
+      [[images/install-windows/windows-installer-v0.2.5/tasks.png]]
 
-   [[images/install-windows/install-windows3.png]]
+      * For Emily to work it is important that you have Docker and Visual Studio Code.  
+        Hence it is highly recommended that you keep these checked off even if you have them installed already.  
+        If you do not install them Emily will ask you to install them using the `emily install-requirements` command.
 
-   Click the `Yes` button to proceed with the installation.
+      * The _Allow sending anonymous usage data_ is also checked off. The data sent is completely anonymous, and is used by the Emily team to immediately detect bugs and evaluate the value of new features based on our users' usage patterns. 
 
-5. Congratulations, you have now successfully installed Emily! In order to start using Emily, you must close the current terminal window.
+5. During the installation Emily a terminal will pop up installing the selected requirements
 
-   [[images/install-windows/install-windows4.png]]
+   * During this part of the installation you may be prompted for admin rights. This is required to install Docker.
 
-**Note:** When first running `emily`, you will be prompted for whether or not you want to upload anonymous usage data to the Emily team. 
-The data sent is completely anonymous, and is used by the Emily team to immediately detect bugs and evaluate the value of new features based on our users' usage patterns. 
-Press `n` to deny, or press any other button to confirm. You can always turn Emily's telemetry on or off with `emily telemetry on` or `emily telemetry off`.
+   * The installation of these can take some time so please be patient
 
-[[images/install/emily-telemetry-after-install.png]]
+6. Congratulations, you have now successfully installed Emily! 
+
+   * To start using Emily search for "Emily" and click on the app called "Emily" or simply type in "emily" in your preferred terminal e.g. command prompt or powershell  
+      [[images/install-windows/windows-installer-v0.2.5/search.png]]
+
+7. You should now be presented with the **Emily Welcome** screen seen below and you can start using Emily
+      [[images/install-windows/windows-installer-v0.2.5/emily-welcome.png]]
