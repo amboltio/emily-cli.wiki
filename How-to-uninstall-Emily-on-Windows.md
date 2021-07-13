@@ -1,14 +1,13 @@
-1. Open a Command Prompt terminal, type `emily uninstall` and press `enter`. You will be asked to verify that you want to uninstall Emily.
+1. Either search "Emily" and click the app once and select _Uninstall_. This will open the _Uninstall or change a program_ panel. Alternatively navigate to this panel manually
 
-   [[images/uninstall-windows/uninstall-windows1.png]]
+   [[images/uninstall-windows/windows-uninstall-v0.2.5/control-panel-censor.png]]
 
-   Press `y` to proceed with the uninstallation.
-2. A dialog box will open, asking you whether you want to allow Windows Command Processor to make changes to your device.
+2. Select Emily and then click _Uninstall_
 
-   [[images/uninstall-windows/uninstall-windows2.png]]
+3. This will open prompt if you wish to install. Select "yes" if you wish to proceed.
 
-   Click the `yes` button to proceed with the uninstallation.
+   [[images/uninstall-windows/windows-uninstall-v0.2.5/uninstall-prompt.png]]
 
-3. Emily has now been uninstalled from your system. Remember to close the terminal and delete the folder where you installed Emily, which by default is `C:\Users\user\.emily`.
+4. Emily will now be uninstall and upon completion you will be presented with the following
 
-   [[images/uninstall-windows/uninstall-windows3.png]]
+   [[images/uninstall-windows/windows-uninstall-v0.2.5/uninstall-success.png]]
