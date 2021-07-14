@@ -1,4 +1,4 @@
-During the [[installation|How to install Emily]] of Emily various requirements such as Docker and Visual Studio Code should also be installed.  
+During the [[installation|Install Emily]] of Emily various requirements such as Docker and Visual Studio Code should also be installed.  
 However the user might have opted not to install some or all of these during the installation.  
 
 The requiements can be install after the installation by running the `emily install-requirements` commmand.  
