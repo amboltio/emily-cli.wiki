@@ -19,7 +19,7 @@
     * [[predictor.py]]
     * [[trainer.py]]
     * [[evaluator.py]]
-* [[Demonstrations]]
+* [[Tutorials]]
   * [[House price prediction]]
   * [[Face mask detection]]
   * [[Text recognition]]
