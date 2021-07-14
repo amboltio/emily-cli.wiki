@@ -16,7 +16,7 @@
     Press `y` to allow Emily to install the Nvidia Driver for you.
       - Next you will be prompted to input your password. This is because Emily needs to run commands with sudo permission in order to install the Nvidia driver. Simply input your password and press enter.
   
-       [[images/setup-docker/v0.2.5/sudo.png]]
+         [[images/setup-docker/v0.2.5/sudo.png]]  
 
       - Emily will now start to install the Nvidia driver. This might take some time.
   
@@ -40,7 +40,7 @@
     Press `y` to allow Emily to install the Nvidia Driver for you.
       - Next you will be prompted to input your password. This is because Emily needs to run commands with sudo permission in order to install the Nvidia driver. Simply input your password and press enter.  
 
-       [[images/setup-docker/v0.2.5/sudo.png]]
+         [[images/setup-docker/v0.2.5/sudo.png]]  
 
       - Emily will then ask permission to overwrite your currently installed nvidia driver.  
 
