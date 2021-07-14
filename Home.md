@@ -1,13 +1,44 @@
-# The Emily platform wiki
+<div align="center">
+<h1>Emily CLI</h1>
+The <a href="https://ambolt.io/emily-ai/">Emily CLI</a> is built and maintained by <a href="https://ambolt.io/">Ambolt</a> to help developers and teams implement and run production ready machine learning powered micro services fast and easy
+</div>
 
-The Emily platform is built to help developers and teams implement production ready machine learning powered micro services fast and easy.
+### What is Emily?
+Emily combines the powers of [Python](https://www.python.org/) and [Docker](https://www.docker.com/) to build stable and consistent machine learning and datascience python environments. Emily is useful for large cross-team project development as well as for simply running a single jupyter notebook or python script.
 
-In this Wiki you can find guides on how to install and how to use the Emily platform as well as demos showcasing the possibilities of Emily. Use the sidebar on the right to navigate the wiki.
+### Example commands
+- ``$ emily open <dir>`` to open a directory as an Emily project 
+- ``$ emily open <file>`` to open a jupyter notebook as an Emily project  
+- ``$ emily build`` to build a new Emily project 
+- ``$ emily install-requirements`` to make Emily install Emily's requirements (Docker and Visual Studio Code)
 
-## What can Emily do for you?
-With Emily, you will be able to quickly have your own machine learning projects up and running as microservices. Emily will help you install all the software needed, so you won't have to worry about versions and dependencies. Furthermore, Emily can help you setup a microservice-based project, saving you from writing a lot of boilerplate code just to get started.
 
-To get started, all you need is a dataset and a use case idea for this data. Then fire up an Emily project and start implementing your machine learning project.
+## Getting Started
+<details open>
+<summary>Download Emily</summary>
 
-## Get started with Emily
-Getting started with Emily is quick and easy. First download Emily from the [Emily webpage](https://ambolt.io/emily/) and proceed with [[installation|how-to-install-emily]]. Emily has some software requirements that need to be installed on your system for Emily to work, such as VS Code and Docker. If you already have these installed, you may be ready to start using Emily already, but if not, Emily can [[help you install them|how-to-set-up-emily]]. With that out of the way, you are ready to [[use Emily|how-to-use-emily]] and [[start building Emily projects|how-to-build-an-emily-project]].
+The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github.com/amboltio/emily-cli/releases/latest">Download the Emily CLI</a> 
+</details>
+<br>
+<details open>
+<summary>Install Emily</summary>
+
+Follow the install guides:
+
+- <a href="https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Windows">Windows install guide</a>
+- <a href="https://github.com/amboltio/emily-cli/wiki/How-to-install-Emily-on-Linux">Linux install guide</a>
+- <a href="https://github.com/amboltio/emily-cli/wiki/How-to-install-emily-on-Mac">Mac OS install guide</a>
+
+</details>
+<br>
+<details open>
+<summary>Tutorials</summary>
+
+* [Face Mask Detector](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector): Detect if a person is wearing a face mask or not 😷
+* [Sentiment Analysis](https://github.com/amboltio/emily-cli/tree/main/demos/sentiment-analysis): Classify reviews as negative 👎 or positive 👍  
+* [House Price Prediction](https://github.com/amboltio/emily-cli/tree/main/demos/house-price-prediction): predict house prices with a **Linear Regression Model 📈 
+</details>
+
+## License
+<a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/88x31.png" /></a><br />The Emily platform is released under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>.
+
