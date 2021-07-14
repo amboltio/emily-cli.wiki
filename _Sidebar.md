@@ -27,8 +27,6 @@
   * [[House price prediction]]
   * [[Face mask detection]]
   * [[Text recognition]]
-  * [[Object detection w/ CUDA]]
-  * [[Recommendation]]
   * [[Sentiment analysis]]
 * [[Emily Docker Images]]
   * [[Slim v1.1.2]]
