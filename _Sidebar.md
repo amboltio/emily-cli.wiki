@@ -9,7 +9,7 @@
   * [[Install Nvidia Driver with Emily]]
   * [[Install Nvidia Docker with Emily]]
 * [[Tutorials]]
-  * [[Face mask detection]]
+  * [Face mask detection](https://github.com/amboltio/emily-cli/tree/main/demos/face-mask-detector)
   * [[Sentiment analysis]]
   * [[House price prediction]]
   * [[Text recognition]]
