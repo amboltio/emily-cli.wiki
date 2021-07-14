@@ -1,4 +1,4 @@
-[[Home]] - The Emily platform wiki
+[[Home]]
 * [[How to install Emily]]
   * [[Linux|How to install Emily on Linux]]
   * [[Windows|How to install Emily on Windows]]
