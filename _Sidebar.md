@@ -3,7 +3,7 @@
   * [[Linux|How to install Emily on Linux]]
   * [[Windows|How to install Emily on Windows]]
   * [[Mac|How to install Emily on Mac]]
-* [[Install requirements]]
+* [[Install Emily requirements]]
   * [[Install VS Code with Emily]]
   * [[Install Docker with Emily]]
   * [[Install Nvidia Driver with Emily]]
