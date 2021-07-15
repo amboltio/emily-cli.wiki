@@ -1,8 +1,8 @@
 [[Home]]
 * [[Install Emily]]
-  * [[Linux|How to install Emily on Linux]] 🐧
-  * [[Windows|How to install Emily on Windows]] 🪟
-  * [[Mac|How to install Emily on Mac]] 🍎
+  * [[Linux|How to install Emily on Linux]] 
+  * [[Windows|How to install Emily on Windows]] 
+  * [[Mac|How to install Emily on Mac]] 
 * [[Install Emily requirements]]
   * [[Visual Studio Code]]
   * [[Docker]]
