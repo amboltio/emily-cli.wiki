@@ -1,17 +1,17 @@
 [[Home]]
 * [[Install Emily]]
-  * [[Linux|How to install Emily on Linux]]
-  * [[Windows|How to install Emily on Windows]]
-  * [[Mac|How to install Emily on Mac]]
+  * [[Linux|How to install Emily on Linux]] 🐧
+  * [[Windows|How to install Emily on Windows]] 🪟
+  * [[Mac|How to install Emily on Mac]] 🍎
 * [[Install Emily requirements]]
   * [[Visual Studio Code]]
   * [[Docker]]
   * [[Nvidia Driver]]
   * [[Nvidia Docker]]
 * [[Tutorials]]
-  * [Face mask detection](https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector)😷
-  * [[Sentiment analysis]]👍 👎
-  * [[House price prediction]]🏠📈 
+  * [Face mask detection](https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector) 😷
+  * [[Sentiment analysis]] 👍 👎
+  * [[House price prediction]] 🏠📈 
   * [[Text recognition]]
 * [[How to use Emily]]
 * [[How to build an Emily project]]
