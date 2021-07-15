@@ -1,4 +1,4 @@
-When Emily has been [[installed|How to install Emily]] and [[set up|How to set up Emily]], you can start to use it.  
+When Emily has been [[installed|Install Emily]] and [[set up|How to set up Emily]], you can start to use it.  
 
 # Emily commands
 
