@@ -62,6 +62,11 @@
 
    <details closed>
    <summary><b>No GPU compatible with the supported CUDA version(s)</b></summary>
+      - If you get the following message we have not been able to find a GPU compatible with the supported CUDA version.<br>
+
+      [[images/setup-nvidia-driver/v0.2.5/no-compatible-gpu.png]]  
+   If you believe that your GPU should be compatible please contract us or raise an issue on this Github repo.<br>
+   Alternatively you can try to install an Nvidia driver <a href="https://docs.nvidia.com/datacenter/tesla/tesla-installation-notes/index.html">manually</a>.
 
    </details>
 
