@@ -1,13 +1,17 @@
 **Note:** Currently the Nvidia Driver installation process only works for Linux based operating systems and is only tested on Ubuntu 20.04.1 LTS.
 
-1. To install the needed Nvidia Driver run `emily install-requirements` this will prompt you to install all needed requirements including the Nvidia Driver
+1. To install the needed Nvidia Driver run `emily install-requirements` this will prompt you to install all needed requirements including the Nvidia Driver.
 
-2. The installation process will now start.  
-   1. **If you have no Nvidia driver installed.**  
-      - Emily will detect the GPU(s) and check if they are compatible. If they are not compatible see (5.iii.).  
+2. The installation process will now start.
+   You will encounter one of the following three scenarios. 
+   <details closed>
+   <summary><b>No Nvidia driver installed</b></summary>
+    Emily will detect the GPU(s) and check if they are compatible. If they are not compatible see (5.iii.).  
         Otherwise you will be presented with the following.
 
+  
       [[images/setup-nvidia-driver/v0.2.5/no-driver.png]]
+ 
 
       - Emily will then ask you if it can install a compatible Nvidia driver for you.
   
@@ -26,8 +30,9 @@
 
       [[images/setup-nvidia-driver/v0.2.5/success.png]]  
 
- 
-   2. **If you have an incompatible Nvidia driver installed.**  
+   </details>
+   <details closed>
+   <summary><b>Incompatible Nvidia driver installed </b></summary>
       - Emily will detect the GPU(s) and check if they are compatible. If they are not compatible see (5.iii.).
         Otherwise you will be presented with the following.
 
@@ -53,13 +58,13 @@
       - Finally you will get the following success message.  
 
       [[images/setup-nvidia-driver/v0.2.5/success.png]]  
+   </details> 
 
-   3. **If you dont have a GPU compatible with the supported CUDA version(s)**  
-      - When starting the Nvidia driver fix Emily will automatically detect the Nvidia GPU(s) on the system.  
-it will write out `<GPU name> is capable: [true | false]`.  
-If `true` the GPU is compatible with the needed Nvidia driver.  
-If `false` it is not comatible with the needed Nvidia driver.
-     - It might also state `Could not find GPU!` if this is the case the GPU name could not be found in the database. If this happens please contact the Emily team.
+   <details closed>
+   <summary><b>No GPU compatible with the supported CUDA version(s)</b></summary>
+
+   </details>
+
 3. Following the installation of a new Nvidia driver a reboot is required for the driver to take effect.  
 Hence you will be asked if you want to reboot.  
    [[images/setup-nvidia-driver/v0.2.5/restart.png]]  
