@@ -18,7 +18,7 @@
   <summary>[[Tutorials]]</summary>
   <ul>
   <li><a href="https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector">Face mask detection</a> 😷</li> 
-  <li>[[Sentiment analysis]] 👍 👎</li> 
+  <li>[[Sentiment analysis]] 👍👎</li> 
   <li>[[House price prediction]] 🏠📈 </li>
   <li>[[Text recognition]] 📝🧐</li>
   </ul>
