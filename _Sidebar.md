@@ -1,16 +1,20 @@
 [[Home]]
-<ul>
-<li><details closed> 
+
+<details closed> 
   <summary>[[Install Emily]]</summary> 
   <ul>
   <li>[[Linux|How to install Emily on Linux]]</li> 
   <li>[[Windows|How to install Emily on Windows]]</li> 
   <li>[[Mac|How to install Emily on Mac]]</li>
-  </ul><\details></li>
-<li><details closed>
+  </ul>
+</details>
+
+
+<details closed>
   <summary>[[Quick Start]]</summary> 
-<\details></li>
-<li><details closed>
+</details>
+
+<details closed>
   <summary>[[Tutorials]]</summary>
   <ul>
   <li><a href="https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector">Face mask detection</a> 😷</li> 
@@ -18,9 +22,9 @@
   <li>[[House price prediction]] 🏠📈 </li>
   <li>[[Text recognition]] 📝🧐</li>
   </ul>
-<\details></li>
+</details>
 
-<li><details closed>
+<details closed>
   <summary>[[Install Emily requirements]]</summary>
   <ul>
   <li>[[Visual Studio Code]]</li> 
@@ -28,9 +32,9 @@
   <li>[[Nvidia Driver]]</li>
   <li>[[Nvidia Docker]]</li>
   </ul>
-<\details></li>
+</details>
 
-<li><details closed>
+<details closed>
   <summary>[[Emily Docker Images]]</summary>
   <ul>
   <li>[[Slim v1.1.2]]</li>
@@ -49,14 +53,13 @@
      <li>[[Tensorflow Python Packages]]</li>
      </ul>
   </ul>
-<\details></li>
+</details>
 
-<li><details closed>
+<details closed>
   <summary>[[Uninstall Emily]]</summary>
   <ul>
   <li>[[Linux|How to uninstall Emily on Linux]]</li> 
   <li>[[Windows|How to uninstall Emily on Windows]]</li> 
   <li>[[Mac|How to uninstall Emily on Mac]]</li>
   </ul>
-<\details></li>
-</ul>
+</details>
