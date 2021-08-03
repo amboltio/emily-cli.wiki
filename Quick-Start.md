@@ -23,7 +23,7 @@ Furthermore you can get more information for any sub-command by running `emily <
 3. **Open Jupyter Notebook with Emily**
    - Download a Notebook e.g. one of the [scikit-learn examples](https://scikit-learn.org/stable/). Alternatively use one of your own Notebooks.
    - run `emily open <path-to-notebook-file>` e.g. `emily open ./my-notebook.ipynb`
-   - Select which Docker image to use. Unless you know the notebooks requires PyTorch or Tensorflow. Select: _Slim (For non-deep learning projects)_
+   - Select which Docker image to use. Unless you know the notebooks requires PyTorch or Tensorflow. Select: _Slim (For non-deep learning projects)_  
 [[images/quick-start/v0.2.5/build-project/select-image-slim.png]]  
    - Lastly we will select which editor we want to use. Select: _Jupyter Notebook_ or _Jupyter Lab_  
 [[images/quick-start/v0.2.5/build-project/select-editor-jupyter.png]]  
