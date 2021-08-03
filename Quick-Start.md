@@ -1,12 +1,12 @@
 After Emily has been [[installed|Install Emily]] along with its requirements [[requirements|Install Emily requirements]], you can start to use it.  
 
-1. Start by running `emily` in the terminal.  
+1. **Start by running `emily` in the terminal.**  
 This will provide you with a welcome message as seen below.  
 [[images/general/v0.2.5/welcome-message.png]]  
 You can also run `emily --help` to get more information about the `emily` command along with its sub-commands.  
 Furthermore you can get more information for any sub-command by running `emily <sub-command> --help`
 
-2. Build your first Emily by running `emily build`.
+2. **Build your first Emily by running `emily build`.**
    - Give your project a name. Write a name and press enter.  
 [[images/quick-start/v0.2.5/build-project/project-name.png]]  
    - Select which template you want to use. Select: _API - Simple project with API set up and ready_  
@@ -20,7 +20,7 @@ Furthermore you can get more information for any sub-command by running `emily <
    Congratulations you have now made your first Emily project.  
    You can see a list of all your projects by running `emily list` and select a project to open by running `emily open`.
 
-3. Open Jupyter Notebook with Emily
+3. **Open Jupyter Notebook with Emily**
    - Download a Notebook e.g. one of the [scikit-learn examples](https://scikit-learn.org/stable/). Alternatively use one of your own Notebooks.
    - run `emily open <path-to-notebook-file>` e.g. `emily open ./my-notebook.ipynb`
    - Select which Docker image to use. Unless you know the notebooks requires PyTorch or Tensorflow. Select: _Slim (For non-deep learning projects)_
