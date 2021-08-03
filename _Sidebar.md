@@ -7,8 +7,9 @@
   <li>[[Windows|How to install Emily on Windows]]</li> 
   <li>[[Mac|How to install Emily on Mac]]</li>
   </ul><\details></li>
-<li>[[Quick Start]]</li>  
-&nbsp;
+<li><details closed>
+  <summary>[[Quick Start]]</summary> 
+<\details></li>
 <li><details closed>
   <summary>[[Tutorials]]</summary>
   <ul>
