@@ -18,7 +18,7 @@ Furthermore you can get more information for any sub-command by running `emily <
 
    Your project will now be opened. The first opening might take a while as it has to download the Docker image.   
    Congratulations you have now made your first Emily project.  
-   You can see a list of all your projects by running `emily list` and select a project to open by running `emily open`.
+   You can see a list of all your projects by running `emily list` and select a project to open by running `emily open`
 
 3. **Open Jupyter Notebook with Emily**
    - Download a Notebook e.g. one of the [scikit-learn examples](https://scikit-learn.org/stable/). Alternatively use one of your own Notebooks.
