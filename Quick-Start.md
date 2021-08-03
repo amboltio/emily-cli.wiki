@@ -27,5 +27,5 @@ Furthermore you can get more information for any sub-command by running `emily <
 [[images/quick-start/v0.2.5/build-project/select-image-slim.png]]  
    - Lastly we will select which editor we want to use. Select: _Jupyter Notebook_ or _Jupyter Lab_  
 [[images/quick-start/v0.2.5/build-project/select-editor-jupyter.png]]  
-   The Notebook will now be opened ready to use.
+   The Notebook will now be opened, ready to use.
    
