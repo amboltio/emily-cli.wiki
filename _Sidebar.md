@@ -1,41 +1,61 @@
 [[Home]]
-* [[Install Emily]]
-  * [[Linux|How to install Emily on Linux]] 
-  * [[Windows|How to install Emily on Windows]] 
-  * [[Mac|How to install Emily on Mac]] 
-* [[Install Emily requirements]]
-  * [[Visual Studio Code]]
-  * [[Docker]]
-  * [[Nvidia Driver]]
-  * [[Nvidia Docker]]
-* [[Tutorials]]
-  * [Face mask detection](https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector) 😷
-  * [[Sentiment analysis]] 👍 👎
-  * [[House price prediction]] 🏠📈 
-  * [[Text recognition]]
-* [[How to use Emily]]
-* [[How to build an Emily project]]
-  * [[Pure]]
-  * [[API]]
-  * [[Machine learning API]]
-    * [[api.py]]
-    * [[emily.py]]
-    * [[model.py]]
-    * [[predictor.py]]
-    * [[trainer.py]]
-    * [[evaluator.py]]
+<ul>
+<li><details closed> 
+  <summary>[[Install Emily]]</summary> 
+  <ul>
+  <li>[[Linux|How to install Emily on Linux]]</li> 
+  <li>[[Windows|How to install Emily on Windows]]</li> 
+  <li>[[Mac|How to install Emily on Mac]]</li>
+  </ul><\details></li>
+<li>[[Quick Start]]</li>  
+&nbsp;
+<li><details closed>
+  <summary>[[Tutorials]]</summary>
+  <ul>
+  <li><a href="https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector">Face mask detection</a> 😷</li> 
+  <li>[[Sentiment analysis]] 👍 👎</li> 
+  <li>[[House price prediction]] 🏠📈 </li>
+  <li>[[Text recognition]] 📝🧐</li>
+  </ul>
+<\details></li>
 
-* [[Emily Docker Images]]
-  * [[Slim v1.1.2]]
-    * [[Slim Debian Packages]]
-    * [[Slim Python Packages]]
-  * [[PyTorch v1.0.3]]
-    * [[PyTorch Debian Packages]]
-    * [[PyTorch Python Packages]]
-  * [[Tensorflow v1.0.3]]
-    * [[Tensorflow Debian Packages]]
-    * [[Tensorflow Python Packages]]
-* [[Uninstall Emily]]
-  * [[Linux|How to uninstall Emily on Linux]]
-  * [[Windows|How to uninstall Emily on Windows]]
-  * [[Mac|How to uninstall Emily on Mac]]
+<li><details closed>
+  <summary>[[Install Emily requirements]]</summary>
+  <ul>
+  <li>[[Visual Studio Code]]</li> 
+  <li>[[Docker]]</li> 
+  <li>[[Nvidia Driver]]</li>
+  <li>[[Nvidia Docker]]</li>
+  </ul>
+<\details></li>
+
+<li><details closed>
+  <summary>[[Emily Docker Images]]</summary>
+  <ul>
+  <li>[[Slim v1.1.2]]</li>
+     <ul>
+     <li>[[Slim Debian Packages]]</li>
+     <li>[[Slim Python Packages]]</li>
+     </ul>
+  <li>[[PyTorch v1.0.3]]</li> 
+     <ul>
+     <li>[[PyTorch Debian Packages]]</li>
+     <li>[[PyTorch Python Packages]]</li>
+     </ul>
+  <li>[[Tensorflow v1.0.3]]</li>
+     <ul>
+     <li>[[Tensorflow Debian Packages]]</li>
+     <li>[[Tensorflow Python Packages]]</li>
+     </ul>
+  </ul>
+<\details></li>
+
+<li><details closed>
+  <summary>[[Uninstall Emily]]</summary>
+  <ul>
+  <li>[[Linux|How to uninstall Emily on Linux]]</li> 
+  <li>[[Windows|How to uninstall Emily on Windows]]</li> 
+  <li>[[Mac|How to uninstall Emily on Mac]]</li>
+  </ul>
+<\details></li>
+</ul>
