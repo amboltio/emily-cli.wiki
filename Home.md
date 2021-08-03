@@ -21,7 +21,7 @@ The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github
 </details>
 <br>
 <details open>
-<summary>Install Emily</summary>
+<summary>[[Install Emily]]</summary>
 
 Follow the install guides:
 
@@ -32,7 +32,11 @@ Follow the install guides:
 </details>
 <br>
 <details open>
-<summary>Tutorials</summary>
+<summary>[[Quick Start]]</summary>
+</details>
+<br>
+<details open>
+<summary>[[Tutorials]]</summary>
 
 * [Face Mask Detector](https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector): Detect if a person is wearing a face mask or not 😷
 * [Sentiment Analysis](https://github.com/amboltio/emily-cli/tree/main/tutorials/sentiment-analysis): Classify reviews as negative 👎 or positive 👍  
