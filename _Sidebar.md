@@ -18,9 +18,9 @@
   <summary>[[Tutorials]]</summary>
   <ul>
   <li><a href="https://github.com/amboltio/emily-cli/tree/main/tutorials/face-mask-detector">Face mask detection</a> 😷</li> 
-  <li>[[Sentiment analysis]] 👍👎</li> 
-  <li>[[House price prediction]] 🏠📈 </li>
-  <li>[[Text recognition]] 📝🧐</li>
+  <li><a href="https://github.com/amboltio/emily-cli/tree/main/tutorials/sentiment-analysis">Sentiment analysis</a> 👍👎</li> 
+  <li><a href="https://github.com/amboltio/emily-cli/tree/main/tutorials/house-price-prediction">House price prediction</a> 🏠📈</li>
+  <li><a href="https://github.com/amboltio/emily-cli/tree/main/tutorials/text-recognition">Text recognition</a> 📝🧐</li>
   </ul>
 </details>
 
