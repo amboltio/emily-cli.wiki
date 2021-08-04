@@ -69,7 +69,7 @@ Run the script in a terminal by typing `python split.py` or `python3 split.py`, 
 The project is implemented using the Emily platform. 
 
 ## Create an Emily project
-Now that the data has been made ready, we can create the Emily project. See [[How to build an Emily project]] for more details. Open a terminal and write `emily build ml-api house-price-prediction` to make an Emily project called `house-price-prediction`. Select the slim image, and say no to GPU and CUDA support. When asked whether you want to mount data, select yes, and enter the path to the `house-price-data` folder that you created in the previous step. For example, if the `house-price-data` folder was created in the `Documents` folder, type `/home/user/Documents/house-price-data` when prompted. Finally, agree to have VS Code and Docker automatically start.
+Now that the data has been made ready, we can create the Emily project. Open a terminal and write `emily build ml-api house-price-prediction` to make an Emily project called `house-price-prediction`. Select the slim image, and say no to GPU and CUDA support. When asked whether you want to mount data, select yes, and enter the path to the `house-price-data` folder that you created in the previous step. For example, if the `house-price-data` folder was created in the `Documents` folder, type `/home/user/Documents/house-price-data` when prompted. Finally, agree to have VS Code and Docker automatically start.
 
 ## Project setup
 Now that the Emily project is created and ready, let's go through each of the files in the Emily framework and see what needs to be changed.
