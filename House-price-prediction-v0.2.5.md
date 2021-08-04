@@ -3,25 +3,47 @@ This guide will show you how to predict house prices via a simple linear regress
 
 If you just want to jump ahead and run this demo, a short tutorial for getting started is available here: [House Price Prediction](https://github.com/amboltio/emily-cli/tree/main/demos/house-price-prediction).
 
-# Table of contents (MAKE)
+# Table of contents
+1. [Problem](#problem)
+2. [Result](#result)
+3. [Compatible Emily version](#compatible-emily-version)
+4. [Recommended theory](#recommended-theory)
+   1. [Theory 1](#theory-1)
+   2. [Theory 2](#theory-2)
+5. [Data](#data)
+   1. [Get the data](#get-the-data)
+   2. [Data overview](#data-overview)
+   3. [Data preparation](#data-preparation)
+6. [Implementation](#implementation)
+   1. [Create an Emily project](#create-an-emily-project)
+   2. [Project setup](#project-setup)
+7. [FastAPI Docs](#fastapi-docs)
+8. [Testing the API](#testing-the-api)
+   1. [Using Curl](#using-curl)
+   2. [Using Postman](#using-postman)
+9. [Improving the model](#improving-the-model)
+   1. [Suggestion 1](#suggestion-1)
+   2. [Suggestion 2](#suggestion-2)
+10. [Deployment](#deployment)
+11. [App](#app)
 
-# Problem  (MAKE)
+# Problem
 
-# Result  (MAKE)
+# Result
 
 # Compatible Emily version 
 
 This guide was made with Emily version 0.2.5
 
-# Recommended theory  (MAKE)
+# Recommended theory
 
-## Theory 1  (MAKE)
+## Theory 1
 
-## Theory 2  (MAKE)
+## Theory 2
 
 # Data 
 
-## Get the data here
+## Get the data
 We will be working with the King County housing dataset which can be downloaded [here](https://www.kaggle.com/harlfoxem/housesalesprediction). 
 
 ## Data overview
@@ -302,13 +324,13 @@ This means that the model predicts that a house with the given features should h
 
 You can now test that the API works as intended, using one of the methods described below. Before testing, make sure that you have started the API by running `python api.py` in a terminal inside the project in VS Code. 
 
-## Using Postman (MAKE)
+## Using Postman
 
 Finally you can use the graphical tool Postman to test the API. For each request, make sure you choose “Body” and then “raw” as the parameter type. 
 
 
 
-# Improving the model (MAKE)
+# Improving the model
 
 Here are some suggestions for things you can try modifying in order to improve the model. 
 
@@ -316,6 +338,6 @@ Here are some suggestions for things you can try modifying in order to improve t
 
 ## Suggestion 2 
 
-## Deployment 
+# Deployment 
 
-## App 
+# App 
