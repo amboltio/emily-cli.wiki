@@ -30,7 +30,7 @@ The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github
 </details>
 <br>
 
-<summary>[[Quick Start]]</summary>
+● &nbsp;[[Quick Start]]
 <br>
 
 <details open>  
