@@ -6,7 +6,7 @@ This will provide you with a welcome message as seen below.
 You can also run `emily --help` to get more information about the `emily` command along with its sub-commands.  
 Furthermore you can get more information for any sub-command by running `emily <sub-command> --help`
 
-2. **Build your first Emily by running `emily build`.**
+2. **Build your first project by running `emily build`.**
    - Give your project a name. Write a name and press enter.  
 [[images/quick-start/v0.2.5/build-project/project-name.png]]  
    - Select which template you want to use. Select: _API - Simple project with API set up and ready_  
