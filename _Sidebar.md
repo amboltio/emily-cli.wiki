@@ -10,9 +10,9 @@
 </details>
 
 
-<details closed>
-  <summary>[[Quick Start]]</summary> 
-</details>
+
+●&nbsp;[[Quick Start]]
+
 
 <details closed>
   <summary>[[Tutorials]]</summary>
