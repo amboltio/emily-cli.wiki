@@ -7,7 +7,7 @@
 - Upload project image to repository (public or private)
   - Login to Docker hub (or create a profile first if you don't have one).
   - Create a repository by clicking the "Create Repository" button in the top-right corner (see [here](https://docs.docker.com/docker-hub/repos/) for details). Choose any name you like for the repository.
-  - Now build the image with `docker build -t <docker hub username>/<repo name>`
+  - Now build the image with `docker build -t <docker hub username>/<repo name> .`
   - Finally push the image `docker push <docker hub username>/<repo name>`
 
 - Run `emily deploy`
