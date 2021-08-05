@@ -1,0 +1,22 @@
+- First we need to make sure the project files are copied into the Docker image.
+  - Copy the Dockerfile from the .devcontainer folder into the main project folder.
+  - Add the following lines to the new Dockerfile:
+    `COPY . /workspace`
+    `CMD /bin/sh -c "while sleep 1000; do :; done"`
+
+- Upload project image to repository (public or private)
+  - Login to Docker hub (or create a profile first if you don't have one).
+  - Create a repository by clicking the "Create Repository" button in the top-right corner (see [here](https://docs.docker.com/docker-hub/repos/) for details). Choose any name you like for the repository.
+  - Now build the image with `docker build -t <docker hub username>/<repo name>`
+  - Finally push the image `docker push <docker hub username>/<repo name>`
+
+- Run `emily deploy`
+- Replace `image` value in docker-compose.prod.yaml with `<docker hub username>/<repo name>`
+- kompose does not work with environment variables, so we first convert to include env variables directly in yaml file:
+`docker-compose --env-file .prod.env -f docker-compose.prod.yml config > docker-compose-resolved.yaml`
+- Run `kompose convert -f docker-compose-resolved.yaml` (kompose installation: https://kompose.io/installation/) to get a number of yaml files:
+  - `<image name>-prod-claim0-persistentvolumeclaim.yaml`
+  - `<image name>-prod-deployment.yaml`
+  - `<image name>-prod-network-networkpolicy.yaml`
+  - `<image name>-prod-service.yaml`
+- Now we can deploy the service to kubernetes: `kubectl apply -f - <image name>-prod-claim0-persistentvolumeclaim.yaml,<image name>-prod-deployment.yaml,<image name>-prod-network-networkpolicy.yaml,<image name>-prod-service.yaml`
