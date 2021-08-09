@@ -16,7 +16,7 @@
 
    [[images/uninstall-linux/uninstall-linux4.png]]
 
-5. You will be prompted to enter your sudo password.
+4. You will be prompted to enter your sudo password.
    Simply enter your password and press `enter`. You have now uninstalled Emily.
 
-   [[images/uninstall-linux/uninstall-linux6.png]]
+   [[images/uninstall-linux/uninstall-linux5.png]]
