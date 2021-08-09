@@ -10,7 +10,7 @@
   - Login to Docker hub (or create a profile first if you don't have one).
   - Create a repository by clicking the "Create Repository" button in the top-right corner (see [here](https://docs.docker.com/docker-hub/repos/) for details). Choose any name you like for the repository.
   - Now build the image with `docker build -t <docker hub username>/<repo name> .`
-  - Before you can push the image, log in using the docker CLI `docker login -u <username> --password-stdin`
+  - Before you can push the image, log in using the docker CLI `docker login -u <username> -p <password>`
   - Finally push the image `docker push <docker hub username>/<repo name>`
 
 - Run `emily deploy <project name>`
