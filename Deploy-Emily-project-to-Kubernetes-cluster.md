@@ -15,6 +15,7 @@
 
 - Run `emily deploy <project name>`
 - Replace `image` value in docker-compose.prod.yaml with `<docker hub username>/<repo name>`
+- If you chose not to enable GPU functionality for deployment, remove the `runtime` and `IPC` lines from the `docker-compose.prod.yml` file.
 - kompose does not work with environment variables, so we first convert to include env variables directly in yaml file:
 `docker-compose --env-file .prod.env -f docker-compose.prod.yml config > docker-compose-resolved.yaml`
 - Run `kompose convert -f docker-compose-resolved.yaml` (kompose installation: https://kompose.io/installation/) to get a number of yaml files:
