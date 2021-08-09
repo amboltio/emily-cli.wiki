@@ -25,3 +25,4 @@
   - `<image name>-prod-network-networkpolicy.yaml`
   - `<image name>-prod-service.yaml`
 - Now we can deploy the service to kubernetes (kubectl installation: https://kubernetes.io/docs/tasks/tools/): `kubectl apply -f - <image name>-prod-claim0-persistentvolumeclaim.yaml,<image name>-prod-deployment.yaml,<image name>-prod-network-networkpolicy.yaml,<image name>-prod-service.yaml`
+  - If you get an error saying `no matches for kind "NetworkPolicy" in version "extensions/v1beta1"`, change `apiVersion` in the file `<image name>-prod-network-networkpolicy.yaml` to `networking.k8s.io/v1`. This appears to be an error with kompose.
