@@ -13,7 +13,7 @@
   - Before you can push the image, log in using the docker CLI `docker login -u <username> --password-stdin`
   - Finally push the image `docker push <docker hub username>/<repo name>`
 
-- Run `emily deploy`
+- Run `emily deploy <project name>`
 - Replace `image` value in docker-compose.prod.yaml with `<docker hub username>/<repo name>`
 - kompose does not work with environment variables, so we first convert to include env variables directly in yaml file:
 `docker-compose --env-file .prod.env -f docker-compose.prod.yml config > docker-compose-resolved.yaml`
