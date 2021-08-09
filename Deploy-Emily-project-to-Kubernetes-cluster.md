@@ -14,7 +14,7 @@
   - Finally push the image `docker push <docker hub username>/<repo name>`
 
 - Run `emily deploy <project name>`
-  - Replace `image` value in docker-compose.prod.yaml with `<docker hub username>/<repo name>` and change the version from "3" to "3.5"
+  - Replace `image` value in docker-compose.prod.yaml with `<docker hub username>/<repo name>` and change the version from "3" to "3.5". Also remove `volumes`.
   - If you chose not to enable GPU functionality for deployment, remove the `runtime` and `IPC` lines from the `docker-compose.prod.yml` file.
 - Before continuing, make sure that docker-compose V2 is turned off. You can do this by `docker-compose disable-v2`
 - kompose does not work with environment variables, so we first convert to include env variables directly in yaml file:
