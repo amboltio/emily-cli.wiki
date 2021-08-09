@@ -19,4 +19,4 @@
   - `<image name>-prod-deployment.yaml`
   - `<image name>-prod-network-networkpolicy.yaml`
   - `<image name>-prod-service.yaml`
-- Now we can deploy the service to kubernetes: `kubectl apply -f - <image name>-prod-claim0-persistentvolumeclaim.yaml,<image name>-prod-deployment.yaml,<image name>-prod-network-networkpolicy.yaml,<image name>-prod-service.yaml`
+- Now we can deploy the service to kubernetes (kubectl installation: https://kubernetes.io/docs/tasks/tools/): `kubectl apply -f - <image name>-prod-claim0-persistentvolumeclaim.yaml,<image name>-prod-deployment.yaml,<image name>-prod-network-networkpolicy.yaml,<image name>-prod-service.yaml`
