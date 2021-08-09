@@ -1,6 +1,6 @@
 - First we need to make sure the project files are copied into the Docker image.
   - Copy the Dockerfile from the .devcontainer folder into the main project folder.
-  - Add the following lines to the new Dockerfile:
+  - Add the following lines to the end of the new Dockerfile:
     `COPY . /workspace`
     `CMD /bin/sh -c "while sleep 1000; do :; done"`
 
