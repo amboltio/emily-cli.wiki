@@ -1,10 +1,17 @@
 - First we need to make sure the project files are copied into the Docker image.
-  - Copy the Dockerfile from the .devcontainer folder into the main project folder.
-  - Add the following lines to the end of the new Dockerfile:
+  - Create a new file called `Dockerfile-image` in the project folder.
+  - Copy the first line of the `.devcontainer/Dockerfile` into the `Dockerfile-image` file. The line will look similar to `FROM ambolt/emily:1.1.2-slim`
+  - Now copy the following into the bottom of the `Dockerfile-image` file:
 
-    `COPY . /workspace`
+```
+COPY . /workspace
+WORKDIR /workspace
 
-    `CMD /bin/sh -c "while sleep 1000; do :; done"`
+RUN pip install --upgrade pip --disable-pip-version-check
+RUN pip install -r requirements.txt
+
+CMD /bin/sh -c "while sleep 1000; do :; done"
+```
 
 - Upload project image to repository (public or private)
   - Login to Docker hub (or create a profile first if you don't have one).
