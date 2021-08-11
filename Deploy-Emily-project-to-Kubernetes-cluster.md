@@ -16,16 +16,26 @@ CMD /bin/sh -c "while sleep 1000; do :; done"
 - Upload project image to repository (public or private)
   - Login to Docker hub (or create a profile first if you don't have one).
   - Create a repository by clicking the "Create Repository" button in the top-right corner (see [here](https://docs.docker.com/docker-hub/repos/) for details). Choose any name you like for the repository.
-  - Now build the image with `docker build -t <docker hub username>/<repo name> .`
+  - Now build the image with `docker build -t <docker hub username>/<repo name> -f Dockerfile-image .`
   - Before you can push the image, log in using the docker CLI `docker login -u <username> -p <password>`
   - Finally push the image `docker push <docker hub username>/<repo name>`
 
+- If you uploaded to a private registry, it is necessary to create a secret that allows you to access this repository through Kubernetes.
+  - Run `kubectl create secret docker-registry <secret name> --docker-server=docker.io --docker-username=<docker hub username> --docker-password=<docker hub password> --docker-email=<docker hub email>`
+
 - Run `emily deploy <project name>`
 - In the `docker-compose.prod.yml` file that was generated, make the following changes:
-  - Replace `image` value with `<docker hub username>/<repo name>`.
   - Replace `version` value with `3.5`.
+  - Replace `image` value with `<docker hub username>/<repo name>`.
+  - Replace `command` value with `python3 ${MAIN}`.
   - Remove `volumes`.
   - If you chose not to enable GPU functionality for deployment, remove `runtime` and `IPC`.
+  - If you are using a private repository, add the following to the service:
+```
+    labels:
+      kompose.image-pull-secret: <secret name>
+```
+
 - Before continuing, make sure that docker-compose V2 is turned off. You can do this by `docker-compose disable-v2`
 - kompose does not work with environment variables, so we first convert to include env variables directly in yaml file:
 `docker-compose --env-file .prod.env -f docker-compose.prod.yml config > docker-compose-resolved.yaml`
