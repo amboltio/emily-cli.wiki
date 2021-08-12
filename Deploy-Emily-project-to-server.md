@@ -1,3 +1,3 @@
 - Run `emily deploy <project name>`.
-- Move the contents of the project folder to your server (e.g. using git or ssh).
+- Move the contents of the project folder to your server (e.g. using git or scp).
 - On the server, run `sh deploy.sh` inside the project folder.
