@@ -1,4 +1,4 @@
-1. To install Docker run `emily install-requirements` this will prompt you to install all needed requirements including Docker
+1. To install Docker run `emily doctor` this will prompt you to install all needed requirements including Docker
 
 2. You will be prompted for confirmation. Press `y` to proceed with the installation.
 
