@@ -1,4 +1,4 @@
-After Emily has been [[installed|Install Emily]] along with its requirements [[requirements|Install Emily requirements]], you can start to use it.  
+After Emily has been [[installed|Install Emily]] along with its [[requirements|Install Emily requirements]], you can start to use it.  
 
 1. **Start by running `emily` in the terminal.**  
 This will provide you with a welcome message as seen below.  
