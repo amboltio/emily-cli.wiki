@@ -14,7 +14,7 @@
 
       * For Emily to work it is important that you have Docker and Visual Studio Code.  
         Hence it is highly recommended that you keep these checked off even if you have them installed already.  
-        If you do not install them Emily will ask you to install them using the `emily install-requirements` command.
+        If you do not install them Emily will ask you to install them using the `emily doctor` command.
 
       * The _Allow sending anonymous usage data_ is also checked off. The data sent is completely anonymous, and is used by the Emily team to immediately detect bugs and evaluate the value of new features based on our users' usage patterns. 
 
