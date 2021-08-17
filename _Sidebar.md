@@ -37,6 +37,14 @@
 </details>
 
 <details closed>
+  <summary>[[Deploying an Emily project]]</summary>
+  <ul>
+  <li>[[Deploy Emily project to Kubernetes cluster]]</li>
+  <li>[[Deploy Emily project to server]]</li>
+  </ul>
+</details>
+
+<details closed>
   <summary>[[Emily Docker Images]]</summary>
   <ul>
   <li>[[Slim v1.1.2]]</li>
