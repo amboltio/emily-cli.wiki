@@ -1,4 +1,4 @@
-1. To install Visual Studio Code run `emily install-requirements` this will prompt you to install all needed requirements including Visual Studio Code
+1. To install Visual Studio Code run `emily doctor` this will prompt you to install all needed requirements including Visual Studio Code
 
 2. If Visual Studio Code is not already installed. You will be asked to confirm that you want to download VS Code.
 
