@@ -1,6 +1,6 @@
 **Note:** Currently the Nvidia Driver installation process only works for Linux based operating systems and is only tested on Ubuntu 20.04.1 LTS.
 
-1. To install the needed Nvidia Driver run `emily install-requirements` this will prompt you to install all needed requirements including the Nvidia Driver.
+1. To install the needed Nvidia Driver run `emily doctor` this will prompt you to install all needed requirements including the Nvidia Driver.
 
 2. The installation process will now start.
    You will encounter one of the following three scenarios. 
