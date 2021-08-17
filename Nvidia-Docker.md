@@ -1,6 +1,6 @@
 **Note:** Currently the Nvidia Docker installation process only works for Linux based operating systems and is only tested on Ubuntu 20.04.1 LTS.
 
-1. To install Nvidia Docker run `emily install-requirements` this will prompt you to install all needed requirements including Nvidia Docker.
+1. To install Nvidia Docker run `emily doctor` this will prompt you to install all needed requirements including Nvidia Docker.
 
 2. You will be prompted for confirmation. Press `y` to proceed with the installation.
 
