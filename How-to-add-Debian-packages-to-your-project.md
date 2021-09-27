@@ -34,8 +34,6 @@ RUN apt-get -y update && apt-get install -y \
 
 The final `Dockerfile` will now look as following:
 ```
-FROM ambolt/emily:1.0.0-base
-
 COPY requirements.txt /workspace/requirements.txt
 WORKDIR /workspace
 
