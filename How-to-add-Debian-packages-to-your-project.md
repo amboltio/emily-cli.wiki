@@ -10,8 +10,8 @@
 4. Open the `Dockerfile` using an editor of your choice, e.g. Visual Studio Code.
 
 5. Insert apt-get command in the docker file.
-   * The commands should be placed right below the `WORKDIR /workspace` line, <br> where the line `# add installation of Debian packages here` is found
-   * Then the project will be rebuilt with the new Debian packages when the project is opened next time
+   * The commands should be placed right below the `WORKDIR /workspace` line, <br>where the line `# add installation of Debian packages here` is found.
+   * Then the project will be rebuilt with the new Debian packages when the project is opened next time.
 
 6. Open your project using `emily open <project name>`
    * The package should now be installed and ready for use, if any errors in encountered please make sure any necessary repositories are downloaded first.
