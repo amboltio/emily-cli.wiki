@@ -4,11 +4,13 @@
    * The project folder is the same as the project name, and are often located at the terminals default path.
 
 3. Locate the `.devcontainer` folder and open it
+   * If you are using Jupyter, locate the `Dockerfile` in the `.jupyter` folder.
+   * If you are using PyCharm, locate the `Dockerfile` in the `.idea` folder.
 
 4. Open the `Dockerfile` using an editor of your choice, e.g. Visual Studio Code.
 
 5. Insert apt-get command in the docker file.
-   * The command should be placed right below the `WORKDIR /workspace` line, see examples below.
+   * The commands should be placed right below the `WORKDIR /workspace` line, <br> where the line `# add installation of Debian packages here` is found
    * Then the project will be rebuilt with the new Debian packages when the project is opened next time
 
 6. Open your project using `emily open <project name>`
