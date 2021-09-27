@@ -8,10 +8,13 @@
 4. Open the `Dockerfile` using an editor of your choice, e.g. Visual Studio Code.
 
 5. Insert apt-get command in the docker file.
+   * The command should be placed right below the `WORKDIR /workspace` line, see examples below.
    * Then the project will be rebuilt with the new Debian packages when the project is opened next time
 
 6. Open your project using `emily open <project name>`
    * The package should now be installed and ready for use, if any errors in encountered please make sure any necessary repositories are downloaded first.
+
+For more information about modifying the Dockerfile, check out the [Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#run)
 
 ## Examples:
 
@@ -29,6 +32,31 @@ RUN apt-get -y update && apt-get install -y \
 	gcc
 ```
 
+The final `Dockerfile` will now look as following:
+```
+FROM ambolt/emily:1.0.0-base
+
+COPY requirements.txt /workspace/requirements.txt
+WORKDIR /workspace
+
+RUN apt-get -y update && apt-get install -y \
+	cmake \
+	gcc
+
+# add user with normal permission
+RUN adduser --disabled-password --gecos "" emilyuser 
+# add user to sudo group
+RUN adduser emilyuser sudo
+# set no password to sudo group
+RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+# set emilyuser as current user
+USER emilyuser
+
+ENV PATH="/home/emilyuser/.local/bin:$PATH"
+
+RUN pip install --disable-pip-version-check -r requirements.txt
+```
+
 ### Install Node.js <br>
 Installing packages, that cannot directly be installed using apt-get, for instance, Node.js requires downloading a specific repository first.
 Add the following lines to the `Docerfile` in the `.devcontainer` folder.
@@ -44,5 +72,3 @@ RUN curl -sL https://deb.nodesource.com/setup_12.x | bash -
 RUN apt-get -y update && apt-get install -y \
 	nodejs
 ```
-
-For more information about modifying the Dockerfile, check out the [Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#run)
