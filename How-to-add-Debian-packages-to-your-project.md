@@ -14,7 +14,6 @@
    * Then the project will be rebuilt with the new Debian packages when the project is opened next time.
 
 6. Open your project using `emily open <project name>`
-   * The package should now be installed and ready for use, if any errors in encountered please make sure any necessary repositories are downloaded first.
 
 For more information about modifying the Dockerfile, check out the [Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#run)
 
