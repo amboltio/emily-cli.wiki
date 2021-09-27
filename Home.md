@@ -35,7 +35,9 @@ The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github
 <be>
 
 ● &nbsp;[[Additional]]
-<li><a href="https://github.com/amboltio/emily-cli/wiki/How-to-add-Debian-packages-to-your-project">Installing Debian packages</a>   
+<ul>
+<li><a href="https://github.com/amboltio/emily-cli/wiki/How-to-add-Debian-packages-to-your-project">Installing Debian packages</a>
+</ul>
 <br>
 <be>
 
