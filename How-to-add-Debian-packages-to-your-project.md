@@ -19,6 +19,13 @@ For more information about modifying the Dockerfile, check out the [Docker Docum
 
 ## Examples:
 
+### Install GIT <br>
+Often when developing software, you require version control of your software, for instance, using GIT. To install GIT you have to add the following lines to the Dockerfile
+```
+RUN apt-get -y update && apt-get install -y \
+	git
+```
+
 ### Install CMAKE <br>
 When installing additional python packages, some packages are not compiled beforehand and needs to be compiled, for instance by using CMAKE.
 To install CMAKE you have to add the following lines to the `Dockerfile`
