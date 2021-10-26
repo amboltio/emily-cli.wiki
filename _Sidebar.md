@@ -13,6 +13,7 @@
 
 ●&nbsp;[[Quick Start]]
 
+●&nbsp;[[Add Debian packages to your project |How to add Debian packages to your project]]
 
 <details closed>
   <summary>[[Tutorials]]</summary>
