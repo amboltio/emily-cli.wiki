@@ -46,27 +46,6 @@
 </details>
 
 <details closed>
-  <summary>[[Emily Docker Images]]</summary>
-  <ul>
-  <li>[[Slim v1.1.2]]</li>
-     <ul>
-     <li>[[Slim Debian Packages]]</li>
-     <li>[[Slim Python Packages]]</li>
-     </ul>
-  <li>[[PyTorch v1.0.3]]</li> 
-     <ul>
-     <li>[[PyTorch Debian Packages]]</li>
-     <li>[[PyTorch Python Packages]]</li>
-     </ul>
-  <li>[[Tensorflow v1.0.3]]</li>
-     <ul>
-     <li>[[Tensorflow Debian Packages]]</li>
-     <li>[[Tensorflow Python Packages]]</li>
-     </ul>
-  </ul>
-</details>
-
-<details closed>
   <summary>[[Uninstall Emily]]</summary>
   <ul>
   <li>[[Linux|How to uninstall Emily on Linux]]</li> 
