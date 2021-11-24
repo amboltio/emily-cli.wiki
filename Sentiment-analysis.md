@@ -18,17 +18,16 @@ Specifically, the guide includes the following:
 2. A simple HTML/JS/CSS client that consumes the API
 
 ## Table of contents
-1. [Background](#background)
-2. [Data](#data)
-3. [The REST API](#the-rest-api)
-4. [trainer.py](#trainerpy)
+1. [Data](#data)
+2. [The REST API](#the-rest-api)
+3. [trainer.py](#trainerpy)
    1. [Preprocessing](#preprocessing)
-5. [model.py](#modelpy)
+4. [model.py](#modelpy)
    1. [Tricks of the trade](#tricks-of-the-trade)
-6. [predictor.py](#predictorpy)
-7. [api.py](#apipy)
-8. [Testing the API](#testing-the-api)
-9. [Consuming the API from a web client](#consuming-the-api-from-a-web-client)
+5. [predictor.py](#predictorpy)
+6. [api.py](#apipy)
+7. [Testing the API](#testing-the-api)
+8. [Consuming the API from a web client](#consuming-the-api-from-a-web-client)
 
 ***
 
