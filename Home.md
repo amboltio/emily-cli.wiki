@@ -16,9 +16,8 @@ Emily combines the powers of [Python](https://www.python.org/) and [Docker](http
 ## Getting Started
 <details open>
 <summary>Download Emily</summary>
-The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github.com/amboltio/emily-cli/releases/latest">Download the Emily CLI</a> 
+The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github.com/amboltio/emily-cli/releases/latest">Download the Emily CLI.</a> 
 </details>
-<br>
 
 <details open>
 <summary>[[Install Emily]]</summary>
@@ -28,11 +27,8 @@ The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github
 <li><a href="https://github.com/amboltio/emily-cli/wiki/How-to-install-emily-on-Mac">Mac OS install guide</a>   
 </ul>
 </details>
-<br>
 
 ● &nbsp;[[Quick Start]]
-<br>
-<be>
 
 <details open>
 <summary>[[Additional]]</summary>
@@ -40,9 +36,6 @@ The Emily CLI is available on Windows, Linux and Mac OS. <a href="https://github
 <li><a href="https://github.com/amboltio/emily-cli/wiki/How-to-add-Debian-packages-to-your-project">Installing Debian packages</a>
 </ul>
 </details>
-<br>
-
-
 
 <details open>  
 <summary>[[Tutorials]]</summary>
